@@ -1,0 +1,26 @@
+﻿bcms_id,domain,description,primary_count,secondary_count,total_implicated,INC-01,INC-02,INC-03,INC-04,INC-05,INC-06,INC-07,INC-08,INC-09,INC-10,INC-11
+BCMS-01,Threat analysis & risk management,Blockchain-specific threat analysis and risk management,4,7,11,P,P,P,S,S,S,S,P,S,S,S
+BCMS-02,Security mechanisms & network protection,Security of consensus mechanisms,0,0,0,-,-,-,-,-,-,-,-,-,-,-
+BCMS-03,Security mechanisms & network protection,Protection of validators and network nodes,0,0,0,-,-,-,-,-,-,-,-,-,-,-
+BCMS-04,Key & data management,Cryptographic key management,3,1,4,S,P,P,-,-,-,-,P,-,-,-
+BCMS-05,Monitoring & auditability,Audit and monitoring systems for blockchain transactions,4,4,8,P,P,P,S,-,-,-,P,S,S,S
+BCMS-06,Emergency management & recovery,Incident recovery planning for blockchain environments,2,6,8,P,S,S,S,S,S,S,P,-,-,-
+BCMS-07,Training & awareness,Security awareness and training for blockchain environments,2,1,3,P,P,-,-,-,-,-,S,-,-,-
+BCMS-08,Secure development & deployment,Secure coding for smart contracts,0,1,1,S,-,-,-,-,-,-,-,-,-,-
+BCMS-09,Key & data management,Protection of user wallets,3,1,4,P,S,P,-,-,-,-,P,-,-,-
+BCMS-10,General blockchain security assurance,Security assessment of blockchain implementations,0,7,7,S,S,S,-,S,S,S,S,-,-,-
+BCMS-11,Key & data management,Encryption of blockchain-related data,0,5,5,-,S,-,-,S,S,S,S,-,-,-
+BCMS-12,Monitoring & auditability,Monitoring of smart contracts,0,2,2,S,-,S,-,-,-,-,-,-,-,-
+BCMS-13,Key & data management,Security policies for off-chain data,5,2,7,S,P,S,-,P,P,P,P,-,-,-
+BCMS-14,Security mechanisms & network protection,Secure network protocols for blockchain communication,0,2,2,-,S,-,-,-,-,-,S,-,-,-
+BCMS-15,Access control & incident response,Incident response for blockchain-specific attacks,4,4,8,P,P,P,S,S,S,S,P,-,-,-
+BCMS-16,Access control & incident response,Access controls for blockchain administrators,3,4,7,P,P,S,-,S,S,S,P,-,-,-
+BCMS-17,Software & system updates,Regular updates of blockchain software components,0,4,4,S,S,S,-,-,-,-,S,-,-,-
+BCMS-18,Innovative technologies & safeguards,Use of zero-knowledge proofs for data protection,0,0,0,-,-,-,-,-,-,-,-,-,-,-
+BCMS-19,Innovative technologies & safeguards,Secure design of blockchain architectures,3,5,8,P,S,P,S,S,S,S,P,-,-,-
+BCMS-20,Software & system updates,Validation and verification of blockchain updates,1,1,2,P,-,S,-,-,-,-,-,-,-,-
+BCMS-21,Governance & compliance,Security of third-party service integration,5,4,9,P,-,-,P,P,P,P,S,S,S,S
+BCMS-22,Governance & compliance,Blockchain governance and compliance,5,6,11,P,S,S,P,S,S,S,S,P,P,P
+BCMS-23,Security mechanisms & network protection,Protection against 51% attacks,0,0,0,-,-,-,-,-,-,-,-,-,-,-
+BCMS-24,Secure development & deployment,Security assessments of smart contracts prior to deployment,0,0,0,-,-,-,-,-,-,-,-,-,-,-
+BCMS-25,Emergency management & recovery,Secure storage of blockchain backups,1,1,2,-,-,S,-,-,-,-,P,-,-,-

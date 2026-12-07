@@ -1,0 +1,143 @@
+{
+  "sample_size_exchanges": 7,
+  "criteria_total": 85,
+  "criteria_statutory": 53,
+  "criteria_practice": 32,
+  "incidents_verified": 11,
+  "total_verified_loss_usd": 290190000.0,
+  "mean_S_comp": 52.77,
+  "sd_S_comp": 4.68,
+  "mean_S_resil": 75.89,
+  "sd_S_resil": 22.1,
+  "mean_Delta_CG_L2": 0.4835,
+  "ci95_Delta_CG_L2": [
+    0.3408,
+    0.5878
+  ],
+  "mean_Delta_CG_Scalar": 0.2967,
+  "ci95_Delta_CG_Scalar": [
+    0.1969,
+    0.3883
+  ],
+  "H_S_bits": 0.8631,
+  "H_S_given_C_bits": 0.6935,
+  "I_SC_bits": 0.1696,
+  "M_audit": 0.8035,
+  "ci95_M_audit": [
+    0.456,
+    1.0
+  ],
+  "FCR": {
+    "p_c_given_vuln": 1.0,
+    "p_c_given_resil": 0.6,
+    "fcr_exact": 1.6666666666666667,
+    "fcr_smoothed": 1.4285714285714286
+  },
+  "ci95_FCR_smoothed": [
+    0.9091,
+    3.5
+  ],
+  "pearson_r": -0.4394,
+  "pearson_p": 0.324,
+  "ci95_pearson_r": [
+    -0.8952,
+    0.702
+  ],
+  "spearman_rho": -0.2455,
+  "spearman_p": 0.5957,
+  "sensitivity": {
+    "strict_zero_incident_resilience": {
+      "M_audit": 0.8715,
+      "FCR": {
+        "p_c_given_vuln": 0.6666666666666666,
+        "p_c_given_resil": 1.0,
+        "fcr_exact": 0.6666666666666666,
+        "fcr_smoothed": 0.8571428571428572
+      }
+    },
+    "threshold_55_compliance": {
+      "M_audit": 0.9285,
+      "FCR": {
+        "p_c_given_vuln": 0.5,
+        "p_c_given_resil": 0.2,
+        "fcr_exact": 2.5,
+        "fcr_smoothed": 2.0
+      }
+    },
+    "three_state_discretization": {
+      "M_audit": 0.6999
+    }
+  },
+  "top_bcms_controls": [
+    {
+      "bcms_id": "BCMS-22",
+      "description": "Blockchain governance and compliance",
+      "primary_count": 5,
+      "secondary_count": 6,
+      "total_implicated": 11
+    },
+    {
+      "bcms_id": "BCMS-21",
+      "description": "Security of third-party service integration",
+      "primary_count": 5,
+      "secondary_count": 4,
+      "total_implicated": 9
+    },
+    {
+      "bcms_id": "BCMS-13",
+      "description": "Security policies for off-chain data",
+      "primary_count": 5,
+      "secondary_count": 2,
+      "total_implicated": 7
+    },
+    {
+      "bcms_id": "BCMS-01",
+      "description": "Blockchain-specific threat analysis and risk management",
+      "primary_count": 4,
+      "secondary_count": 7,
+      "total_implicated": 11
+    },
+    {
+      "bcms_id": "BCMS-05",
+      "description": "Audit and monitoring systems for blockchain transactions",
+      "primary_count": 4,
+      "secondary_count": 4,
+      "total_implicated": 8
+    },
+    {
+      "bcms_id": "BCMS-15",
+      "description": "Incident response for blockchain-specific attacks",
+      "primary_count": 4,
+      "secondary_count": 4,
+      "total_implicated": 8
+    },
+    {
+      "bcms_id": "BCMS-19",
+      "description": "Secure design of blockchain architectures",
+      "primary_count": 3,
+      "secondary_count": 5,
+      "total_implicated": 8
+    },
+    {
+      "bcms_id": "BCMS-16",
+      "description": "Access controls for blockchain administrators",
+      "primary_count": 3,
+      "secondary_count": 4,
+      "total_implicated": 7
+    },
+    {
+      "bcms_id": "BCMS-04",
+      "description": "Cryptographic key management",
+      "primary_count": 3,
+      "secondary_count": 1,
+      "total_implicated": 4
+    },
+    {
+      "bcms_id": "BCMS-09",
+      "description": "Protection of user wallets",
+      "primary_count": 3,
+      "secondary_count": 1,
+      "total_implicated": 4
+    }
+  ]
+}

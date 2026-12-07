@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CryptoGuard Audit — Compliance-Grounding & Exchange Resilience Auditor</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            slatebg: '#0b1120',
+            panel: '#111827',
+            borderdark: '#1f2937'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { background-color: #0b1120; color: #e5e7eb; font-family: Inter, ui-sans-serif, system-ui, sans-serif; }
+    .tab-btn.active { background-color: #2563eb; color: #ffffff; border-color: #3b82f6; }
+    .card { background-color: #111827; border: 1px solid #1f2937; border-radius: 0.75rem; }
+    pre { scrollbar-width: thin; scrollbar-color: #374151 #111827; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- Header -->
+  <header class="border-b border-gray-800 bg-gray-950/90 backdrop-blur sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-blue-600/20 border border-blue-500/40 flex items-center justify-center text-blue-400 font-bold">
+          CG
+        </div>
+        <div>
+          <h1 class="text-lg font-bold tracking-tight text-white">CryptoGuard Audit</h1>
+          <p class="text-xs text-gray-400">Two-Tier Compliance-Grounding &amp; Exchange Resilience Auditor (India FIU-IND / MiCA / DORA / BCMS-25)</p>
+        </div>
+      </div>
+      <nav class="flex flex-wrap gap-2" id="nav-tabs">
+        <button data-tab="overview" class="tab-btn active px-3.5 py-1.5 rounded-lg text-sm font-medium border border-gray-700 hover:bg-gray-800 transition">Overview</button>
+        <button data-tab="detail" class="tab-btn px-3.5 py-1.5 rounded-lg text-sm font-medium border border-gray-700 hover:bg-gray-800 transition">Exchange Detail</button>
+        <button data-tab="layer1" class="tab-btn px-3.5 py-1.5 rounded-lg text-sm font-medium border border-gray-700 hover:bg-gray-800 transition">Layer 1 T&amp;C Analyzer</button>
+        <button data-tab="zkp" class="tab-btn px-3.5 py-1.5 rounded-lg text-sm font-medium border border-gray-700 hover:bg-gray-800 transition">Tier-2 ZKP Verifier</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-7xl w-full mx-auto px-4 py-6 flex-1 space-y-6">
+    <!-- TAB 1: OVERVIEW -->
+    <section id="tab-overview" class="tab-panel space-y-6">
+      <!-- KPI Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4" id="kpi-cards">
+        <div class="card p-4">
+          <p class="text-xs uppercase tracking-wider text-gray-400">Mean &Delta;<sub>CG</sub> (Scalar / L2)</p>
+          <p class="text-2xl font-bold text-amber-400 mt-1" id="kpi-delta-cg">--</p>
+          <p class="text-xs text-gray-400 mt-1">Paper vs. Grounded Divergence</p>
+        </div>
+        <div class="card p-4">
+          <p class="text-xs uppercase tracking-wider text-gray-400">Audit Masking M<sub>audit</sub></p>
+          <p class="text-2xl font-bold text-rose-400 mt-1" id="kpi-m-audit">--</p>
+          <p class="text-xs text-gray-400 mt-1" id="kpi-entropy-sub">H(S|C) / H(S) bits</p>
+        </div>
+        <div class="card p-4">
+          <p class="text-xs uppercase tracking-wider text-gray-400">False Confidence Ratio</p>
+          <p class="text-2xl font-bold text-orange-400 mt-1" id="kpi-fcr">--</p>
+          <p class="text-xs text-gray-400 mt-1" id="kpi-fcr-sub">P(C=1|vuln) / P(C=1|resil)</p>
+        </div>
+        <div class="card p-4">
+          <p class="text-xs uppercase tracking-wider text-gray-400">ROC AUC (Paper vs. Grounded)</p>
+          <p class="text-2xl font-bold text-emerald-400 mt-1" id="kpi-roc">--</p>
+          <p class="text-xs text-gray-400 mt-1">Checklist vs. CBOM+BCMS</p>
+        </div>
+        <div class="card p-4">
+          <p class="text-xs uppercase tracking-wider text-gray-400">Verified Loss (2024–2026)</p>
+          <p class="text-2xl font-bold text-white mt-1" id="kpi-loss">--</p>
+          <p class="text-xs text-gray-400 mt-1" id="kpi-incidents-sub">-- incidents</p>
+        </div>
+      </div>
+
+      <!-- Charts Row -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="card p-5 lg:col-span-2">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h2 class="text-base font-semibold text-white">Layer 1 (Paper S<sub>comp</sub>) vs. Layer 2 (Grounded S<sub>resil</sub>)</h2>
+              <p class="text-xs text-gray-400">Higher Paper Compliance does not prevent custody or operational failures</p>
+            </div>
+          </div>
+          <div class="h-72">
+            <canvas id="overviewBarChart"></canvas>
+          </div>
+        </div>
+        <div class="card p-5">
+          <h2 class="text-base font-semibold text-white mb-1">ROC Curve: Checklist vs. Grounded</h2>
+          <p class="text-xs text-gray-400 mb-3">Vulnerability discrimination performance</p>
+          <div class="h-72">
+            <canvas id="rocChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Exchange Matrix & Liability Table -->
+      <div class="card p-5 overflow-x-auto">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <h2 class="text-base font-semibold text-white">Exchange Audit, Sunset &amp; Liability Attributability Matrix</h2>
+            <p class="text-xs text-gray-400">Click any exchange row to inspect T&amp;C red flags, CBOM, BCMS-25 gaps, and incident timeline</p>
+          </div>
+          <button id="btn-refresh-overview" class="px-3 py-1.5 text-xs font-medium rounded-lg bg-gray-800 hover:bg-gray-700 border border-gray-700">Refresh Metrics</button>
+        </div>
+        <table class="w-full text-sm text-left border-collapse">
+          <thead>
+            <tr class="border-b border-gray-800 text-xs uppercase text-gray-400">
+              <th class="py-2.5 px-3">Exchange</th>
+              <th class="py-2.5 px-3">S<sub>comp</sub> (L1)</th>
+              <th class="py-2.5 px-3">S<sub>resil</sub> (L2)</th>
+              <th class="py-2.5 px-3">&Delta;<sub>CG</sub> Gauge</th>
+              <th class="py-2.5 px-3">CBOM / TLS</th>
+              <th class="py-2.5 px-3">Tier-2 ZKP</th>
+              <th class="py-2.5 px-3">Liability &amp; Safe Harbor</th>
+            </tr>
+          </thead>
+          <tbody id="overview-table-body" class="divide-y divide-gray-800/80"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 2: EXCHANGE DETAIL -->
+    <section id="tab-detail" class="tab-panel hidden space-y-6">
+      <div class="card p-4 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <label for="detail-exchange-select" class="text-sm font-medium text-gray-300">Select Exchange:</label>
+          <select id="detail-exchange-select" class="bg-gray-900 border border-gray-700 rounded-lg px-3 py-1.5 text-sm text-white"></select>
+        </div>
+        <div id="detail-liability-badge" class="text-xs font-semibold px-3 py-1.5 rounded-full"></div>
+      </div>
+
+      <!-- Detail Top Row: Gauge + Pillar Chart + Red Flags -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="card p-5 flex flex-col items-center justify-center">
+          <h3 class="text-sm font-semibold text-white mb-2">&Delta;<sub>CG</sub> Divergence Gauge</h3>
+          <div class="w-48 h-48 relative flex items-center justify-center">
+            <canvas id="deltaGaugeChart"></canvas>
+            <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none pt-4">
+              <span id="detail-delta-val" class="text-2xl font-bold text-white">--</span>
+              <span class="text-[11px] text-gray-400">&Delta;<sub>CG</sub> (Scalar)</span>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-4 w-full mt-4 text-center text-xs">
+            <div class="bg-gray-900/80 p-2 rounded-lg border border-gray-800">
+              <div class="text-gray-400">Paper S<sub>comp</sub></div>
+              <div id="detail-scomp" class="text-lg font-bold text-blue-400">--</div>
+            </div>
+            <div class="bg-gray-900/80 p-2 rounded-lg border border-gray-800">
+              <div class="text-gray-400">Grounded S<sub>resil</sub></div>
+              <div id="detail-sresil" class="text-lg font-bold text-emerald-400">--</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card p-5">
+          <h3 class="text-sm font-semibold text-white mb-2">4-Pillar Comparison (L1 vs. L2)</h3>
+          <div class="h-64">
+            <canvas id="detailPillarChart"></canvas>
+          </div>
+        </div>
+
+        <div class="card p-5 flex flex-col">
+          <h3 class="text-sm font-semibold text-white mb-2">T&amp;C Red Flags &amp; Liability Overrides</h3>
+          <div id="detail-red-flags" class="space-y-2 overflow-y-auto max-h-64 pr-1 text-xs"></div>
+        </div>
+      </div>
+
+      <!-- Live CBOM Scanner + Viewer -->
+      <div class="card p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="text-base font-semibold text-white">Layer 2A — Public Endpoint TLS &amp; CycloneDX 1.6 CBOM Scanner</h3>
+            <p class="text-xs text-gray-400">Inspects TLS version, cipher suites, classical vs. PQC readiness, HSTS/CSP headers, and algorithmic sunset compliance</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <input id="cbom-host-input" type="text" placeholder="api.coindcx.com" class="bg-gray-900 border border-gray-700 rounded-lg px-3 py-1.5 text-sm text-white w-56" />
+            <button id="btn-run-cbom" class="px-4 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-sm font-medium text-white">Run Live CBOM Scan</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 text-xs" id="cbom-summary-cards"></div>
+        <details class="bg-gray-950 border border-gray-800 rounded-lg p-3">
+          <summary class="cursor-pointer text-xs font-medium text-blue-400">Inspect Machine-Readable CycloneDX 1.6 CBOM JSON</summary>
+          <pre id="cbom-json-viewer" class="mt-3 text-xs text-emerald-300 overflow-x-auto max-h-80"></pre>
+        </details>
+      </div>
+
+      <!-- BCMS-25 Heatmap -->
+      <div class="card p-5 overflow-x-auto">
+        <div class="flex items-center justify-between mb-3">
+          <div>
+            <h3 class="text-base font-semibold text-white">BCMS-01 to BCMS-25 Control Gap Heatmap</h3>
+            <p class="text-xs text-gray-400">P = Primary root-cause gap (overrides Force Majeure if BCMS-04/05/16), S = Secondary enabling factor</p>
+          </div>
+        </div>
+        <table class="w-full text-xs text-left border-collapse" id="bcms-heatmap-table"></table>
+      </div>
+
+      <!-- Incident Timeline & New Incident Form -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="card p-5 lg:col-span-2 space-y-3">
+          <h3 class="text-base font-semibold text-white">Layer 2B — Multi-Source Verified Incident Timeline</h3>
+          <div id="detail-incidents" class="space-y-3"></div>
+        </div>
+        <div class="card p-5 space-y-3">
+          <h3 class="text-sm font-semibold text-white">Log Verified Incident (&ge;2 Independent Sources)</h3>
+          <form id="incident-form" class="space-y-2.5 text-xs">
+            <input type="text" id="inc-date" value="2026-11-20" placeholder="YYYY-MM-DD" class="w-full bg-gray-900 border border-gray-700 rounded px-2.5 py-1.5 text-white" required />
+            <input type="text" id="inc-category" placeholder="Category (e.g. Hot-Wallet Breach)" class="w-full bg-gray-900 border border-gray-700 rounded px-2.5 py-1.5 text-white" required />
+            <input type="number" id="inc-loss" value="0" placeholder="Estimated Loss (USD)" class="w-full bg-gray-900 border border-gray-700 rounded px-2.5 py-1.5 text-white" />
+            <textarea id="inc-vector" rows="2" placeholder="Primary vector / root cause" class="w-full bg-gray-900 border border-gray-700 rounded px-2.5 py-1.5 text-white" required></textarea>
+            <input type="url" id="inc-src1" placeholder="Independent Source URL 1 (https://...)" class="w-full bg-gray-900 border border-gray-700 rounded px-2.5 py-1.5 text-white" required />
+            <input type="url" id="inc-src2" placeholder="Independent Source URL 2 (https://...)" class="w-full bg-gray-900 border border-gray-700 rounded px-2.5 py-1.5 text-white" required />
+            <input type="text" id="inc-bcms" value="BCMS-04, BCMS-05" placeholder="Primary BCMS IDs (comma-sep)" class="w-full bg-gray-900 border border-gray-700 rounded px-2.5 py-1.5 text-white" />
+            <button type="submit" class="w-full py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-medium">Verify &amp; Ingest Incident</button>
+          </form>
+          <div id="inc-form-msg" class="text-xs"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: LAYER 1 T&C ANALYZER -->
+    <section id="tab-layer1" class="tab-panel hidden space-y-6">
+      <div class="card p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base font-semibold text-white">Layer 1 — Automated 85-Criteria MiCA/DORA T&amp;C Analyzer</h2>
+            <p class="text-xs text-gray-400">Rule-based + TF-IDF NLP classifier across Institutional Legitimacy (9), Operational Risk (23), Liability (11), Incident Management (42)</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <select id="l1-sample-select" class="bg-gray-900 border border-gray-700 rounded-lg px-3 py-1.5 text-xs text-white">
+              <option value="">-- Load Archived Sample --</option>
+              <option value="coindcx">CoinDCX Security &amp; Terms</option>
+              <option value="wazirx">WazirX Terms</option>
+              <option value="zebpay">ZebPay Security &amp; Legal</option>
+              <option value="coinswitch">CoinSwitch Terms &amp; Security</option>
+              <option value="mudrex">Mudrex Terms</option>
+              <option value="delta-exchange-india">Delta Exchange India Terms</option>
+            </select>
+            <label class="cursor-pointer px-3 py-1.5 rounded-lg bg-gray-800 hover:bg-gray-700 border border-gray-700 text-xs font-medium">
+              Upload .txt/.html
+              <input type="file" id="l1-file-input" accept=".txt,.md,.html" class="hidden" />
+            </label>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <input id="l1-url-input" type="url" placeholder="Or enter public policy URL (https://...)" class="md:col-span-2 bg-gray-900 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white" />
+          <button id="btn-run-l1" class="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-sm font-semibold text-white">Analyze 85 Criteria</button>
+        </div>
+        <textarea id="l1-text-input" rows="8" placeholder="Paste exchange Terms &amp; Conditions, Privacy Policy, or Proof-of-Reserves disclosure text here..." class="w-full bg-gray-950 border border-gray-800 rounded-lg p-3 text-xs text-gray-200"></textarea>
+      </div>
+
+      <div id="l1-results-panel" class="hidden space-y-6">
+        <div class="grid grid-cols-2 sm:grid-cols-6 gap-4" id="l1-score-cards"></div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="card p-5">
+            <h3 class="text-sm font-semibold text-white mb-3">Extracted High-Risk Clauses &amp; Red Flags</h3>
+            <div id="l1-red-flags" class="space-y-2 text-xs max-h-80 overflow-y-auto"></div>
+          </div>
+          <div class="card p-5">
+            <h3 class="text-sm font-semibold text-white mb-3">85-Criteria Classification Breakdown</h3>
+            <div id="l1-criteria-list" class="space-y-1.5 text-xs max-h-80 overflow-y-auto"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: TIER 2 ZKP VERIFIER -->
+    <section id="tab-zkp" class="tab-panel hidden space-y-6">
+      <div class="card p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base font-semibold text-white">Tier 2 — Internal Telemetry &amp; Zero-Knowledge Attestation Verifier</h2>
+            <p class="text-xs text-gray-400">Simulates an internal exchange enclave agent (eBPF + PKCS#11 HSM + Sweeper + Reserve Guard) proving compliance via Pedersen + Schnorr Sigma ZKPs without leaking raw values</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button data-preset="compliant" class="zkp-preset px-3 py-1.5 rounded-lg bg-emerald-700/40 hover:bg-emerald-700/60 border border-emerald-600/50 text-xs text-emerald-200">Preset: Compliant (95d / 94.5%)</button>
+            <button data-preset="unocoin" class="zkp-preset px-3 py-1.5 rounded-lg bg-rose-700/40 hover:bg-rose-700/60 border border-rose-600/50 text-xs text-rose-200">Preset: 8-Yr Legacy Key (2920d)</button>
+            <button data-preset="tamper" class="zkp-preset px-3 py-1.5 rounded-lg bg-amber-700/40 hover:bg-amber-700/60 border border-amber-600/50 text-xs text-amber-200">Preset: Forged Proof</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 bg-gray-950/70 border border-gray-800 rounded-lg p-4 text-xs">
+          <div>
+            <label class="block text-gray-400 mb-1">Target Exchange</label>
+            <select id="zkp-exchange-select" class="w-full bg-gray-900 border border-gray-700 rounded px-2.5 py-1.5 text-white"></select>
+          </div>
+          <div>
+            <label class="block text-gray-400 mb-1">HSM Max Backup Key Age (days, limit &le; 180): <span id="lbl-key-age" class="text-white font-semibold">95</span>d</label>
+            <input id="zkp-key-age" type="range" min="1" max="3000" value="95" class="w-full" />
+          </div>
+          <div>
+            <label class="block text-gray-400 mb-1">Cold-Storage Reserve Ratio (limit &ge; 90%): <span id="lbl-cold-pct" class="text-white font-semibold">94.5</span>%</label>
+            <input id="zkp-cold-pct" type="range" min="50" max="100" step="0.5" value="94.5" class="w-full" />
+          </div>
+          <label class="flex items-center gap-2 text-gray-300">
+            <input id="zkp-sweep" type="checkbox" checked class="rounded" /> Retired Deposit-Address Sweeper Active
+          </label>
+          <label class="flex items-center gap-2 text-gray-300">
+            <input id="zkp-pii" type="checkbox" checked class="rounded" /> Third-Party SaaS PII Tokenized
+          </label>
+          <label class="flex items-center gap-2 text-gray-300">
+            <input id="zkp-ebpf" type="checkbox" checked class="rounded" /> eBPF Internal mTLS 1.3 Enforced
+          </label>
+          <label class="flex items-center gap-2 text-amber-300 md:col-span-2">
+            <input id="zkp-tamper" type="checkbox" class="rounded" /> Simulate Tampered / Forged Proof (Verifier Rejection Test)
+          </label>
+          <button id="btn-run-zkp" class="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-sm font-semibold text-white">Generate &amp; Verify ZKP</button>
+        </div>
+      </div>
+
+      <div id="zkp-result-panel" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="card p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-semibold text-white">Cryptographic Verifier Verdict</h3>
+            <span id="zkp-verdict-badge" class="px-3 py-1 rounded-full text-xs font-bold"></span>
+          </div>
+          <div id="zkp-checks-list" class="space-y-2 text-xs"></div>
+          <div class="bg-gray-950 border border-gray-800 rounded-lg p-3 text-xs flex justify-between">
+            <span class="text-gray-400">Updated Grounded S<sub>resil</sub> (with ZKP):</span>
+            <span id="zkp-updated-score" class="font-bold text-white">--</span>
+          </div>
+        </div>
+        <div class="card p-5 space-y-3">
+          <h3 class="text-sm font-semibold text-white">Auditor-Visible Redacted Internal CBOM &amp; Pedersen Commitments</h3>
+          <p class="text-xs text-gray-400">Raw key ages and reserve percentages are zero-knowledge committed and never revealed to the verifier.</p>
+          <pre id="zkp-json-viewer" class="bg-gray-950 border border-gray-800 rounded-lg p-3 text-xs text-cyan-300 overflow-x-auto max-h-80"></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

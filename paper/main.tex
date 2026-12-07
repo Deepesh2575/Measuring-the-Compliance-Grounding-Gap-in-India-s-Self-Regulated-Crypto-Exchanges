@@ -1,0 +1,197 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{natbib}
+\usepackage{xcolor}
+\usepackage{float}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black
+}
+
+\title{\textbf{Measuring the Compliance-Grounding Gap in India's Self-Regulated Crypto Exchanges: An Empirical Audit Using MiCA, DORA, and Blockchain-Specific Security Controls}}
+\author{Research Draft --- Empirical Audit & Quantitative Analysis}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+India regulates Virtual Digital Assets (VDAs) primarily through taxation and anti-money laundering (AML) reporting under the Prevention of Money-Laundering Act (PMLA) and the Financial Intelligence Unit--India (FIU-IND), leaving a statutory vacuum in proactive technical custody governance, operational resilience, and consumer redress. Within this self-regulated environment---recently formalized through the Bharat Web3 Association's (BWA) non-governmental Self-Regulatory Body (SRB)---major exchanges advertise institutional-grade security certifications and Proof-of-Reserves (PoR) disclosures while experiencing recurring off-chain, key-lifecycle, third-party SaaS, and cross-border compliance failures. We conduct a two-layer empirical audit of seven major INR-dealing centralized exchanges (CoinDCX, WazirX, ZebPay, Unocoin, CoinSwitch, Mudrex, and Delta Exchange India) by integrating Ordekian et al.'s 85-criterion MiCA/DORA legal-empirical benchmark (53 statutory and 32 practice-based items), Yavas and Br\"omme's 25 Blockchain-Specific Cybersecurity Controls (BCMS-01--BCMS-25), and Adhikari et al.'s information-theoretic Compliance-Grounding metrics across 11 cross-verified 2024--2026 incidents (\$290.19\,M in direct stolen assets). Mean stated paper compliance ($S_{\text{comp}}$) is 52.77\% ($\text{SD}=4.68$), driven by high PMLA/entity disclosure (87.30\% on Institutional Legitimacy) juxtaposed against pervasive contractual liability shields (19.48\% on Exchange Liability) and sparse custody disclosures (29.19\% on Operational Risk Management). Crucially, stated compliance correlates negatively and insignificantly with incident-grounded operational resilience ($S_{\text{resil}}$: mean 75.89\%, Pearson $r=-0.4394, p=0.324$; Spearman $\rho=-0.2455$). We observe a substantial 4-pillar Compliance-Grounding Gap ($\overline{\Delta}_{CG}=0.4835$, 95\% bootstrap CI $[0.3408, 0.5878]$), an Audit Masking Index of $M_{\text{audit}}=0.8035$ (95\% CI $[0.4560, 1.0000]$), and a False Confidence Ratio of $\text{FCR}=1.67$ (smoothed 1.43), demonstrating that paper compliance signals fail to distinguish resilient platforms from breached ones. BCMS mapping identifies governance/compliance (BCMS-22, 11/11 incidents), blockchain threat analysis (BCMS-01, 11/11), third-party integration security (BCMS-21, 9/11), transaction monitoring (BCMS-05, 8/11), and off-chain data/key lifecycle controls (BCMS-13, BCMS-04, BCMS-25) as systematically underrepresented. We conclude with concrete reforms replacing static self-attestations with Cryptographic Bills of Materials (CBOMs), BCMS-mandated vendor/key-lifecycle isolation, and statutory resilience-linked liability.
+\end{abstract}
+
+\section{Introduction}
+India exhibits a striking regulatory paradox in digital asset markets: high retail participation and mandatory AML/taxation perimeters coexist with the absence of a dedicated prudential and consumer-protection statute for Virtual Digital Asset Service Providers (VDASPs) \citep{india_pmla2002,india_fema1999}. Since 2022--2023, domestic policy has relied primarily on fiscal friction---a 30\% tax on VDA gains and 1\% Tax Deducted at Source (TDS)---alongside notification under Section~2(1)(wa) of the Prevention of Money-Laundering Act, 2002 (PMLA), requiring exchanges serving Indian residents to register as Reporting Entities with the Financial Intelligence Unit--India (FIU-IND) \citep{india_pmla2002}. While FIU-IND registration establishes know-your-customer (KYC) and suspicious transaction reporting (STR) obligations, it imposes no statutory requirements on cryptographic key custody, asset segregation, ICT operational resilience testing, third-party vendor isolation, breach notification timelines, or strict custodial liability.
+
+In October 2026, the industry sought to fill this governance void through the launch of the Bharat Web3 Association's independent Self-Regulatory Body (BWA-SRB), chaired by former Union Consumer Affairs Secretary Rohit Kumar Singh, followed by a 60-day advisory urging platforms to audit product structures, derivatives, and cross-border entity arrangements \citep{bwa_srb2026}. Yet between July 2024 and November 2026, Indian exchanges suffered catastrophic custody compromises (\$230\,M at WazirX \citep{wazirx2024incident}; \$44\,M and 15.99\,M USDT at CoinDCX \citep{coindcx2025_2026}; \$200\,K at Unocoin \citep{unocoin2026incident}), simultaneous third-party SaaS data exposures (Plotline and MoEngage \citep{moengage2026breach}), upstream liquidity shocks, and Section~37 Enforcement Directorate (ED) searches under the Foreign Exchange Management Act, 1999 (FEMA) \citep{ed2026fema}.
+
+This study quantitatively measures the divergence between what Indian exchanges claim on paper and how they perform under real-world operational stress. Specifically, we answer four research questions:
+\begin{itemize}
+  \item \textbf{RQ1 (Paper vs.\ Statutory Alignment):} How do the public Terms \& Conditions (T\&Cs), Proof-of-Reserves (PoR), and security disclosures of major Indian exchanges align with the 85 MiCA/DORA benchmarks across institutional legitimacy, operational risk, liability, and incident disclosure \citep{ordekian2025raising}?
+  \item \textbf{RQ2 (The Compliance-Grounding Gap):} Using verified 2024--2026 Indian exchange incidents as ground truth, what are the Compliance-Grounding Gap ($\Delta_{CG}$), Audit Masking Index ($M_{\text{audit}}$), and False Confidence Ratio ($\text{FCR}$) between claimed security and grounded operational resilience \citep{adhikari_grounding}?
+  \item \textbf{RQ3 (Off-Chain \& Supply-Chain Blind Spots):} Which Blockchain-Specific Cybersecurity Controls (BCMS-01 to BCMS-25) \citep{yavas2026bridging} are systematically underrepresented in Indian self-regulation?
+  \item \textbf{RQ4 (Liability \& Reform):} How do contractual \textit{force majeure} disclaimers and voluntary investor protection funds compare against a statutory, resilience-linked liability regime \citep{ordekian2025raising}?
+\end{itemize}
+
+\section{Background and Literature Review}
+\subsection{Centralized Exchange Failures and Off-Chain Threat Vectors}
+Longitudinal analyses of cryptocurrency exchange crimes from 2009 to 2024 show that centralized exchanges remain the dominant locus of catastrophic custodial loss despite mathematically sound underlying blockchains \citep{olushola2025cybersecurity}. \citet{yavas2026bridging} analyze landmark Web3 incidents---Bybit (2025, $\sim$\$1.5\,B), Ronin Network (2022, $\sim$\$615\,M), and DMM Bitcoin (2024, $>$\$300\,M)---demonstrating that high-impact failures stem overwhelmingly from off-chain governance gaps, endpoint and signer-interface manipulation, privileged access concentration, third-party tooling dependencies, and key-lifecycle failures. To operationalize generic Information Security Management Systems (ISO/IEC 27001, NIST CSF 2.0) for blockchain environments, \citet{yavas2026bridging} derive 25 Blockchain-Specific Cybersecurity Controls (`BCMS-01` through `BCMS-25`) grouped across 12 domains.
+
+\subsection{The EU MiCA/DORA Benchmark and Liability Design}
+\citet{ordekian2025raising} evaluate 75 fiat-dealing centralized exchanges in Europe (143 legal documents) against the EU Markets in Crypto-Assets Regulation (MiCA) \citep{eu2023mica} and the Digital Operational Resilience Act (DORA) \citep{eu2022dora}. Translating statutory mandates alongside observable industry practices and expert-identified systemic risks, they construct an 85-criterion framework (53 statutory requirements and 32 practice-based extensions) spanning four thematic pillars: Institutional Legitimacy (9 criteria), Operational Risk Management (23), Exchange Liability (11), and Incident Management \& Disclosure (42). Crucially, \citet{ordekian2025raising} document widespread liability-shifting clauses---including classifying cyberattacks as \textit{force majeure}---and propose explicitly linking MiCA Article~75(8) custodial liability ("attributable to the exchange") to non-compliance with DORA ICT resilience duties.
+
+\subsection{The Compliance-Grounding Dilemma}
+Static certifications (e.g., ISO/IEC 27001, SOC~2 Type~II) and self-authored T\&Cs create what \citet{adhikari_grounding} formalize as the \textit{Compliance-Grounding Dilemma}: surface-level compliance disclosures ($C$) can become statistically decoupled from true operational resilience ($S$). Information-theoretic metrics---specifically the Compliance-Grounding Gap ($\Delta_{CG}$), Audit Masking Index ($M_{\text{audit}}$), and False Confidence Ratio ($\text{FCR}$)---quantify the extent to which paper attestations mask underlying cryptographic, key-management, and supply-chain vulnerabilities, motivating continuous automated telemetry via Cryptographic Bills of Materials (CBOMs) \citep{adhikari_grounding}.
+
+\section{Methodology}
+We execute a mixed-methods, four-phase empirical audit over seven major INR-dealing centralized exchanges: **CoinDCX** (Neblio Technologies Pvt.\ Ltd.), **WazirX** (Zanmai Labs Pvt.\ Ltd.), **ZebPay** (Awlencan Innovations India Ltd.), **Unocoin** (Unocoin Technologies Pvt.\ Ltd.), **CoinSwitch** (Bitcipher Labs LLP), **Mudrex** (RPFAS Technologies Pvt.\ Ltd.), and **Delta Exchange India** (Excelium Technologies Pvt.\ Ltd.).
+
+\subsection{Phase 1: Two-Layer Corpus Construction}
+\textbf{Layer 1 (Stated Compliance):} We archived public Terms \& Conditions, privacy policies, security disclosures, PoR/audit attestations, FIU-IND registration disclosures, and BWA-SRB commitments as of December 2026.
+
+\textbf{Layer 2 (Grounded Reality):} Following \citet{yavas2026bridging} and \citet{olushola2025cybersecurity}, we compiled verified 2024--2026 Indian exchange security breaches, third-party SaaS leaks, upstream liquidity disruptions, and ED FEMA enforcement actions. Every included event satisfied a materiality threshold ($>\$50{,}000$ financial loss, $>24$\,hours operational disruption, verified user PII exposure, or formal Section~37 statutory search), was cross-verified across at least two independent sources (official exchange notices, blockchain forensics, investigative reporting, or ED releases), and was deduplicated by venue, date, and on-chain evidence. This yielded 11 verified incidents across the sample (with CoinSwitch recording zero verified 2024--2026 incidents).
+
+\subsection{Phase 2 \& 3: 85-Criterion Coding and BCMS Incident Mapping}
+We adapted all 85 criteria of \citet{ordekian2025raising} (Table~1 and Tables~3--6 of their study) to India's PMLA/FIU-IND, FEMA, IT Act/CERT-In, DPDP Act 2023, and BWA-SRB perimeter. Each criterion $j \in \{1,\dots,85\}$ was coded on Ordekian et al.'s four-state scale---$\checkmark$ (required statutory practice present), $(\checkmark)$ (best practice present), $(\times)$ (best practice missing/contradicted), and $\times$ (statutory practice missing/contradicted)---and mapped to a uniform alignment indicator $c_{i,j} \in \{0,1\}$ (where adverse clauses such as classifying cyberattacks as \textit{force majeure} or disclosing unsegregated omnibus pools receive $0$ when present). Per-exchange Procedural Compliance ($S_{\text{comp}}(i) \in [0,100]$) and pillar scores ($S_{\text{comp},k}(i)$ for $k=1,\dots,4$) equal the percentage of aligned criteria.
+
+For Layer 2, each of the 11 verified incidents was coded using \citet{yavas2026bridging}'s four-step procedure (primary vector, secondary enabling factors, technical/OWASP weakness, and organizational/BCMS control mapping as Primary [`P`], Secondary [`S`], or not implicated [`-`]). To construct an auditable Grounded Operational Resilience vector $\mathbf{S}_{\text{resil}}(i) = (S_{\text{resil},1},\dots,S_{\text{resil},4})$ aligned with the four pillars, each pillar begins at 100 and incurs deterministic, pre-specified deductions:
+\begin{itemize}
+  \item \textbf{P1 (Legitimacy):} $-50$ for 2024--2026 ED FEMA Section~37 search; $-25$ for cross-border corporate/restructuring entity dispute.
+  \item \textbf{P2 (Operational Risk):} $-60$ for catastrophic custody loss ($>\$100$\,M), $-40$ for major breach ($\$10\text{--}100$\,M), $-25$ for moderate hot-wallet/key breach ($\$50\text{K--}10$\,M), $-20$ for repeat deprecated-wallet loss, $-20$ per third-party SaaS PII breach, and $-10$ for $>24$\,h upstream liquidity disruption.
+  \item \textbf{P3 (Liability \& Redress):} $-70$ for loss socialization / $>12$-month withdrawal freeze under \textit{force majeure}; $-15$ for prolonged ($>72$\,h) service freeze without immediate redress; $0$ where corporate treasury absorbed losses without user haircuts.
+  \item \textbf{P4 (Incident Disclosure):} $-35$ for initial denial / ``false alarm'' later reversed; $-25$ for $>12$\,h confirmation delay until external sleuth disclosure; $-25$ for omitting impacted user counts in vendor breach notices; $-15$ for opaque/prolonged outage communication.
+\end{itemize}
+All pillar scores are floored at $0$, and overall $S_{\text{resil}}(i) = \frac{1}{4}\sum_{k=1}^4 S_{\text{resil},k}(i)$.
+
+\subsection{Phase 4: Compliance-Grounding Metrics and Bootstrap Inference}
+Following \citet{adhikari_grounding}, we compute:
+\begin{align}
+  \Delta_{CG}(s) &= \frac{1}{\sqrt{4}}\left\|\mathbf{S}_{\text{comp}}^{\text{norm}}(s) - \mathbf{S}_{\text{resil}}^{\text{norm}}(s)\right\|_2 \in [0,1], \\
+  M_{\text{audit}} &= 1 - \frac{I(S;C)}{H(S)} = \frac{H(S \mid C)}{H(S)} \in [0,1], \\
+  \text{FCR} &= \frac{P(C=1 \mid s \in S_{\text{vuln}})}{P(C=1 \mid s \in S_{\text{resil}})},
+\end{align}
+where $\mathbf{S}^{\text{norm}} = \mathbf{S}/100$, $C=\mathbb{I}[S_{\text{comp}} \ge \text{median}(S_{\text{comp}})]$ denotes high stated compliance, and $S=\mathbb{I}[S_{\text{resil}} \ge 75]$ distinguishes grounded resilient ($S_{\text{resil}}$) from breached/vulnerable ($S_{\text{vuln}}$) exchanges. We report Pearson $r$, Spearman $\rho$, threshold sensitivity checks ($S_{\text{comp}} \ge 55\%$, strict zero-incident $S_{\text{resil}}=100$, and 3-state discretization), and 95\% confidence intervals from 10,000 bootstrap resamples.
+
+\section{Empirical Results: The Four Pillars}
+Table~\ref{tab:pillars} and Table~\ref{tab:exchanges} summarize Layer 1 alignment and Layer 2 resilience across all seven exchanges and four pillars (Figure~\ref{fig:heatmap}).
+
+\begin{table}[H]
+\centering
+\caption{Cross-Exchange Stated Compliance vs.\ Grounded Resilience by Pillar ($N=7$).}
+\label{tab:pillars}
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Pillar} & \textbf{Criteria} & \textbf{Mean $S_{\text{comp}}$} & \textbf{SD} & \textbf{Mean $S_{\text{resil}}$} & \textbf{SD} & \textbf{Mean $|$Gap$|$} \\
+\midrule
+P1: Institutional Legitimacy & 9 & 87.30\% & 10.00 & 75.00\% & 25.00 & 21.83 \\
+P2: Operational Risk Management & 23 & 29.19\% & 12.48 & 69.29\% & 38.56 & 53.88 \\
+P3: Exchange Liability & 11 & 19.48\% & 6.27 & 87.86\% & 26.12 & 68.38 \\
+P4: Incident Mgmt.\ \& Disclosure & 42 & 67.01\% & 4.85 & 71.43\% & 32.24 & 25.17 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Exchange-Level Two-Layer Audit Scores, Incident Losses, and Compliance-Grounding Gaps.}
+\label{tab:exchanges}
+\begin{tabular}{lccccccc}
+\toprule
+\textbf{Exchange} & \textbf{Aligned (/85)} & \textbf{$S_{\text{comp}}$ (\%)} & \textbf{Stat.\ (/53)} & \textbf{Incidents} & \textbf{Loss (\$M)} & \textbf{$S_{\text{resil}}$ (\%)} & \textbf{$\Delta_{CG}^{(4)}$} \\
+\midrule
+CoinDCX & 51 & 60.00 & 64.15\% & 5 & 59.99 & 43.75 & 0.5662 \\
+WazirX & 45 & 52.94 & 56.60\% & 2 & 230.00 & 46.25 & 0.0919 \\
+ZebPay & 49 & 57.65 & 60.38\% & 1 & 0.00 & 88.75 & 0.4583 \\
+Unocoin & 40 & 47.06 & 45.28\% & 1 & 0.20 & 77.50 & 0.4451 \\
+CoinSwitch & 44 & 51.76 & 56.60\% & 0 & 0.00 & 100.00 & 0.5743 \\
+Mudrex & 44 & 51.76 & 56.60\% & 1 & 0.00 & 87.50 & 0.6162 \\
+Delta Exchange India & 41 & 48.24 & 56.60\% & 1 & 0.00 & 87.50 & 0.6322 \\
+\midrule
+\textbf{Sample Mean} & \textbf{44.86} & \textbf{52.77} & \textbf{56.60\%} & \textbf{1.57} & \textbf{Total: 290.19} & \textbf{75.89} & \textbf{0.4835} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Pillar 1: Institutional Legitimacy (Paper Registration vs.\ FEMA Reality)}
+Every sampled platform discloses an identifiable Indian corporate entity, physical office address, governing Indian law, and FIU-IND registration (mean $S_{\text{comp},1}=87.30\%$). Four exchanges---CoinDCX, ZebPay, CoinSwitch, and Mudrex---additionally display ISO/IEC 27001:2022 (and SOC~2 Type~II for Mudrex). However, FIU-IND registration reflects AML reporting rather than prudential or foreign-exchange clearance: in October--November 2026, the ED executed FEMA Section~37 searches at Mudrex/Instadapp ($>$INR~5,000\,crore / $\sim$\$538\,M alleged cross-border stablecoin flows), CoinDCX, and Delta Exchange India over alleged offshore entity mirroring and unauthorized derivatives/tokenized-stock routing \citep{ed2026fema}. Meanwhile, WazirX's cross-border corporate split between Zanmai Labs Pvt.\ Ltd.\ and Singapore-based Zettai Pte.\ Ltd.\ complicated post-breach creditor jurisdiction.
+
+\subsection{Pillar 2: Operational Risk Management}
+Operational Risk Management exhibits acute disclosure scarcity (mean $S_{\text{comp},2}=29.19\%$, ranging from 13.04\% at Delta Exchange India to 47.83\% at CoinDCX). While platforms highlight bug bounties (5/7), hybrid hot/cold wallets (6/7), and periodic PoR/security audits (6/7), concrete technical specifications---such as explicit cold-storage share (1/7: Unocoin $>90\%$), air-gapped signing, Hardware Security Modules (HSMs), and inter-user fund segregation---are overwhelmingly absent. Delta Exchange India's T\&Cs explicitly state that assets may be held in ``omnibus accounts, pooled wallets\dots\ or ledger-accounting arrangements,'' creating legal commingling risk in insolvency. Real-world failures repeatedly bypassed superficial posture: CoinDCX's ISO~27001:2022 certification did not prevent endpoint malware on an engineer's laptop (\$44\,M, July 2025) or a retired TRON deposit-sweeping failure (15.99\,M USDT, October 2026); Unocoin's BitGo/Fireblocks freezes were bypassed using an unrotated 8-year-old paper backup key in a 2-of-3 multisig (\$200\,K, November 2026); and WazirX's 2024 multisig breach (\$230\,M) occurred under third-party Liminal Custody before its January 2026 Fireblocks MPC migration.
+
+\subsection{Pillar 3: Exchange Liability}
+Exchange Liability is the weakest statutory alignment pillar (mean $S_{\text{comp},3}=19.48\%$). Six of seven exchanges contractually disclaim liability for service performance, cybercrime/hacking theft, data breaches, and unauthorized account access, while shifting operational risk onto users. Five exchanges (CoinDCX, WazirX, ZebPay, Unocoin, and Delta Exchange India) explicitly classify cyberattacks, hacking, or third-party failures under contractual \textit{force majeure} clauses. Following its July 2024 hack, WazirX invoked \textit{force majeure}, froze withdrawals for over 15 months, and socialized losses via Singapore court restructuring and Recovery Tokens. By contrast, CoinDCX (backed by its INR~50\,crore / $\sim$\$6\,M Crypto Investor Protection Fund and corporate treasury) and Unocoin absorbed their \$59.99\,M and \$200\,K losses without user haircuts---demonstrating that retail protection in India currently relies on discretionary balance-sheet solvency rather than enforceable contractual or statutory liability.
+
+\subsection{Pillar 4: Incident Management and Disclosure}
+Exchanges score moderately on Paper Incident Management (mean $S_{\text{comp},4}=67.01\%$) solely because T\&Cs extensively codify \textit{ex ante} user prohibitions (AML/CFT, fraud, unauthorized access) and unilateral \textit{ex post} account freezes (Pillar~4 average inflated by 14 conduct restrictions and 7 unilateral enforcement powers). On actual \textit{ex post} cyber incident notification to users, however, commitments collapse: only Delta Exchange India's privacy policy explicitly commits to notifying users and regulators of personal data breaches where legally required, while CoinDCX and CoinSwitch rely on discretionary ``may notify'' phrasing. Grounded Layer 2 behavior confirms systemic opacity: CoinDCX delayed confirming its \$44\,M breach for 17 hours until ZachXBT and Cyvers flagged on-chain outflows and initially termed its October 2026 15.99\,M USDT outflow a ``false alarm''; Unocoin denied its breach for five days before reversing course; and all three Plotline/MoEngage vendor breach notices (CoinDCX, WazirX, ZebPay) omitted exact affected-user counts.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/fig2_four_pillar_heatmap.png}
+  \caption{Four-pillar comparison of Layer 1 MiCA/DORA alignment ($S_{\text{comp},k}$) and Layer 2 incident-grounded operational resilience ($S_{\text{resil},k}$) across seven Indian exchanges.}
+  \label{fig:heatmap}
+\end{figure}
+
+\section{Quantifying the Masking Effect and BCMS Blind Spots}
+\subsection{The Compliance-Grounding Gap, Audit Masking, and FCR}
+Figure~\ref{fig:scatter} illustrates the decoupling between stated paper compliance and grounded operational resilience. CoinDCX achieves the highest paper compliance ($S_{\text{comp}}=60.00\%$) yet records the lowest grounded resilience ($S_{\text{resil}}=43.75\%$), whereas CoinSwitch posts moderate paper compliance ($51.76\%$) with zero verified 2024--2026 incidents ($S_{\text{resil}}=100.00\%$). Across the sample, Pearson correlation is negative ($r=-0.4394, p=0.324$, 95\% bootstrap CI $[-0.8952, 0.7020]$; Spearman $\rho=-0.2455, p=0.596$).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/fig1_compliance_vs_resilience.png}
+  \caption{(a) Divergence between stated compliance ($S_{\text{comp}}$) and grounded resilience ($S_{\text{resil}}$); (b) Compliance-Grounding scatter showing inverse decoupling ($r=-0.44$).}
+  \label{fig:scatter}
+\end{figure}
+
+Applying \citet{adhikari_grounding}'s metrics confirms severe audit masking (Figure~\ref{fig:bootstrap}):
+\begin{itemize}
+  \item \textbf{Compliance-Grounding Gap:} Mean 4-pillar $\overline{\Delta}_{CG}^{(4)} = 0.4835$ (95\% bootstrap CI $[0.3408, 0.5878]$); mean scalar gap $= 0.2967$ (95\% CI $[0.1969, 0.3883]$). Note that $\Delta_{CG}$ captures unsigned divergence: CoinDCX ($+0.1625$) and WazirX ($+0.0669$) exhibit positive over-claiming illusions, whereas CoinSwitch ($-0.4824$) reflects conservative paper disclosure relative to an incident-free operational record.
+  \item \textbf{Audit Masking Index:} Baseline binary entropy of grounded resilience is $H(S)=0.8631$\,bits, conditional entropy given paper compliance is $H(S \mid C)=0.6935$\,bits, and mutual information is only $I(S;C)=0.1696$\,bits, yielding $M_{\text{audit}}=0.8035$ (95\% bootstrap CI $[0.4560, 1.0000]$). Over 80\% of operational risk uncertainty remains uncaptured by public compliance disclosures. Sensitivity checks yield $M_{\text{audit}}=0.9285$ (at a 55\% compliance threshold), $M_{\text{audit}}=0.8715$ (under strict zero-incident resilience), and $M_{\text{audit}}=0.6999$ (3-state discretization).
+  \item \textbf{False Confidence Ratio:} Under the baseline median split, $P(C=1 \mid s \in S_{\text{vuln}})=1.00$ versus $P(C=1 \mid s \in S_{\text{resil}})=0.60$, producing $\text{FCR}=1.67$ (Haldane--Anscombe smoothed $\text{FCR}=1.43$, 95\% CI $[0.9091, 3.5000]$; rising to $\text{FCR}=2.50$ at the 55\% compliance cutoff). High paper compliance claims offer zero protective discriminant validity and disproportionately characterize breached venues.
+\end{itemize}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/fig4_bootstrap_masking_sensitivity.png}
+  \caption{10,000-iteration bootstrap distributions for (a) mean 4-pillar $\overline{\Delta}_{CG}$ and (b) Audit Masking Index $M_{\text{audit}}$.}
+  \label{fig:bootstrap}
+\end{figure}
+
+\subsection{BCMS-25 Blind-Spot Analysis}
+Mapping all 11 verified Indian incidents to \citet{yavas2026bridging}'s 25 controls (Figure~\ref{fig:bcms}) reveals a sharp concentration in off-chain governance, third-party supply chains, and key-lifecycle hygiene rather than protocol-layer cryptography (BCMS-02, BCMS-03, BCMS-18, BCMS-23, and BCMS-24 show zero implications):
+\begin{enumerate}
+  \item \textbf{BCMS-22 (Blockchain governance \& compliance)} and \textbf{BCMS-01 (Blockchain-specific threat analysis)}: implicated in all 11/11 incidents (5 Primary / 6 Secondary and 4 Primary / 7 Secondary, respectively).
+  \item \textbf{BCMS-21 (Security of third-party service integration)}: implicated in 9/11 incidents (5 Primary---WazirX/Liminal, CoinDCX/Binance, CoinDCX/Plotline, WazirX/MoEngage, ZebPay/MoEngage---plus 4 Secondary).
+  \item \textbf{BCMS-05 (Transaction audit \& monitoring)}, \textbf{BCMS-15 (Blockchain incident response)}, and \textbf{BCMS-19 (Secure architectural design)}: each implicated in 8/11 incidents (72.7\%).
+  \item \textbf{BCMS-13 (Off-chain data security policies)} and \textbf{BCMS-16 (Administrator access controls)}: implicated in 7/11 incidents (63.6\%), directly reflecting Plotline/MoEngage SaaS exposures and CoinDCX endpoint malware.
+  \item \textbf{BCMS-04 (Cryptographic key management)}, \textbf{BCMS-09 (User wallet protection)}, and \textbf{BCMS-25 (Secure backup storage)}: primary drivers across all four direct asset-loss compromises (WazirX, CoinDCX July 2025 \& Oct 2026, and Unocoin's 8-year-old paper backup key).
+\end{enumerate}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/fig3_bcms_incident_matrix.png}
+  \caption{(a) Yavas \& Br\"omme BCMS-25 relevance across 11 verified 2024--2026 Indian incidents; (b) ranked control underrepresentation.}
+  \label{fig:bcms}
+\end{figure}
+
+\section{Policy and Technical Recommendations for India}
+\begin{enumerate}
+  \item \textbf{Replace Static Attestations with Continuous CBOM Telemetry:} Static ISO~27001 badges and point-in-time SRS~4400 PoR snapshots failed to detect CoinDCX's deprecated TRON addresses or Unocoin's 8-year-old paper backup key. Following \citet{adhikari_grounding}, FIU-IND and BWA-SRB should mandate machine-readable \textit{Cryptographic Bills of Materials (CBOMs)} cataloging active and deprecated key pairs, multisig/MPC quorums, backup media lifecycles, and custodian API permissions, coupled with continuous automated sweeping verification.
+  \item \textbf{Enforce BCMS-Aligned Key-Lifecycle and SaaS Vendor Isolation:} Mandating BCMS-04, BCMS-13, BCMS-21, and BCMS-25 requires: (a) cryptographic rotation and revocation of legacy backup keys with strict custody-provider policy locks; (b) hard network/data minimization between core exchange KYC/banking metadata and third-party marketing/engagement SaaS (Plotline, MoEngage); and (c) independent transaction-simulation verification for multisig/MPC signers (BCMS-19/20) to prevent Bybit- and WazirX-style interface spoofing.
+  \item \textbf{Resilience-Linked Statutory Liability and Mandatory Breach SLAs:} Adapting \citet{ordekian2025raising}'s recommendation linking MiCA Article~75(8) to DORA ICT duties, Indian law (or enforceable BWA-SRB binding charters) should bar exchanges from invoking \textit{force majeure} for preventable cyberattacks, endpoint malware, or vendor leaks. Any asset or data loss enabled by non-compliance with baseline BCMS controls should be deemed legally \textit{attributable} to the exchange, backed by segregated user-asset trusts (prohibiting unconsented omnibus commingling) and alignment with CERT-In's 6-hour incident reporting rule plus mandatory 24-hour user disclosure specifying impacted counts.
+\end{enumerate}
+
+\section{Limitations and Conclusion}
+This audit shares the public-disclosure constraint noted by \citet{ordekian2025raising} and \citet{yavas2026bridging}: internal security controls and undisclosed silent breaches cannot be directly observed, and the Indian sample ($N=7$) yields wide bootstrap intervals on $M_{\text{audit}}$ ($[0.456, 1.000]$) and $r$ ($[-0.895, 0.702]$). Moreover, EU MiCA/DORA rules function here as an international structural benchmark rather than a test of domestic Indian illegality. Nevertheless, the empirical evidence is unequivocal: India's tax-and-AML regulatory perimeter produces high formal legitimacy scores (87.30\%) alongside severe operational blind spots (29.19\%) and near-universal liability disclaimers (19.48\%), yielding an Audit Masking Index of $0.8035$ and $\text{FCR}=1.67$. Closing India's Compliance-Grounding Gap requires moving beyond self-certified paper compliance to verifiable cryptographic telemetry, third-party isolation, and resilience-linked custodial accountability.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+\end{document}

@@ -1,0 +1,86 @@
+﻿criterion_id,pillar,sub_category,criterion_name,requirement_type,polarity,CoinDCX,CoinDCX_symbol,WazirX,WazirX_symbol,ZebPay,ZebPay_symbol,Unocoin,Unocoin_symbol,CoinSwitch,CoinSwitch_symbol,Mudrex,Mudrex_symbol,Delta Exchange India,Delta Exchange India_symbol
+ORD-01,Institutional Legitimacy,Basic Requirements,Identifiable Legal Person,Statutory_53,Positive,1,✓,1,✓,1,✓,1,✓,1,✓,1,✓,1,✓
+ORD-02,Institutional Legitimacy,Basic Requirements,Unidentifiable Legal Person,Statutory_53,Adverse,1,✓,1,✓,1,✓,1,✓,1,✓,1,✓,1,✓
+ORD-03,Institutional Legitimacy,Basic Requirements,Detailed Physical Address - Stated,Statutory_53,Positive,1,✓,1,✓,1,✓,1,✓,1,✓,1,✓,1,✓
+ORD-04,Institutional Legitimacy,Basic Requirements,Broad Physical Location - Stated,Statutory_53,Adverse,1,✓,1,✓,1,✓,1,✓,1,✓,1,✓,1,✓
+ORD-05,Institutional Legitimacy,Basic Requirements,Contact Information - Stated,Statutory_53,Positive,1,✓,1,✓,1,✓,1,✓,1,✓,1,✓,1,✓
+ORD-06,Institutional Legitimacy,Basic Requirements,Applicable Law - Stated,Statutory_53,Positive,1,✓,1,✓,1,✓,1,✓,1,✓,1,✓,1,✓
+ORD-07,Institutional Legitimacy,Licensing,Licensed as Exchange (FIU-IND / Statutory Registration),Statutory_53,Positive,1,✓,1,✓,1,✓,1,✓,1,✓,1,✓,1,✓
+ORD-08,Institutional Legitimacy,Licensing,Licensed as Exchange - Multiple / Cross-Border,Practice_32,Positive,0,(✗),0,(✗),1,(✓),0,(✗),0,(✗),1,(✓),0,(✗)
+ORD-09,Institutional Legitimacy,Licensing,Security Certificate - Stated (ISO 27001 / SOC 2),Practice_32,Positive,1,(✓),0,(✗),1,(✓),0,(✗),1,(✓),1,(✓),0,(✗)
+ORD-10,Operational Risk Management,Security Measures,Penetration Testing,Statutory_53,Positive,1,✓,0,✗,1,✓,0,✗,0,✗,1,✓,0,✗
+ORD-11,Operational Risk Management,Security Measures,Bug Bounty Program,Statutory_53,Positive,1,✓,1,✓,1,✓,0,✗,1,✓,0,✗,1,✓
+ORD-12,Operational Risk Management,Security Measures,Anomaly Detection / 24x7 Monitoring,Statutory_53,Positive,1,✓,1,✓,1,✓,0,✗,1,✓,0,✗,1,✓
+ORD-13,Operational Risk Management,Security Measures,DDoS Countermeasures,Statutory_53,Positive,0,✗,0,✗,1,✓,0,✗,0,✗,0,✗,0,✗
+ORD-14,Operational Risk Management,Security Measures,Past Compromises Review / Lessons Learned,Statutory_53,Positive,0,✗,1,✓,0,✗,0,✗,0,✗,0,✗,0,✗
+ORD-15,Operational Risk Management,Security Measures,Independent Security / PoR Audit,Statutory_53,Positive,1,✓,1,✓,1,✓,1,✓,1,✓,1,✓,0,✗
+ORD-16,Operational Risk Management,Security Measures,Personnel Background Check,Statutory_53,Positive,0,✗,0,✗,0,✗,0,✗,0,✗,0,✗,0,✗
+ORD-17,Operational Risk Management,Security Measures,In-Office Security Policy,Statutory_53,Positive,0,✗,0,✗,0,✗,0,✗,0,✗,0,✗,0,✗
+ORD-18,Operational Risk Management,Security Measures,Role-Based Access Control (RBAC),Statutory_53,Positive,1,✓,0,✗,1,✓,0,✗,0,✗,1,✓,0,✗
+ORD-19,Operational Risk Management,Wallet Custody Policies,Fund Segregation (Exchange vs. User),Statutory_53,Positive,0,✗,0,✗,0,✗,0,✗,0,✗,0,✗,1,✓
+ORD-20,Operational Risk Management,Wallet Custody Policies,Omnibus Account Disclosure,Practice_32,Adverse,0,(✗),0,(✗),0,(✗),0,(✗),0,(✗),0,(✗),0,(✗)
+ORD-21,Operational Risk Management,Wallet Custody Policies,Hot and Cold Wallets Architecture,Statutory_53,Positive,1,✓,1,✓,1,✓,1,✓,1,✓,1,✓,0,✗
+ORD-22,Operational Risk Management,Wallet Custody Policies,Portion Stored Offline Stated (%),Practice_32,Positive,0,(✗),0,(✗),0,(✗),1,(✓),0,(✗),0,(✗),0,(✗)
+ORD-23,Operational Risk Management,Securing Wallets,Wallet (Cold) - Air-Gapped,Practice_32,Positive,0,(✗),0,(✗),0,(✗),0,(✗),0,(✗),0,(✗),0,(✗)
+ORD-24,Operational Risk Management,Securing Wallets,Wallet - Multisignature,Practice_32,Positive,1,(✓),1,(✓),1,(✓),1,(✓),0,(✗),0,(✗),0,(✗)
+ORD-25,Operational Risk Management,Securing Wallets,Wallet (Cold) - Encryption (Any),Practice_32,Positive,1,(✓),0,(✗),0,(✗),1,(✓),0,(✗),1,(✓),0,(✗)
+ORD-26,Operational Risk Management,Securing Wallets,Wallet - Processor Protection (HSM / TEE),Practice_32,Positive,0,(✗),0,(✗),0,(✗),0,(✗),0,(✗),0,(✗),0,(✗)
+ORD-27,Operational Risk Management,Securing Wallets,Wallet - Offsite Geographically Distributed,Practice_32,Positive,0,(✗),0,(✗),0,(✗),1,(✓),0,(✗),0,(✗),0,(✗)
+ORD-28,Operational Risk Management,Securing Wallets,Wallet - Multiparty Computation (MPC),Practice_32,Positive,1,(✓),1,(✓),1,(✓),1,(✓),0,(✗),0,(✗),0,(✗)
+ORD-29,Operational Risk Management,Securing Wallets,Delay Transactions / Time-Locks,Practice_32,Positive,0,(✗),0,(✗),0,(✗),0,(✗),0,(✗),0,(✗),0,(✗)
+ORD-30,Operational Risk Management,Securing Wallets,Remote Backup Keys Governance,Practice_32,Positive,0,(✗),0,(✗),0,(✗),1,(✓),0,(✗),0,(✗),0,(✗)
+ORD-31,Operational Risk Management,Securing Wallets,Insurance / Protection Fund - Limited,Statutory_53,Positive,1,✓,0,✗,0,✗,0,✗,0,✗,0,✗,0,✗
+ORD-32,Operational Risk Management,Securing Wallets,Insurance / Compensation - Explicitly Unavailable,Statutory_53,Adverse,1,✓,0,✗,0,✗,0,✗,0,✗,0,✗,0,✗
+ORD-33,Exchange Liability,Disclaiming Liability,Reasonable Efforts to Operate/Maintain Service,Statutory_53,Positive,1,✓,1,✓,1,✓,1,✓,1,✓,1,✓,1,✓
+ORD-34,Exchange Liability,Disclaiming Liability,Not Liable - Service Performance / Outages,Statutory_53,Adverse,0,✗,0,✗,0,✗,0,✗,0,✗,0,✗,0,✗
+ORD-35,Exchange Liability,Disclaiming Liability,Not Liable - Cybercrime / Hacking Theft,Statutory_53,Adverse,0,✗,0,✗,0,✗,0,✗,0,✗,0,✗,0,✗
+ORD-36,Exchange Liability,Disclaiming Liability,Not Liable - Data Breach / Data Loss,Statutory_53,Adverse,0,✗,0,✗,0,✗,0,✗,0,✗,0,✗,0,✗
+ORD-37,Exchange Liability,Disclaiming Liability,Force Majeure - Security Breaches / Cyberattacks,Statutory_53,Adverse,0,✗,0,✗,0,✗,0,✗,1,✓,1,✓,0,✗
+ORD-38,Exchange Liability,Disclaiming Liability,Not Liable - Unauthorised Access,Statutory_53,Adverse,0,✗,0,✗,0,✗,0,✗,0,✗,0,✗,0,✗
+ORD-39,Exchange Liability,Disclaiming Liability,User Liable - Any Account Activity,Statutory_53,Adverse,0,✗,0,✗,0,✗,0,✗,0,✗,0,✗,0,✗
+ORD-40,Exchange Liability,Accepting Liability,Accept Liability - Conditional (Capped / Gross Negligence),Statutory_53,Positive,1,✓,1,✓,1,✓,0,✗,1,✓,1,✓,1,✓
+ORD-41,Exchange Liability,Accepting Liability,Accept Liability - Theft if Exchange Negligent,Statutory_53,Positive,0,✗,0,✗,0,✗,0,✗,0,✗,0,✗,0,✗
+ORD-42,Exchange Liability,Accepting Liability,Accept Liability - Loss of MoA Control if Exchange Negligent,Statutory_53,Positive,0,✗,0,✗,0,✗,0,✗,0,✗,0,✗,0,✗
+ORD-43,Exchange Liability,Accepting Liability,Conditional Refund Granted - Unauthorised Transactions,Statutory_53,Positive,0,✗,0,✗,0,✗,0,✗,0,✗,0,✗,0,✗
+ORD-44,Incident Management & Disclosure,Ex Ante Conduct Restrictions,Allow Account Access Control to 3rd Party - Prohibited,Practice_32,Positive,1,(✓),1,(✓),1,(✓),1,(✓),1,(✓),1,(✓),1,(✓)
+ORD-45,Incident Management & Disclosure,Ex Ante Conduct Restrictions,Account Only Used by User,Practice_32,Positive,1,(✓),1,(✓),1,(✓),1,(✓),1,(✓),1,(✓),1,(✓)
+ORD-46,Incident Management & Disclosure,Ex Ante Conduct Restrictions,User Must Notify Exchange of Unauthorized Access,Practice_32,Positive,1,(✓),1,(✓),1,(✓),1,(✓),1,(✓),1,(✓),1,(✓)
+ORD-47,Incident Management & Disclosure,Ex Ante Conduct Restrictions,Help/Gain Unauthorized Access - Prohibited,Statutory_53,Positive,1,✓,1,✓,1,✓,1,✓,1,✓,1,✓,1,✓
+ORD-48,Incident Management & Disclosure,Ex Ante Conduct Restrictions,Violate Exchange Computers - Prohibited,Statutory_53,Positive,1,✓,1,✓,1,✓,1,✓,1,✓,1,✓,1,✓
+ORD-49,Incident Management & Disclosure,Ex Ante Conduct Restrictions,Scraping Website - Prohibited,Statutory_53,Positive,1,✓,1,✓,1,✓,1,✓,1,✓,1,✓,1,✓
+ORD-50,Incident Management & Disclosure,Ex Ante Conduct Restrictions,Fraud - Prohibited,Statutory_53,Positive,1,✓,1,✓,1,✓,1,✓,1,✓,1,✓,1,✓
+ORD-51,Incident Management & Disclosure,Ex Ante Conduct Restrictions,Market Abuse - Prohibited,Statutory_53,Positive,1,✓,1,✓,1,✓,0,✗,1,✓,1,✓,1,✓
+ORD-52,Incident Management & Disclosure,Ex Ante Conduct Restrictions,Terrorist Financing - Prohibited,Statutory_53,Positive,1,✓,1,✓,1,✓,1,✓,1,✓,1,✓,1,✓
+ORD-53,Incident Management & Disclosure,Ex Ante Conduct Restrictions,Money Laundering - Prohibited,Statutory_53,Positive,1,✓,1,✓,1,✓,1,✓,1,✓,1,✓,1,✓
+ORD-54,Incident Management & Disclosure,Ex Ante Conduct Restrictions,Cryptocurrency Mixers - Prohibited,Practice_32,Positive,0,(✗),0,(✗),0,(✗),0,(✗),0,(✗),0,(✗),0,(✗)
+ORD-55,Incident Management & Disclosure,Ex Ante Conduct Restrictions,Underground Markets / Darknet - Prohibited,Practice_32,Positive,0,(✗),0,(✗),0,(✗),0,(✗),0,(✗),0,(✗),0,(✗)
+ORD-56,Incident Management & Disclosure,Ex Ante Conduct Restrictions,Damaging Exchange's Interest - Prohibited,Practice_32,Positive,1,(✓),1,(✓),1,(✓),1,(✓),1,(✓),1,(✓),1,(✓)
+ORD-57,Incident Management & Disclosure,Ex Ante Conduct Restrictions,Any Illegal Activity - Prohibited,Practice_32,Positive,1,(✓),1,(✓),1,(✓),1,(✓),1,(✓),1,(✓),1,(✓)
+ORD-58,Incident Management & Disclosure,Ex Post Enforcement: Direct,Account Control - Security Concern,Statutory_53,Positive,1,✓,1,✓,1,✓,1,✓,1,✓,1,✓,1,✓
+ORD-59,Incident Management & Disclosure,Ex Post Enforcement: Direct,Discontinue/Suspend Platform - Security Breach,Statutory_53,Positive,1,✓,1,✓,1,✓,1,✓,1,✓,1,✓,1,✓
+ORD-60,Incident Management & Disclosure,Ex Post Enforcement: Direct,Account Control - Platform Malfunction,Statutory_53,Positive,1,✓,1,✓,1,✓,1,✓,1,✓,1,✓,1,✓
+ORD-61,Incident Management & Disclosure,Ex Post Enforcement: Direct,Account Control - ToS/Law Violation,Practice_32,Positive,1,(✓),1,(✓),1,(✓),1,(✓),1,(✓),1,(✓),1,(✓)
+ORD-62,Incident Management & Disclosure,Ex Post Enforcement: Direct,Transaction Control - ToS/Law Violation,Practice_32,Positive,1,(✓),1,(✓),1,(✓),1,(✓),1,(✓),1,(✓),1,(✓)
+ORD-63,Incident Management & Disclosure,Ex Post Enforcement: Direct,Service Use Control - ToS/Law Violation,Practice_32,Positive,1,(✓),1,(✓),1,(✓),1,(✓),1,(✓),1,(✓),1,(✓)
+ORD-64,Incident Management & Disclosure,Ex Post Enforcement: Direct,Withhold Funds,Practice_32,Positive,1,(✓),1,(✓),1,(✓),1,(✓),1,(✓),1,(✓),1,(✓)
+ORD-65,Incident Management & Disclosure,Ex Post Enforcement: Indirect,Warn All Users,Practice_32,Positive,1,(✓),1,(✓),1,(✓),0,(✗),0,(✗),0,(✗),0,(✗)
+ORD-66,Incident Management & Disclosure,Ex Post Enforcement: Indirect,Warn Violators,Practice_32,Positive,0,(✗),0,(✗),0,(✗),0,(✗),0,(✗),0,(✗),0,(✗)
+ORD-67,Incident Management & Disclosure,Ex Post Enforcement: Indirect,Publish Violations / Enforcement,Statutory_53,Positive,0,✗,0,✗,0,✗,0,✗,0,✗,0,✗,0,✗
+ORD-68,Incident Management & Disclosure,Ex Post Enforcement: Indirect,Delete Violations / Content,Statutory_53,Positive,1,✓,1,✓,1,✓,0,✗,1,✓,1,✓,1,✓
+ORD-69,Incident Management & Disclosure,Ex Post Public Authorities,Notify Authorities (Proactive),Practice_32,Positive,1,(✓),1,(✓),1,(✓),1,(✓),1,(✓),1,(✓),1,(✓)
+ORD-70,Incident Management & Disclosure,Ex Post Public Authorities,Response - Share Information,Statutory_53,Positive,1,✓,1,✓,1,✓,1,✓,1,✓,1,✓,1,✓
+ORD-71,Incident Management & Disclosure,Ex Post Public Authorities,Response - Freeze/Sequestrate Funds,Statutory_53,Positive,1,✓,1,✓,1,✓,1,✓,1,✓,1,✓,1,✓
+ORD-72,Incident Management & Disclosure,Ex Post Public Authorities,Response - Action on Account,Statutory_53,Positive,1,✓,1,✓,1,✓,1,✓,1,✓,1,✓,1,✓
+ORD-73,Incident Management & Disclosure,Ex Post Public Authorities,Will Not Inform User of Authority Cooperation,Practice_32,Positive,1,(✓),1,(✓),1,(✓),0,(✗),1,(✓),1,(✓),1,(✓)
+ORD-74,Incident Management & Disclosure,Ex Post Public Authorities,Will Inform User - Unless Prevented by Law,Practice_32,Positive,0,(✗),0,(✗),0,(✗),0,(✗),0,(✗),0,(✗),0,(✗)
+ORD-75,Incident Management & Disclosure,Ex Post Public Authorities,Will Inform User - Unless Security Reasons,Practice_32,Positive,0,(✗),0,(✗),0,(✗),0,(✗),0,(✗),0,(✗),0,(✗)
+ORD-76,Incident Management & Disclosure,Ex Post Public Authorities,Best Security Measures Commitment,Statutory_53,Positive,1,✓,1,✓,1,✓,1,✓,1,✓,1,✓,1,✓
+ORD-77,Incident Management & Disclosure,Ex Post Public Authorities,Adhere to Standards and Laws,Statutory_53,Positive,1,✓,1,✓,1,✓,1,✓,1,✓,1,✓,1,✓
+ORD-78,Incident Management & Disclosure,Ex Post Cyber Notification,Will Notify - Account Security Risk,Statutory_53,Positive,0,✗,0,✗,0,✗,0,✗,0,✗,0,✗,1,✓
+ORD-79,Incident Management & Disclosure,Ex Post Cyber Notification,May Notify - Account Security Risk,Practice_32,Positive,1,(✓),1,(✓),1,(✓),0,(✗),1,(✓),0,(✗),0,(✗)
+ORD-80,Incident Management & Disclosure,Ex Post Cyber Notification,Will Notify - Platform Security Risk,Statutory_53,Positive,0,✗,0,✗,0,✗,0,✗,0,✗,0,✗,0,✗
+ORD-81,Incident Management & Disclosure,Ex Post Cyber Notification,May Notify - Platform Security Risk,Practice_32,Positive,0,(✗),0,(✗),0,(✗),0,(✗),1,(✓),0,(✗),0,(✗)
+ORD-82,Incident Management & Disclosure,Ex Post Cyber Notification,Notify via Public Channels,Statutory_53,Positive,0,✗,0,✗,0,✗,0,✗,0,✗,0,✗,0,✗
+ORD-83,Incident Management & Disclosure,Ex Post Cyber Notification,Notify Privately (Email / In-App),Statutory_53,Positive,1,✓,0,✗,0,✗,0,✗,0,✗,0,✗,1,✓
+ORD-84,Incident Management & Disclosure,Ex Post Cyber Notification,Will Notify - Account Control for Security Reasons,Statutory_53,Positive,0,✗,0,✗,0,✗,0,✗,0,✗,0,✗,0,✗
+ORD-85,Incident Management & Disclosure,Ex Post Cyber Notification,May Notify - Account Control for Security Reasons,Practice_32,Positive,0,(✗),0,(✗),0,(✗),0,(✗),0,(✗),0,(✗),0,(✗)
