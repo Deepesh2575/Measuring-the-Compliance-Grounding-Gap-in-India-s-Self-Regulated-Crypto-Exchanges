@@ -5,54 +5,54 @@
   "criteria_practice": 32,
   "incidents_verified": 11,
   "total_verified_loss_usd": 290190000.0,
-  "mean_S_comp": 52.77,
-  "sd_S_comp": 4.68,
+  "mean_S_comp": 51.43,
+  "sd_S_comp": 3.94,
   "mean_S_resil": 75.89,
   "sd_S_resil": 22.1,
-  "mean_Delta_CG_L2": 0.4835,
+  "mean_Delta_CG_L2": 0.4913,
   "ci95_Delta_CG_L2": [
-    0.3408,
-    0.5878
+    0.3501,
+    0.5953
   ],
-  "mean_Delta_CG_Scalar": 0.2967,
+  "mean_Delta_CG_Scalar": 0.3035,
   "ci95_Delta_CG_Scalar": [
-    0.1969,
-    0.3883
+    0.1973,
+    0.4034
   ],
   "H_S_bits": 0.8631,
-  "H_S_given_C_bits": 0.6935,
-  "I_SC_bits": 0.1696,
-  "M_audit": 0.8035,
+  "H_S_given_C_bits": 0.5714,
+  "I_SC_bits": 0.2917,
+  "M_audit": 0.662,
   "ci95_M_audit": [
-    0.456,
-    1.0
+    0.0,
+    0.9417
   ],
   "FCR": {
     "p_c_given_vuln": 1.0,
-    "p_c_given_resil": 0.6,
-    "fcr_exact": 1.6666666666666667,
-    "fcr_smoothed": 1.4285714285714286
+    "p_c_given_resil": 0.4,
+    "fcr_exact": 2.5,
+    "fcr_smoothed": 2.0
   },
   "ci95_FCR_smoothed": [
-    0.9091,
-    3.5
+    1.0286,
+    10.0
   ],
-  "pearson_r": -0.4394,
-  "pearson_p": 0.324,
+  "pearson_r": -0.595,
+  "pearson_p": 0.1587,
   "ci95_pearson_r": [
-    -0.8952,
-    0.702
+    -0.9842,
+    0.6206
   ],
-  "spearman_rho": -0.2455,
-  "spearman_p": 0.5957,
+  "spearman_rho": -0.3784,
+  "spearman_p": 0.4026,
   "sensitivity": {
     "strict_zero_incident_resilience": {
-      "M_audit": 0.8715,
+      "M_audit": 0.6652,
       "FCR": {
         "p_c_given_vuln": 0.6666666666666666,
-        "p_c_given_resil": 1.0,
-        "fcr_exact": 0.6666666666666666,
-        "fcr_smoothed": 0.8571428571428572
+        "p_c_given_resil": 0.0,
+        "fcr_exact": null,
+        "fcr_smoothed": 2.5714285714285716
       }
     },
     "threshold_55_compliance": {

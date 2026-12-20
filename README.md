@@ -6,12 +6,15 @@ Empirical audit of 7 major INR-dealing centralized cryptocurrency exchanges (**C
 3. **Adhikari et al.** — Information-theoretic Compliance-Grounding metrics ($\Delta_{CG}$, $M_{audit}$, $\text{FCR}$) with 10,000-iteration bootstrap confidence intervals and CBOM telemetry recommendations.
 
 ## Repository Structure
-- `data/layer1_docs/` — Archived public T&Cs, security disclosures, and privacy policies collected from the 7 Indian exchanges.
+- `data/layer1_docs/` — Archived public T&Cs, security disclosures, privacy policies, risk disclosures, and AML/trading policies (including original S3 PDFs in `pdfs/`) collected from the Indian exchanges.
+- `data/layer1_source_manifest.csv` — Complete provenance manifest of archived URLs, capture dates, and status (noting Cloudflare HTTP 403 gating on `unocoin.com`).
 - `data/ordekian_85_criteria.csv` — Master 85-criterion rubric mapped to Indian statutory/self-regulatory equivalents.
 - `data/layer1_exchange_scores.csv` — 4-state (`✓`, `(✓)`, `(✗)`, `✗`) and binary alignment coding across all 7 exchanges $\times$ 85 criteria.
 - `data/layer2_incidents_2024_2026.csv` — Cross-verified 2024–2026 Indian exchange custody, vendor, liquidity, and FEMA enforcement incidents.
 - `data/bcms_25_controls_mapping.csv` — Primary/secondary relevance mapping of all 25 BCMS controls across the 11 verified incidents.
-- `analysis/build_corpus_and_workbook.py` — Generates the structured CSVs and formula-linked Excel coding workbook.
+- `analysis/build_corpus_and_workbook.py` — Generates the structured CSVs and formula-linked Excel coding workbook (including `Layer1_Source_Provenance` and `InterRater_20_Sample` sheets).
+- `analysis/verify_layer1_evidence.py` — Extracts verbatim quote & line-number evidence into `deliverables/layer1_evidence_audit.csv`.
+- `analysis/benchmark_nlp_agreement.py` — Benchmarks the automated T&C NLP analyzer against human Layer 1 coding into `deliverables/nlp_vs_human_agreement.csv`.
 - `analysis/compliance_grounding_audit.py` — Computes $S_{comp}$, $S_{resil}$, $\Delta_{CG}$, $M_{audit}$, $\text{FCR}$, correlations, 10,000-iteration bootstrap 95% CIs, sensitivity checks, and 300 DPI figures.
 - `deliverables/India_Crypto_Compliance_Audit_Workbook.xlsx` — Multi-sheet Excel coding and scoring workbook.
 - `deliverables/` — Generated summary tables (`exchange_summary.csv`, `pillar_summary.csv`, `bcms_summary.csv`, `audit_results.json`).

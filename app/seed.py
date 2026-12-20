@@ -24,55 +24,59 @@ from app.models.db_models import (
     ZKPAttestation,
 )
 from app.scanners.cbom_scanner import scan_endpoint_cbom
-from app.zkp.internal_agent import run_mock_internal_agent, verify_zkp_attestation
+from app.zkp.internal_agent import (
+    derive_grounded_telemetry_inputs,
+    run_mock_internal_agent,
+    verify_zkp_attestation,
+)
 
-# Representative source URLs for the 11 verified 2024-2026 Indian exchange incidents
+# Verified multi-source URLs for the 11 2024-2026 Indian exchange incidents
 INCIDENT_SOURCE_URLS: Dict[str, list[str]] = {
     "INC-01": [
-        "https://wazirx.com/blog/preliminary-report-cyber-attack",
-        "https://www.thehindu.com/sci-tech/technology/wazirx-230-million-cyberattack-lazarus-report/article68420001.ece",
-        "https://blockworks.co/news/wazirx-hack-lazarus-group-analysis",
+        "https://www.thehindu.com/sci-tech/technology/wazirx-hacked-halts-withdrawals-as-over-230-million-stolen/article68421190.ece",
+        "https://www.elliptic.co/insights/235-million-lost-by-wazirx-in-north-korea-linked-breach/",
+        "https://en.wikipedia.org/wiki/2024_WazirX_hack",
     ],
     "INC-02": [
-        "https://coindcx.com/blog/announcements/security-incident-update-july-2025",
-        "https://www.thehindu.com/business/coindcx-44-million-treasury-breach-update/article69830012.ece",
-        "https://therecord.media/coindcx-hot-wallet-endpoint-compromise",
+        "https://www.thehindu.com/sci-tech/technology/coindcx-hit-by-442-mn-security-breach-founders-say-customer-funds-unaffected-safe/article69835888.ece",
+        "https://firecompass.com/coindcx-cryptocurrency-exchange-breach/",
     ],
     "INC-03": [
-        "https://coindcx.com/blog/announcements/tron-deprecated-address-clarification",
-        "https://www.tokenpost.com/coindcx-15-99m-usdt-retired-wallet-drain",
+        "https://decrypt.co/381834/india-coindcx-confirms-16-million-loss-ceo-called-false-alarm",
+        "https://bfsi.eletsonline.com/coindcx-15-99-million-usdt-loss-deprecated-wallet-phishing-alert-crypto-exchange-security/",
+        "https://www.gadgets360.com/cryptocurrency/news/coindcx-discloses-usd-16-million-loss-after-previously-denying-hack-reports-crypto-scams-hacks-regulations-in-india-fiu-12237851",
     ],
     "INC-04": [
-        "https://financefeeds.com/coindcx-futures-reduce-only-liquidity-advisory",
-        "https://coindcx.com/blog/announcements/market-liquidity-advisory-oct-2026",
+        "https://financefeeds.com/coindcx-temporarily-restricts-futures-trading-to-reduce-only-mode-amid-binance-liquidity-disruption/",
+        "https://tradersunion.com/news/cryptocurrency-news/show/4025945-coindcx-futures-trading-restrictions/",
     ],
     "INC-05": [
-        "https://www.cryptotimes.io/2026/11/coindcx-plotline-vendor-data-leak",
-        "https://www.tokenpost.com/plotline-saas-leak-impacts-indian-exchange-users",
+        "https://www.onebullex.com/news/articles/coindcx-vendor-plotline-breach-exposes-names-emails-bank-names",
+        "https://www.coingabbar.com/en/coindcx-plotline-data-breach",
     ],
     "INC-06": [
-        "https://cio.eletsonline.com/news/wazirx-moengage-third-party-data-incident",
-        "https://www.outlookmoney.com/markets/wazirx-notifies-users-after-moengage-breach",
+        "https://bfsi.eletsonline.com/moengage-data-breach-wazirx-zebpay/",
+        "https://www.outlookmoney.com/invest/wazirx-zebpay-users-data-exposed-in-moengage-breach-both-say-funds-safe",
     ],
     "INC-07": [
-        "https://cio.eletsonline.com/news/zebpay-moengage-saas-credential-incident",
-        "https://www.analyticsinsight.net/cryptocurrency/zebpay-moengage-vendor-disclosure",
+        "https://bfsi.eletsonline.com/moengage-data-breach-wazirx-zebpay/",
+        "https://www.outlookmoney.com/invest/wazirx-zebpay-users-data-exposed-in-moengage-breach-both-say-funds-safe",
     ],
     "INC-08": [
-        "https://www.scworld.com/news/unocoin-legacy-paper-backup-key-breach",
-        "https://news.bitcoin.com/unocoin-server-compromise-200k-recovery-update",
+        "https://www.scworld.com/brief/unocoin-investigates-potential-exploitation-of-multisignature-wallet-backup-mechanism",
+        "https://news.bitcoin.com/featured/unocoin-admits-200k-crypto-loss-warns-of-customer-data-breach/",
     ],
     "INC-09": [
-        "https://enforcementdirectorate.gov.in/press-release/fema-search-rpfas-mudrex-oct-2026",
-        "https://indianexpress.com/article/business/ed-fema-searches-crypto-platforms-2026",
+        "https://enforcementdirectorate.gov.in/media/press-release-documents/fec4fc44-8df0-4d87-94cf-c43a3a856165_Press%20release%20%20_5.pdf",
+        "https://www.tokenpost.com/news/regulation/78101",
     ],
     "INC-10": [
-        "https://enforcementdirectorate.gov.in/press-release/fema-search-neblio-coindcx-nov-2026",
-        "https://thedefiant.io/news/regulation/india-ed-probes-coindcx-derivatives-fema",
+        "https://www.enforcementdirectorate.gov.in/media/press-release-documents/fe5edd07-d98e-4fbf-9262-279c766439b6_PR_CoinDCX_7.pdf",
+        "https://www.tokenpost.com/news/regulation/78101",
     ],
     "INC-11": [
-        "https://enforcementdirectorate.gov.in/press-release/fema-search-excelium-delta-nov-2026",
-        "https://cio.eletsonline.com/news/ed-searches-delta-exchange-india-fema-probe",
+        "https://www.enforcementdirectorate.gov.in/media/press-release-documents/fe5edd07-d98e-4fbf-9262-279c766439b6_PR_CoinDCX_7.pdf",
+        "https://www.cryptotimes.io/insights/indias-ed-flagged-%E2%82%B911100-crore-in-crypto-cases-in-2026-but-restrained-only-%E2%82%B96-crore/",
     ],
 }
 
@@ -190,14 +194,16 @@ def seed_database(db: Session, force: bool = False) -> Dict[str, int]:
                         )
                     )
 
-    # 6. Baseline CycloneDX 1.6 CBOM Scans (offline deterministic fallback during seed for speed)
+    # 6. Live CycloneDX 1.6 CBOM Scans (falls back to offline snapshot only if network is unavailable)
+    cbom_by_ex_id: Dict[int, dict] = {}
     for ex_obj in ex_by_name.values():
-        res = scan_endpoint_cbom(ex_obj.api_host, allow_simulated_fallback=True, timeout=0.01)
+        res = scan_endpoint_cbom(ex_obj.api_host, allow_simulated_fallback=True, timeout=4.0)
+        cbom_by_ex_id[ex_obj.id] = res
         db.add(
             CBOMScan(
                 exchange_id=ex_obj.id,
                 hostname=res["hostname"],
-                scan_mode="baseline",
+                scan_mode=res["scan_mode"],
                 tls_version=res["tls_version"],
                 cipher_suite=res["cipher_suite"],
                 key_exchange=res["key_exchange"],
@@ -214,27 +220,21 @@ def seed_database(db: Session, force: bool = False) -> Dict[str, int]:
             )
         )
 
-    # 7. Baseline Tier-2 ZKP Attestations (illustrating Unocoin 8-yr key vs compliant exchanges)
-    zkp_presets = {
-        "coindcx": (110, True, 93.0, True, True, "baseline_compliant"),
-        "wazirx": (140, True, 91.5, False, True, "baseline_saas_gap"),
-        "zebpay": (90, True, 96.0, False, True, "baseline_saas_gap"),
-        "unocoin": (2920, True, 88.0, True, False, "baseline_8yr_legacy_key"),
-        "coinswitch": (60, True, 97.5, True, True, "baseline_compliant"),
-        "mudrex": (120, True, 92.0, True, True, "baseline_compliant"),
-        "delta-exchange-india": (135, True, 91.0, True, True, "baseline_compliant"),
-    }
+    # 7. Grounded Tier-2 ZKP Attestations (derived from live TLS CBOM + verified Layer 2 incidents)
+    db.flush()
+    bcms_primary_by_inc: Dict[int, set[str]] = {}
+    for m in db.query(IncidentBCMSMap).filter(IncidentBCMSMap.relevance == "P").all():
+        bcms_primary_by_inc.setdefault(m.incident_id, set()).add(m.bcms_id)
+
     for ex_obj in ex_by_name.values():
-        age, sweep, cold, pii, ebpf, label = zkp_presets[ex_obj.slug]
-        bundle = run_mock_internal_agent(
+        ex_incidents = db.query(Incident).filter(Incident.exchange_id == ex_obj.id).all()
+        grounded = derive_grounded_telemetry_inputs(
             exchange_slug=ex_obj.slug,
-            max_key_age_days=age,
-            deposit_sweep_active=sweep,
-            cold_storage_pct=cold,
-            saas_pii_tokenized=pii,
-            ebpf_tls13_enforced=ebpf,
-            scenario_label=label,
+            live_cbom_res=cbom_by_ex_id[ex_obj.id],
+            incidents=ex_incidents,
+            bcms_primary_by_inc=bcms_primary_by_inc,
         )
+        bundle = run_mock_internal_agent(**grounded)
         ver = verify_zkp_attestation(
             agent_id=bundle["agent_id"],
             internal_cbom=bundle["internal_cbom"],
@@ -246,7 +246,7 @@ def seed_database(db: Session, force: bool = False) -> Dict[str, int]:
             ZKPAttestation(
                 exchange_id=ex_obj.id,
                 agent_id=bundle["agent_id"],
-                scenario_label=label,
+                scenario_label=grounded["scenario_label"],
                 verified=ver["verified"],
                 all_constraints_passed=ver["all_constraints_passed"],
                 internal_cbom_signature=bundle["internal_cbom_signature"],

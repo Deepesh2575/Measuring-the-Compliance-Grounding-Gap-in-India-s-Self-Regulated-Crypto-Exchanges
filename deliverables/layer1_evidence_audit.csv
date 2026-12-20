@@ -1,0 +1,162 @@
+﻿criterion_id,criterion_label,exchange,coded_value,symbol,source_file,line_number,verbatim_quote
+ORD-01,Identifiable Legal Person,CoinDCX,1,✓,coindcx_terms.txt,32,"Whereas Neblio Technologies Private Limited (“CoinDCX”, “Company”, “we”, “us”, “our”), an Indian company having"
+ORD-01,Identifiable Legal Person,WazirX,1,✓,wazirx_terms.txt,12,"WazirX Platform and its Services, operated by Zanmai Labs Private Limited (""Zanmai"", ""WazirX"", ""We"", ""Us"" or ""Our"")."
+ORD-01,Identifiable Legal Person,ZebPay,1,✓,zebpay_legal.txt,777,Awlencan Innovations Australia Pty Ltd [ACN 629 939 948]
+ORD-01,Identifiable Legal Person,Unocoin,1,✓,(blocked: HTTP 403 Cloudflare),,"Live site gated by anti-bot challenge; Dec 6, 2026 ex-ante baseline retained."
+ORD-01,Identifiable Legal Person,CoinSwitch,1,✓,coinswitch_terms.txt,223,"These Terms of Use (“Terms”) govern access and use of the Bitcipher Services (“Services”) (as defined below) on the electronic platforms, including the mobile application and/ or website, known as “CoinSwitch” and “Coinswitch Pro”. The Serv"
+ORD-01,Identifiable Legal Person,Mudrex,1,✓,mudrex_terms.txt,39,RPFAS Technologies Private Limited
+ORD-01,Identifiable Legal Person,Delta Exchange India,1,✓,delta_terms.txt,256,"”) accessing or using any Services made available by Excelium Technologies Private Limited, a company incorporated in the Republic of India (“"
+ORD-06,Applicable Law - Stated,CoinDCX,1,✓,coindcx_terms.txt,632,otherwise; (xii) violates export or import control laws in any applicable jurisdiction; (n) is in the nature
+ORD-06,Applicable Law - Stated,WazirX,1,✓,wazirx_terms.txt,78,"incorporated in accordance with the laws of India and having its registered office at, HD-024,"
+ORD-06,Applicable Law - Stated,ZebPay,1,✓,zebpay_legal.txt,129,"Persons and/or residents of certain countries, including those on the Financial Action Task Force’s blacklist (as amended from time to time), are not permitted to use the ZebPay Services in any form (“Prohibited Jurisdictions”) either direc"
+ORD-06,Applicable Law - Stated,Unocoin,1,✓,(blocked: HTTP 403 Cloudflare),,"Live site gated by anti-bot challenge; Dec 6, 2026 ex-ante baseline retained."
+ORD-06,Applicable Law - Stated,CoinSwitch,1,✓,coinswitch_terms.txt,281,"1.6 Save and except as required under any applicable law or Force Majeure (as defined and more specifically described in these Terms), as long as You agree to and comply with these Terms of Use, We/ the Platform grants to You a limited pers"
+ORD-06,Applicable Law - Stated,Mudrex,1,✓,mudrex_terms.txt,56,"means a day other than a Saturday, Sunday, or a public holiday in your jurisdiction when financial institutions in London are open for business."
+ORD-06,Applicable Law - Stated,Delta Exchange India,1,✓,delta_terms.txt,63,"” shall mean any law or regulation in any jurisdiction regarding anti-money laundering, drug trafficking, terrorist-related activities or other money laundering predicate crimes, including but not limited to the Prevention of Money Launderi"
+ORD-07,Licensed as Exchange (FIU-IND),CoinDCX,1,✓,coindcx_terms.txt,33,corporate identification number U74999MH2018PTC304533 registered with the Financial Intelligence Unit bearing No.
+ORD-07,Licensed as Exchange (FIU-IND),WazirX,1,✓,wazirx_terms.txt,81,"Financial Intelligence Unit (FIU) under registration number VA00031068, the National Cyber"
+ORD-07,Licensed as Exchange (FIU-IND),ZebPay,1,✓,zebpay_security.txt,134,Registered with the Financial Intelligence Unit (FIU)-India
+ORD-07,Licensed as Exchange (FIU-IND),Unocoin,1,✓,(blocked: HTTP 403 Cloudflare),,"Live site gated by anti-bot challenge; Dec 6, 2026 ex-ante baseline retained."
+ORD-07,Licensed as Exchange (FIU-IND),CoinSwitch,1,✓,coinswitch_terms.txt,483,"9.3 Bitcipher Labs LLP is a reporting entity registered with the Financial Intelligence Unit – India (FIU-IND) in compliance with applicable law. To the best of our information and belief, no other specific regulatory license is required fo"
+ORD-07,Licensed as Exchange (FIU-IND),Mudrex,1,✓,mudrex_terms.txt,301,hese Terms. ISO 27001:2022 SOC 2 TYPE 2 FIU REGISTERED Download Android Download iOS We accept the following payment systems Invest Coin Sets Spot Web3 Mudrex Prime Crypto SIP Crypto Futures Tok
+ORD-07,Licensed as Exchange (FIU-IND),Delta Exchange India,1,✓,delta_terms.txt,63,"” shall mean any law or regulation in any jurisdiction regarding anti-money laundering, drug trafficking, terrorist-related activities or other money laundering predicate crimes, including but not limited to the Prevention of Money Launderi"
+ORD-08,Multiple / Cross-Border Licenses,CoinDCX,0,(✗),(not found in archived text),,(no matching clause in archived primary documents)
+ORD-08,Multiple / Cross-Border Licenses,WazirX,0,(✗),(not found in archived text),,(no matching clause in archived primary documents)
+ORD-08,Multiple / Cross-Border Licenses,ZebPay,1,(✓),zebpay_security.txt,139,Registered under the Australian Transaction Reports and Analysis Centre (AUSTRAC)
+ORD-08,Multiple / Cross-Border Licenses,Unocoin,0,(✗),(blocked: HTTP 403 Cloudflare),,"Live site gated by anti-bot challenge; Dec 6, 2026 ex-ante baseline retained."
+ORD-08,Multiple / Cross-Border Licenses,CoinSwitch,0,(✗),(not found in archived text),,(no matching clause in archived primary documents)
+ORD-08,Multiple / Cross-Border Licenses,Mudrex,1,(✓),mudrex_terms.txt,38,"Mudrex TR UAB Holdings, a Vilnius, Lithuania registered company (""Mudrex TR), for Users who are residents of Lithuania and European Union;"
+ORD-08,Multiple / Cross-Border Licenses,Delta Exchange India,0,(✗),(not found in archived text),,(no matching clause in archived primary documents)
+ORD-09,Security Certificate (ISO 27001 / SOC 2),CoinDCX,1,(✓),coindcx_security.txt,137,"At CoinDCX, we are committed to keeping your funds safe and secure. We are proud to be ISO/IEC 27001:2022 certified and implement industry-leading practices for the safety of your assets so you can invest & trade crypto assets stress-free."
+ORD-09,Security Certificate (ISO 27001 / SOC 2),WazirX,0,(✗),(not found in archived text),,(no matching clause in archived primary documents)
+ORD-09,Security Certificate (ISO 27001 / SOC 2),ZebPay,1,(✓),(not found in archived text),,(no matching clause in archived primary documents)
+ORD-09,Security Certificate (ISO 27001 / SOC 2),Unocoin,0,(✗),(blocked: HTTP 403 Cloudflare),,"Live site gated by anti-bot challenge; Dec 6, 2026 ex-ante baseline retained."
+ORD-09,Security Certificate (ISO 27001 / SOC 2),CoinSwitch,1,(✓),coinswitch_terms.txt,584,Request an AI Summary FIU REGISTERED ISO/IEC 27001:2022 We are available on most familiar channels Email Us support@coinswitch.co Raise a Ticket Click here Products Futures Trading Sp
+ORD-09,Security Certificate (ISO 27001 / SOC 2),Mudrex,1,(✓),mudrex_terms.txt,299,SOC 2
+ORD-09,Security Certificate (ISO 27001 / SOC 2),Delta Exchange India,0,(✗),(not found in archived text),,(no matching clause in archived primary documents)
+ORD-10,Penetration Testing / VAPT,CoinDCX,1,✓,coindcx_security.txt,169,Vulnerability & penetration testing
+ORD-10,Penetration Testing / VAPT,WazirX,0,✗,(not found in archived text),,(no matching clause in archived primary documents)
+ORD-10,Penetration Testing / VAPT,ZebPay,1,✓,zebpay_security.txt,113,"ZebPay’s products and platform undergo regular security testing, conducted both internally and through external reviews, to help identify and address potential risks on an ongoing basis."
+ORD-10,Penetration Testing / VAPT,Unocoin,0,✗,(blocked: HTTP 403 Cloudflare),,"Live site gated by anti-bot challenge; Dec 6, 2026 ex-ante baseline retained."
+ORD-10,Penetration Testing / VAPT,CoinSwitch,0,✗,(not found in archived text),,(no matching clause in archived primary documents)
+ORD-10,Penetration Testing / VAPT,Mudrex,0,✗,(not found in archived text),,(no matching clause in archived primary documents)
+ORD-10,Penetration Testing / VAPT,Delta Exchange India,0,✗,(not found in archived text),,(no matching clause in archived primary documents)
+ORD-11,Bug Bounty Program,CoinDCX,1,✓,coindcx_security.txt,146,Bug Bounty
+ORD-11,Bug Bounty Program,WazirX,1,✓,wazirx_bug_bounty.txt,16,Do you have a Bug Bounty program?
+ORD-11,Bug Bounty Program,ZebPay,1,✓,zebpay_legal.txt,893,Bug Bounty Program
+ORD-11,Bug Bounty Program,Unocoin,0,✗,(blocked: HTTP 403 Cloudflare),,"Live site gated by anti-bot challenge; Dec 6, 2026 ex-ante baseline retained."
+ORD-11,Bug Bounty Program,CoinSwitch,1,✓,(not found in archived text),,(no matching clause in archived primary documents)
+ORD-11,Bug Bounty Program,Mudrex,0,✗,(not found in archived text),,(no matching clause in archived primary documents)
+ORD-11,Bug Bounty Program,Delta Exchange India,1,✓,delta_terms.txt,970,Bug Bounty
+ORD-12,24/7 Monitoring / Anomaly Detection,CoinDCX,1,✓,coindcx_security.txt,154,24/7 monitoring
+ORD-12,24/7 Monitoring / Anomaly Detection,WazirX,1,✓,wazirx_terms.txt,1779,"management, encryption of sensitive information, activity logging, monitoring, anomaly detection, rate"
+ORD-12,24/7 Monitoring / Anomaly Detection,ZebPay,1,✓,zebpay_security.txt,110,"ZebPay’s infrastructure is protected by layered security controls with strictly restricted access. Employee access is granted on a role-based basis and supported by thorough background verification, while monitoring systems are in place to "
+ORD-12,24/7 Monitoring / Anomaly Detection,Unocoin,0,✗,(blocked: HTTP 403 Cloudflare),,"Live site gated by anti-bot challenge; Dec 6, 2026 ex-ante baseline retained."
+ORD-12,24/7 Monitoring / Anomaly Detection,CoinSwitch,1,✓,coinswitch_aml_policy.txt,536,"Monitoring systems are calibrated to the scale, size, and complexity of CoinSwitch’s VDA-related activities and are periodically reviewed to remain effective against evolving ML/TF/PF risks."
+ORD-12,24/7 Monitoring / Anomaly Detection,Mudrex,1,✓,mudrex_security.txt,31,independent audits and continuous monitoring
+ORD-12,24/7 Monitoring / Anomaly Detection,Delta Exchange India,1,✓,delta_terms.txt,358,"Any Fill Adjustment made by us in accordance with these Terms shall, except in the case of manifest error by us, be final and binding. If we reasonably determine that you have knowingly exploited a technical issue, pricing anomaly, system e"
+ORD-15,Independent Security / PoR Audit,CoinDCX,1,✓,coindcx_security.txt,175,Proof of reserve
+ORD-15,Independent Security / PoR Audit,WazirX,1,✓,wazirx_privacy.txt,511,"evolve. Zanmai audits its security practices and procedures at least once a year, and when the WazirX"
+ORD-15,Independent Security / PoR Audit,ZebPay,1,✓,zebpay_security.txt,96,"At ZebPay, security is a core priority. The platform is built on a foundation of trust, supported by strong protective practices such as secure data handling, keeping the majority of crypto assets in cold storage, and periodic third-party r"
+ORD-15,Independent Security / PoR Audit,Unocoin,1,✓,(blocked: HTTP 403 Cloudflare),,"Live site gated by anti-bot challenge; Dec 6, 2026 ex-ante baseline retained."
+ORD-15,Independent Security / PoR Audit,CoinSwitch,1,✓,(not found in archived text),,(no matching clause in archived primary documents)
+ORD-15,Independent Security / PoR Audit,Mudrex,1,✓,mudrex_security.txt,37,"Independent auditors continuously verify our security across all critical systems, ensuring your data receives institutional-grade protection that meets banking industry standards. Quarterly reviews and annual re-certification guarantee ong"
+ORD-15,Independent Security / PoR Audit,Delta Exchange India,0,✗,(not found in archived text),,(no matching clause in archived primary documents)
+ORD-16,Personnel Background Check,CoinDCX,0,✗,(not found in archived text),,(no matching clause in archived primary documents)
+ORD-16,Personnel Background Check,WazirX,0,✗,(not found in archived text),,(no matching clause in archived primary documents)
+ORD-16,Personnel Background Check,ZebPay,1,✓,zebpay_security.txt,110,"ZebPay’s infrastructure is protected by layered security controls with strictly restricted access. Employee access is granted on a role-based basis and supported by thorough background verification, while monitoring systems are in place to "
+ORD-16,Personnel Background Check,Unocoin,0,✗,(blocked: HTTP 403 Cloudflare),,"Live site gated by anti-bot challenge; Dec 6, 2026 ex-ante baseline retained."
+ORD-16,Personnel Background Check,CoinSwitch,0,✗,(not found in archived text),,(no matching clause in archived primary documents)
+ORD-16,Personnel Background Check,Mudrex,0,✗,(not found in archived text),,(no matching clause in archived primary documents)
+ORD-16,Personnel Background Check,Delta Exchange India,0,✗,(not found in archived text),,(no matching clause in archived primary documents)
+ORD-18,RBAC / Dual Control,CoinDCX,1,✓,coindcx_security.txt,159,We use dual control to access funds and no single person has access to multiple wallets at the same time.
+ORD-18,RBAC / Dual Control,WazirX,0,✗,(not found in archived text),,(no matching clause in archived primary documents)
+ORD-18,RBAC / Dual Control,ZebPay,1,✓,zebpay_security.txt,110,"ZebPay’s infrastructure is protected by layered security controls with strictly restricted access. Employee access is granted on a role-based basis and supported by thorough background verification, while monitoring systems are in place to "
+ORD-18,RBAC / Dual Control,Unocoin,0,✗,(blocked: HTTP 403 Cloudflare),,"Live site gated by anti-bot challenge; Dec 6, 2026 ex-ante baseline retained."
+ORD-18,RBAC / Dual Control,CoinSwitch,0,✗,(not found in archived text),,(no matching clause in archived primary documents)
+ORD-18,RBAC / Dual Control,Mudrex,0,✗,(not found in archived text),,(no matching clause in archived primary documents)
+ORD-18,RBAC / Dual Control,Delta Exchange India,0,✗,(not found in archived text),,(no matching clause in archived primary documents)
+ORD-19,Fund Segregation,CoinDCX,0,✗,(not found in archived text),,(no matching clause in archived primary documents)
+ORD-19,Fund Segregation,WazirX,0,✗,wazirx_terms.txt,393,proprietary assets and assets of others and is under no obligation to segregate assets
+ORD-19,Fund Segregation,ZebPay,0,✗,(not found in archived text),,(no matching clause in archived primary documents)
+ORD-19,Fund Segregation,Unocoin,0,✗,(blocked: HTTP 403 Cloudflare),,"Live site gated by anti-bot challenge; Dec 6, 2026 ex-ante baseline retained."
+ORD-19,Fund Segregation,CoinSwitch,0,✗,(not found in archived text),,(no matching clause in archived primary documents)
+ORD-19,Fund Segregation,Mudrex,0,✗,(not found in archived text),,(no matching clause in archived primary documents)
+ORD-19,Fund Segregation,Delta Exchange India,1,✓,delta_terms.txt,514,"where we reasonably believe we are prohibited from transferring to you any or all the available Account Balance due to Applicable Laws or our policies and procedures, we may take any action to segregate or restrict Withdrawal of the Account"
+ORD-20,Omnibus / Pooled Wallet (Adverse),CoinDCX,0,(✗),coindcx_terms.txt,1273,"24.3 You agree that your Assets may be kept in custody along with the Assets of other Usersʼ, and such pooling"
+ORD-20,Omnibus / Pooled Wallet (Adverse),WazirX,0,(✗),wazirx_terms.txt,160,ONTO THE PLATFORM. THE VIRTUAL ASSETS ARE STORED IN OMNIBUS
+ORD-20,Omnibus / Pooled Wallet (Adverse),ZebPay,0,(✗),zebpay_legal.txt,223,"By accepting these Terms of Use, and to the extent not prohibited by applicable law, a User hereby grants to ZebPay the authority to open and establish a ‘client account’, and a User agrees to grant ZebPay the right to control the Client Fu"
+ORD-20,Omnibus / Pooled Wallet (Adverse),Unocoin,0,(✗),(blocked: HTTP 403 Cloudflare),,"Live site gated by anti-bot challenge; Dec 6, 2026 ex-ante baseline retained."
+ORD-20,Omnibus / Pooled Wallet (Adverse),CoinSwitch,0,(✗),(not found in archived text),,(no matching clause in archived primary documents)
+ORD-20,Omnibus / Pooled Wallet (Adverse),Mudrex,0,(✗),(not found in archived text),,(no matching clause in archived primary documents)
+ORD-20,Omnibus / Pooled Wallet (Adverse),Delta Exchange India,0,(✗),delta_terms.txt,292,"We do not act as your broker, intermediary, adviser, trustee or fiduciary in any capacity. These Terms do not create any partnership, joint venture, joint enterprise or similar business relationship with you. None of the Services/ Products,"
+ORD-21,Hot and Cold Wallets Architecture,CoinDCX,1,✓,coindcx_terms.txt,1316,"and understand that Digital Asset Wallet Services are provided by third party custody service providers,"
+ORD-21,Hot and Cold Wallets Architecture,WazirX,1,✓,wazirx_terms.txt,875,party custody service providers or through third-party cryptocurrency exchanges engaged by
+ORD-21,Hot and Cold Wallets Architecture,ZebPay,1,✓,zebpay_legal.txt,177,"Wallet services comprise the online storage and custody of crypto assets supported on the ZebPay Platform for Users. Where the wallet services or any part thereof are provided through a third-party service provider, the User agrees that suc"
+ORD-21,Hot and Cold Wallets Architecture,Unocoin,1,✓,(blocked: HTTP 403 Cloudflare),,"Live site gated by anti-bot challenge; Dec 6, 2026 ex-ante baseline retained."
+ORD-21,Hot and Cold Wallets Architecture,CoinSwitch,1,✓,coinswitch_terms.txt,231,"In the event that applicable laws were to change or any new law were to come into force (including by way of a judicial or executive order) and render dealing, trading, holding and/or storing Cryptos (including purchase or sale of Crypto vi"
+ORD-21,Hot and Cold Wallets Architecture,Mudrex,1,✓,mudrex_security.txt,60,Your funds are protected through secure custody infrastructure and partners.
+ORD-21,Hot and Cold Wallets Architecture,Delta Exchange India,0,✗,delta_terms.txt,92,"” means the, ledger-accounting, safekeeping, custody, administration and related services made available by us, whether directly or through one or more Custody Service Providers ("
+ORD-24,Wallet - Multisignature,CoinDCX,1,(✓),coindcx_security.txt,158,"User funds are stored in multi-sig enabled cold wallets, which lowers the attack surface and reduces the probability of cyber attacks."
+ORD-24,Wallet - Multisignature,WazirX,1,(✓),(not found in archived text),,(no matching clause in archived primary documents)
+ORD-24,Wallet - Multisignature,ZebPay,0,(✗),(not found in archived text),,(no matching clause in archived primary documents)
+ORD-24,Wallet - Multisignature,Unocoin,1,(✓),(blocked: HTTP 403 Cloudflare),,"Live site gated by anti-bot challenge; Dec 6, 2026 ex-ante baseline retained."
+ORD-24,Wallet - Multisignature,CoinSwitch,0,(✗),(not found in archived text),,(no matching clause in archived primary documents)
+ORD-24,Wallet - Multisignature,Mudrex,0,(✗),(not found in archived text),,(no matching clause in archived primary documents)
+ORD-24,Wallet - Multisignature,Delta Exchange India,1,(✓),delta_terms.txt,484,"We may implement custody security procedures, including multi-signature controls, withdrawal limits, transaction screening, delayed withdrawals, manual reviews, sanctions screening, source-of-funds checks and other controls. We may suspend,"
+ORD-25,Wallet - Encryption,CoinDCX,1,(✓),coindcx_security.txt,151,Top-tier encryption algorithms ensure that your data is secure both in transit and at rest.
+ORD-25,Wallet - Encryption,WazirX,0,(✗),(not found in archived text),,(no matching clause in archived primary documents)
+ORD-25,Wallet - Encryption,ZebPay,0,(✗),(not found in archived text),,(no matching clause in archived primary documents)
+ORD-25,Wallet - Encryption,Unocoin,1,(✓),(blocked: HTTP 403 Cloudflare),,"Live site gated by anti-bot challenge; Dec 6, 2026 ex-ante baseline retained."
+ORD-25,Wallet - Encryption,CoinSwitch,0,(✗),(not found in archived text),,(no matching clause in archived primary documents)
+ORD-25,Wallet - Encryption,Mudrex,0,(✗),(not found in archived text),,(no matching clause in archived primary documents)
+ORD-25,Wallet - Encryption,Delta Exchange India,0,(✗),(not found in archived text),,(no matching clause in archived primary documents)
+ORD-28,Wallet - MPC,CoinDCX,0,(✗),(not found in archived text),,(no matching clause in archived primary documents)
+ORD-28,Wallet - MPC,WazirX,1,(✓),wazirx_security.txt,17,WazirX Partners With BitGo To Enhance Security
+ORD-28,Wallet - MPC,ZebPay,0,(✗),(not found in archived text),,(no matching clause in archived primary documents)
+ORD-28,Wallet - MPC,Unocoin,1,(✓),(blocked: HTTP 403 Cloudflare),,"Live site gated by anti-bot challenge; Dec 6, 2026 ex-ante baseline retained."
+ORD-28,Wallet - MPC,CoinSwitch,0,(✗),(not found in archived text),,(no matching clause in archived primary documents)
+ORD-28,Wallet - MPC,Mudrex,0,(✗),(not found in archived text),,(no matching clause in archived primary documents)
+ORD-28,Wallet - MPC,Delta Exchange India,0,(✗),(not found in archived text),,(no matching clause in archived primary documents)
+ORD-29,Delay Transactions / Time-Locks,CoinDCX,0,(✗),(not found in archived text),,(no matching clause in archived primary documents)
+ORD-29,Delay Transactions / Time-Locks,WazirX,0,(✗),(not found in archived text),,(no matching clause in archived primary documents)
+ORD-29,Delay Transactions / Time-Locks,ZebPay,0,(✗),(not found in archived text),,(no matching clause in archived primary documents)
+ORD-29,Delay Transactions / Time-Locks,Unocoin,0,(✗),(blocked: HTTP 403 Cloudflare),,"Live site gated by anti-bot challenge; Dec 6, 2026 ex-ante baseline retained."
+ORD-29,Delay Transactions / Time-Locks,CoinSwitch,0,(✗),(not found in archived text),,(no matching clause in archived primary documents)
+ORD-29,Delay Transactions / Time-Locks,Mudrex,0,(✗),(not found in archived text),,(no matching clause in archived primary documents)
+ORD-29,Delay Transactions / Time-Locks,Delta Exchange India,1,(✓),delta_terms.txt,484,"We may implement custody security procedures, including multi-signature controls, withdrawal limits, transaction screening, delayed withdrawals, manual reviews, sanctions screening, source-of-funds checks and other controls. We may suspend,"
+ORD-31,Investor Protection Fund - Limited,CoinDCX,1,✓,coindcx_terms.txt,790,transfer all your Assets to an investor protection fund maintained by us or by a third-party of our choice.
+ORD-31,Investor Protection Fund - Limited,WazirX,0,✗,(not found in archived text),,(no matching clause in archived primary documents)
+ORD-31,Investor Protection Fund - Limited,ZebPay,0,✗,(not found in archived text),,(no matching clause in archived primary documents)
+ORD-31,Investor Protection Fund - Limited,Unocoin,0,✗,(blocked: HTTP 403 Cloudflare),,"Live site gated by anti-bot challenge; Dec 6, 2026 ex-ante baseline retained."
+ORD-31,Investor Protection Fund - Limited,CoinSwitch,0,✗,(not found in archived text),,(no matching clause in archived primary documents)
+ORD-31,Investor Protection Fund - Limited,Mudrex,0,✗,(not found in archived text),,(no matching clause in archived primary documents)
+ORD-31,Investor Protection Fund - Limited,Delta Exchange India,0,✗,(not found in archived text),,(no matching clause in archived primary documents)
+ORD-37,Force Majeure - Cyberattacks (Adverse),CoinDCX,0,✗,coindcx_terms.txt,1158,18. Force majeure
+ORD-37,Force Majeure - Cyberattacks (Adverse),WazirX,0,✗,wazirx_terms.txt,409,"and/or any Force Majeure Event (as defined below), except to the extent of the"
+ORD-37,Force Majeure - Cyberattacks (Adverse),ZebPay,0,✗,zebpay_legal.txt,70,Force Majeure
+ORD-37,Force Majeure - Cyberattacks (Adverse),Unocoin,0,✗,(blocked: HTTP 403 Cloudflare),,"Live site gated by anti-bot challenge; Dec 6, 2026 ex-ante baseline retained."
+ORD-37,Force Majeure - Cyberattacks (Adverse),CoinSwitch,0,✗,coinswitch_terms.txt,281,"1.6 Save and except as required under any applicable law or Force Majeure (as defined and more specifically described in these Terms), as long as You agree to and comply with these Terms of Use, We/ the Platform grants to You a limited pers"
+ORD-37,Force Majeure - Cyberattacks (Adverse),Mudrex,1,✓,mudrex_terms.txt,287,Force Majeure:
+ORD-37,Force Majeure - Cyberattacks (Adverse),Delta Exchange India,0,✗,delta_terms.txt,292,"We do not act as your broker, intermediary, adviser, trustee or fiduciary in any capacity. These Terms do not create any partnership, joint venture, joint enterprise or similar business relationship with you. None of the Services/ Products,"
+ORD-40,Accept Liability - Conditional Cap,CoinDCX,1,✓,coindcx_terms.txt,1055,D. Limitation of Liability and Indemnity
+ORD-40,Accept Liability - Conditional Cap,WazirX,1,✓,wazirx_terms.txt,767,15. LIMITATION OF LIABILITY
+ORD-40,Accept Liability - Conditional Cap,ZebPay,1,✓,zebpay_legal.txt,403,Limitation of liability
+ORD-40,Accept Liability - Conditional Cap,Unocoin,0,✗,(blocked: HTTP 403 Cloudflare),,"Live site gated by anti-bot challenge; Dec 6, 2026 ex-ante baseline retained."
+ORD-40,Accept Liability - Conditional Cap,CoinSwitch,1,✓,coinswitch_terms.txt,467,8. Limitation of Liability:
+ORD-40,Accept Liability - Conditional Cap,Mudrex,1,✓,mudrex_terms.txt,269,23. LIMITATION OF LIABILITY
+ORD-40,Accept Liability - Conditional Cap,Delta Exchange India,1,✓,delta_terms.txt,739,Limitation of Liability and Indemnification
+ORD-78,Will Notify - Account Security Risk,CoinDCX,0,✗,(not found in archived text),,(no matching clause in archived primary documents)
+ORD-78,Will Notify - Account Security Risk,WazirX,1,✓,wazirx_privacy.txt,519,"ncidents, on a valid lawful basis. If a personal data breach occurs, Zanmai will act to contain it and will inform affected Individuals, the Data Protection Board of India, CERT-In and any other authority in the manner and within the time required by Ap"
+ORD-78,Will Notify - Account Security Risk,ZebPay,0,✗,(not found in archived text),,(no matching clause in archived primary documents)
+ORD-78,Will Notify - Account Security Risk,Unocoin,0,✗,(blocked: HTTP 403 Cloudflare),,"Live site gated by anti-bot challenge; Dec 6, 2026 ex-ante baseline retained."
+ORD-78,Will Notify - Account Security Risk,CoinSwitch,0,✗,(not found in archived text),,(no matching clause in archived primary documents)
+ORD-78,Will Notify - Account Security Risk,Mudrex,0,✗,(not found in archived text),,(no matching clause in archived primary documents)
+ORD-78,Will Notify - Account Security Risk,Delta Exchange India,1,✓,delta_privacy.txt,552,We may put in place procedures to deal with any suspected personal data breach and will notify you and any applicable regulator of a breach where we are legally required to do so.
+ORD-83,Notify Privately,CoinDCX,0,✗,(not found in archived text),,(no matching clause in archived primary documents)
+ORD-83,Notify Privately,WazirX,1,✓,wazirx_privacy.txt,520,"inform affected Individuals, the Data Protection Board of India, CERT-In and any other authority in the"
+ORD-83,Notify Privately,ZebPay,0,✗,(not found in archived text),,(no matching clause in archived primary documents)
+ORD-83,Notify Privately,Unocoin,0,✗,(blocked: HTTP 403 Cloudflare),,"Live site gated by anti-bot challenge; Dec 6, 2026 ex-ante baseline retained."
+ORD-83,Notify Privately,CoinSwitch,0,✗,(not found in archived text),,(no matching clause in archived primary documents)
+ORD-83,Notify Privately,Mudrex,0,✗,(not found in archived text),,(no matching clause in archived primary documents)
+ORD-83,Notify Privately,Delta Exchange India,1,✓,delta_privacy.txt,552,We may put in place procedures to deal with any suspected personal data breach and will notify you and any applicable regulator of a breach where we are legally required to do so.

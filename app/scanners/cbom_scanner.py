@@ -161,6 +161,18 @@ OFFLINE_EXCHANGE_TELEMETRY: Dict[str, Dict[str, Any]] = {
         "csp_enabled": True,
         "x_frame_options": "DENY",
     },
+    "mudrex.com": {
+        "tls_version": "TLSv1.3",
+        "cipher_suite": "TLS_AES_128_GCM_SHA256",
+        "key_exchange": "X25519",
+        "cert_algorithm": "RSA",
+        "cert_key_bits": 2048,
+        "cert_curve": None,
+        "cert_issuer": "Amazon RSA 2048 M02",
+        "hsts_enabled": True,
+        "csp_enabled": True,
+        "x_frame_options": "SAMEORIGIN",
+    },
     "api.mudrex.com": {
         "tls_version": "TLSv1.3",
         "cipher_suite": "TLS_AES_128_GCM_SHA256",

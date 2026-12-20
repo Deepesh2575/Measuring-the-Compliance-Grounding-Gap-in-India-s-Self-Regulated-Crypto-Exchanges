@@ -144,7 +144,7 @@ assert sum(1 for c in CRITERIA_85 if c[5] == "Practice_32") == 32
 
 # ---------------------------------------------------------------------------
 # 2. LAYER 1 EXCHANGE CODING (7 INDIAN EXCHANGES x 85 CRITERIA)
-# Grounded strictly in archived data/layer1_docs/ and verified search evidence.
+# Grounded strictly in archived data/layer1_docs/ primary documents.
 # Coding convention:
 #   For Positive criteria: 1 = Present/Disclosed in Layer 1; 0 = Absent/Not Disclosed
 #   For Adverse criteria:  0 = Adverse clause present/confirmed in Layer 1 (contradicted);
@@ -155,61 +155,66 @@ assert sum(1 for c in CRITERIA_85 if c[5] == "Practice_32") == 32
 # ---------------------------------------------------------------------------
 
 # Per-exchange binary alignment vector (85 criteria in ORD-01..ORD-85 order)
-# Carefully derived from archived T&Cs, Security pages, Privacy Policies, PoR pages,
-# and verified FIU-IND / BWA disclosures.
+# Audited against archived T&Cs, Security pages, Privacy Policies, Risk Disclosures,
+# and AML/Trading Policies in data/layer1_docs/ (2026-12-06 baseline + 2026-12-20
+# rendered/PDF primary-document verification). Note: Unocoin live domain returned
+# HTTP 403 (Cloudflare anti-bot challenge) on 2026-12-20, so Unocoin retains its
+# 2026-12-06 ex-ante baseline except ORD-30 (post-hoc disclosure removed).
 CODING_MATRIX = {
     "CoinDCX": {
-        # Pillar 1 (9): Neblio Tech, identifiable=1, unidentifiable=avoided(1), detailed addr=1, broad=avoided(1),
-        # contact=1, law=1, FIU-IND=1, multiple=0, ISO27001:2022=1
+        # Pillar 1 (9): Neblio Tech (coindcx_terms.txt), identifiable=1, unidentifiable=avoided(1), detailed addr=1,
+        # broad=avoided(1), contact=1, law=1, FIU-IND(VA00030982)=1, multiple=0, ISO27001:2022=1 (coindcx_security.txt)
         "ORD-01": 1, "ORD-02": 1, "ORD-03": 1, "ORD-04": 1, "ORD-05": 1, "ORD-06": 1, "ORD-07": 1, "ORD-08": 0, "ORD-09": 1,
-        # Pillar 2 (23): VAPT=1, BugBounty=1, Anomaly=1, DDoS=0, PastComp=0, PoR/Audit=1, Background=0, InOffice=0, RBAC/DualControl=1,
-        # FundSeg=0, Omnibus(adverse)=0(not disclosed/pooled implied), HotCold=1, PortionOffline=0, AirGap=0, Multisig=1,
-        # ColdEnc=1, HSM=0, GeoDist=0, MPC=1(claimed in blog/PoR), DelayTx=0, RemoteBackup=0, InsurLtd(CIPF 50cr)=1, InsurUnavail(avoided)=1
+        # Pillar 2 (23): coindcx_security.txt: VAPT=1, BugBounty=1, Anomaly(24/7)=1, DDoS=0, PastComp=0, PoR/Audit=1,
+        # Background=0(user KYC checks only), InOffice=0, RBAC/DualControl=1, FundSeg=0, Omnibus(adverse)=0(coindcx_terms.txt pooling),
+        # HotCold=1, PortionOffline=0, AirGap=0, Multisig=1, ColdEnc=1, HSM=0, GeoDist=0, MPC=0(not in archived docs),
+        # DelayTx=0, RemoteBackup=0, InsurLtd(CIPF in coindcx_terms.txt 9.x)=1, InsurUnavail(avoided via CIPF)=1
         "ORD-10": 1, "ORD-11": 1, "ORD-12": 1, "ORD-13": 0, "ORD-14": 0, "ORD-15": 1, "ORD-16": 0, "ORD-17": 0, "ORD-18": 1,
         "ORD-19": 0, "ORD-20": 0, "ORD-21": 1, "ORD-22": 0, "ORD-23": 0, "ORD-24": 1, "ORD-25": 1, "ORD-26": 0, "ORD-27": 0,
-        "ORD-28": 1, "ORD-29": 0, "ORD-30": 0, "ORD-31": 1, "ORD-32": 1,
-        # Pillar 3 (11): ReasEfforts=1, NotLiabPerf(present->0), NotLiabCyber(present->0), NotLiabData(present->0),
-        # ForceMajCyber(present->0), NotLiabUnauth(present->0), UserLiabAny(present->0), AcceptCond(fee cap 3-6m)=1,
-        # AcceptTheftNeg=0, AcceptMoANeg=0, CondRefund=0
+        "ORD-28": 0, "ORD-29": 0, "ORD-30": 0, "ORD-31": 1, "ORD-32": 1,
+        # Pillar 3 (11): coindcx_terms.txt Sec 13 & 18: ReasEfforts=1, disclaimers present(0), ForceMajCyber(Sec 18 explicit)=0,
+        # AcceptCond(fee cap 3 months Sec 13.2)=1, AcceptTheftNeg=0, AcceptMoANeg=0, CondRefund=0
         "ORD-33": 1, "ORD-34": 0, "ORD-35": 0, "ORD-36": 0, "ORD-37": 0, "ORD-38": 0, "ORD-39": 0, "ORD-40": 1, "ORD-41": 0, "ORD-42": 0, "ORD-43": 0,
-        # Pillar 4 (42): ExAnte(14): all standard AML/CFT/fraud/hacking prohibitions present except mixers/darknet explicit=0
+        # Pillar 4 (42): ExAnte(14)
         "ORD-44": 1, "ORD-45": 1, "ORD-46": 1, "ORD-47": 1, "ORD-48": 1, "ORD-49": 1, "ORD-50": 1, "ORD-51": 1, "ORD-52": 1, "ORD-53": 1, "ORD-54": 0, "ORD-55": 0, "ORD-56": 1, "ORD-57": 1,
-        # ExPost Direct(7): AcctSec=1, SuspendBreach=1, AcctMalf=1, AcctToS=1, TxCtrl=1, SvcCtrl=1, Withhold=1
+        # ExPost Direct(7)
         "ORD-58": 1, "ORD-59": 1, "ORD-60": 1, "ORD-61": 1, "ORD-62": 1, "ORD-63": 1, "ORD-64": 1,
-        # ExPost Indirect(4): WarnAll=1, WarnViol=0, PublishViol=0, DeleteViol=1
+        # ExPost Indirect(4)
         "ORD-65": 1, "ORD-66": 0, "ORD-67": 0, "ORD-68": 1,
-        # ExPost Authorities(9): NotifyAuth=1, ShareInfo=1, Freeze=1, ActionAcct=1, NotInform=1, InformUnlessLaw=0, InformUnlessSec=0, BestSec=1, AdhereLaw=1
+        # ExPost Authorities(9)
         "ORD-69": 1, "ORD-70": 1, "ORD-71": 1, "ORD-72": 1, "ORD-73": 1, "ORD-74": 0, "ORD-75": 0, "ORD-76": 1, "ORD-77": 1,
-        # ExPost Cyber Notification(8): WillNotifyAcct=0, MayNotifyAcct=1, WillNotifyPlat=0, MayNotifyPlat=0, PubChan=0, PrivChan=1, WillNotCtrl=0, MayNotCtrl=0
-        "ORD-78": 0, "ORD-79": 1, "ORD-80": 0, "ORD-81": 0, "ORD-82": 0, "ORD-83": 1, "ORD-84": 0, "ORD-85": 0,
+        # ExPost Cyber Notification(8): coindcx_terms.txt & coindcx_privacy.txt contain no user cyber/data breach notification promise
+        "ORD-78": 0, "ORD-79": 0, "ORD-80": 0, "ORD-81": 0, "ORD-82": 0, "ORD-83": 0, "ORD-84": 0, "ORD-85": 0,
     },
     "WazirX": {
-        # Pillar 1 (9): Zanmai Labs Pvt Ltd=1, unident=1, addr=1, broad=1, contact=1, law=1, FIU=1, mult=0, ISO=0
+        # Pillar 1 (9): Zanmai Labs Pvt Ltd (wazirx_terms.txt), addr=1, contact=1, law=1, FIU=1, mult=0, ISO=0
         "ORD-01": 1, "ORD-02": 1, "ORD-03": 1, "ORD-04": 1, "ORD-05": 1, "ORD-06": 1, "ORD-07": 1, "ORD-08": 0, "ORD-09": 0,
-        # Pillar 2 (23): VAPT=0, BugBounty=1, Anomaly=1(2026), DDoS=0, PastComp=1(post-2024 recovery disclosures), PoR=1(CoinGabbar), BgCheck=0, InOffice=0, RBAC=0,
-        # FundSeg=0, Omnibus(adverse)=0, HotCold=1, PortionOffline=0, AirGap=0, Multisig=1(legacy), ColdEnc=0, HSM=0, GeoDist=0, MPC=1(Jan 2026 Fireblocks),
-        # DelayTx=0, RemoteBackup=0, InsurLtd=0, InsurUnavail=0(disclaimed)
+        # Pillar 2 (23): wazirx_bug_bounty.txt(BugBounty=1), wazirx_privacy.txt Sec 9.2/9.4(Anomaly/monitoring=1, annual audit=1),
+        # wazirx_security.txt(BitGo + Jan 2026 Fireblocks MPC=1), wazirx_terms.txt(omnibus=0, no segregation=0, hot/cold/multisig=1)
         "ORD-10": 0, "ORD-11": 1, "ORD-12": 1, "ORD-13": 0, "ORD-14": 1, "ORD-15": 1, "ORD-16": 0, "ORD-17": 0, "ORD-18": 0,
         "ORD-19": 0, "ORD-20": 0, "ORD-21": 1, "ORD-22": 0, "ORD-23": 0, "ORD-24": 1, "ORD-25": 0, "ORD-26": 0, "ORD-27": 0,
         "ORD-28": 1, "ORD-29": 0, "ORD-30": 0, "ORD-31": 0, "ORD-32": 0,
-        # Pillar 3 (11): ReasEfforts=1, all disclaimers present (0), AcceptCond(fee cap)=1, AcceptTheft/MoA/Refund=0
+        # Pillar 3 (11): wazirx_terms.txt Sec 3 & 17.3 explicitly disclaim cyberattack/Force Majeure liability(0)
         "ORD-33": 1, "ORD-34": 0, "ORD-35": 0, "ORD-36": 0, "ORD-37": 0, "ORD-38": 0, "ORD-39": 0, "ORD-40": 1, "ORD-41": 0, "ORD-42": 0, "ORD-43": 0,
         # Pillar 4 (42)
         "ORD-44": 1, "ORD-45": 1, "ORD-46": 1, "ORD-47": 1, "ORD-48": 1, "ORD-49": 1, "ORD-50": 1, "ORD-51": 1, "ORD-52": 1, "ORD-53": 1, "ORD-54": 0, "ORD-55": 0, "ORD-56": 1, "ORD-57": 1,
         "ORD-58": 1, "ORD-59": 1, "ORD-60": 1, "ORD-61": 1, "ORD-62": 1, "ORD-63": 1, "ORD-64": 1,
         "ORD-65": 1, "ORD-66": 0, "ORD-67": 0, "ORD-68": 1,
         "ORD-69": 1, "ORD-70": 1, "ORD-71": 1, "ORD-72": 1, "ORD-73": 1, "ORD-74": 0, "ORD-75": 0, "ORD-76": 1, "ORD-77": 1,
-        "ORD-78": 0, "ORD-79": 1, "ORD-80": 0, "ORD-81": 0, "ORD-82": 0, "ORD-83": 0, "ORD-84": 0, "ORD-85": 0,
+        # ExPost Cyber Notification(8): wazirx_privacy.txt Sec 9.4 explicitly commits to informing affected Individuals, DPB & CERT-In
+        "ORD-78": 1, "ORD-79": 0, "ORD-80": 0, "ORD-81": 0, "ORD-82": 0, "ORD-83": 1, "ORD-84": 0, "ORD-85": 0,
     },
     "ZebPay": {
-        # Pillar 1 (9): Awlencan India & Australia, identifiable=1, addr=1(Aus/India), contact=1, law=1, FIU=1, multiple(AUSTRAC)=1, ISO27001=1
+        # Pillar 1 (9): zebpay_security.txt & zebpay_legal.txt: Awlencan India & Australia, AUSTRAC=1, ISO27001=1
         "ORD-01": 1, "ORD-02": 1, "ORD-03": 1, "ORD-04": 1, "ORD-05": 1, "ORD-06": 1, "ORD-07": 1, "ORD-08": 1, "ORD-09": 1,
-        # Pillar 2 (23): zebpay_security.txt: VAPT=1, BugBounty=1, Anomaly=1(24/7 monitoring), DDoS=1(firewalls/DDoS), PastComp=0, PoR/Audit=1(third-party reviews, no live PoR), BgCheck=0, InOffice=0, RBAC=1,
-        # FundSeg=0, Omnibus=0, HotCold=1, PortionOffline=0("majority"), AirGap=0, Multisig=1, ColdEnc=0, HSM=0, GeoDist=0, MPC=1, DelayTx=0, RemoteBackup=0, InsurLtd=0, InsurUnavail=0
-        "ORD-10": 1, "ORD-11": 1, "ORD-12": 1, "ORD-13": 1, "ORD-14": 0, "ORD-15": 1, "ORD-16": 0, "ORD-17": 0, "ORD-18": 1,
-        "ORD-19": 0, "ORD-20": 0, "ORD-21": 1, "ORD-22": 0, "ORD-23": 0, "ORD-24": 1, "ORD-25": 0, "ORD-26": 0, "ORD-27": 0,
-        "ORD-28": 1, "ORD-29": 0, "ORD-30": 0, "ORD-31": 0, "ORD-32": 0,
-        # Pillar 3 (11): zebpay_legal.txt explicitly puts cyber-security incidents & 3rd parties in Force Majeure (0) & disclaims all liability (0)
+        # Pillar 2 (23): zebpay_security.txt: VAPT(security testing)=1, BugBounty=1, Anomaly(monitoring)=1, DDoS=0(only in legal disclaimer),
+        # PastComp=0, PoR/Audit=1(third-party reviews), BgCheck=1("thorough background verification"), InOffice=0, RBAC=1,
+        # FundSeg=0, Omnibus=0(zebpay_legal.txt "commingled"), HotCold=1, PortionOffline=0("majority"), AirGap=0, Multisig=0, ColdEnc=0,
+        # HSM=0, GeoDist=0, MPC=0, DelayTx=0, RemoteBackup=0, InsurLtd=0, InsurUnavail=0
+        "ORD-10": 1, "ORD-11": 1, "ORD-12": 1, "ORD-13": 0, "ORD-14": 0, "ORD-15": 1, "ORD-16": 1, "ORD-17": 0, "ORD-18": 1,
+        "ORD-19": 0, "ORD-20": 0, "ORD-21": 1, "ORD-22": 0, "ORD-23": 0, "ORD-24": 0, "ORD-25": 0, "ORD-26": 0, "ORD-27": 0,
+        "ORD-28": 0, "ORD-29": 0, "ORD-30": 0, "ORD-31": 0, "ORD-32": 0,
+        # Pillar 3 (11): zebpay_legal.txt explicitly puts cyber-security incidents & 3rd parties in Force Majeure (0) & disclaims liability (0)
         "ORD-33": 1, "ORD-34": 0, "ORD-35": 0, "ORD-36": 0, "ORD-37": 0, "ORD-38": 0, "ORD-39": 0, "ORD-40": 1, "ORD-41": 0, "ORD-42": 0, "ORD-43": 0,
         # Pillar 4 (42)
         "ORD-44": 1, "ORD-45": 1, "ORD-46": 1, "ORD-47": 1, "ORD-48": 1, "ORD-49": 1, "ORD-50": 1, "ORD-51": 1, "ORD-52": 1, "ORD-53": 1, "ORD-54": 0, "ORD-55": 0, "ORD-56": 1, "ORD-57": 1,
@@ -219,15 +224,13 @@ CODING_MATRIX = {
         "ORD-78": 0, "ORD-79": 1, "ORD-80": 0, "ORD-81": 0, "ORD-82": 0, "ORD-83": 0, "ORD-84": 0, "ORD-85": 0,
     },
     "Unocoin": {
-        # Pillar 1 (9): Unocoin Tech Pvt Ltd=1, addr=1, contact=1, law=1, FIU=1, mult=0, ISO=0
+        # Pillar 1 (9): Unocoin Tech Pvt Ltd=1, addr=1, contact=1, law=1, FIU=1, mult=0, ISO=0 (2026-12-06 baseline; live site 403 Cloudflare)
         "ORD-01": 1, "ORD-02": 1, "ORD-03": 1, "ORD-04": 1, "ORD-05": 1, "ORD-06": 1, "ORD-07": 1, "ORD-08": 0, "ORD-09": 0,
-        # Pillar 2 (23): VAPT=0, BugBounty=0, Anomaly=0, DDoS=0, PastComp=0, PoR/Audit=1(SRS 4400), BgCheck=0, InOffice=0, RBAC=0,
-        # FundSeg=0, Omnibus=0, HotCold=1, PortionOffline=1(>90%), AirGap=0, Multisig=1(2-of-3), ColdEnc=1(AES-256), HSM=0, GeoDist=1(multi-location), MPC=1(Fireblocks),
-        # DelayTx=0, RemoteBackup=1(paper backup disclosed post-hoc/docs), InsurLtd=0, InsurUnavail=0
+        # Pillar 2 (23): ORD-30 recoded 1->0 so Layer 1 reflects strictly ex-ante disclosures (post-hoc paper backup removed)
         "ORD-10": 0, "ORD-11": 0, "ORD-12": 0, "ORD-13": 0, "ORD-14": 0, "ORD-15": 1, "ORD-16": 0, "ORD-17": 0, "ORD-18": 0,
         "ORD-19": 0, "ORD-20": 0, "ORD-21": 1, "ORD-22": 1, "ORD-23": 0, "ORD-24": 1, "ORD-25": 1, "ORD-26": 0, "ORD-27": 1,
-        "ORD-28": 1, "ORD-29": 0, "ORD-30": 1, "ORD-31": 0, "ORD-32": 0,
-        # Pillar 3 (11): Force Majeure explicitly covers cyberattacks/hacking/DoS/3rd parties (0)
+        "ORD-28": 1, "ORD-29": 0, "ORD-30": 0, "ORD-31": 0, "ORD-32": 0,
+        # Pillar 3 (11)
         "ORD-33": 1, "ORD-34": 0, "ORD-35": 0, "ORD-36": 0, "ORD-37": 0, "ORD-38": 0, "ORD-39": 0, "ORD-40": 0, "ORD-41": 0, "ORD-42": 0, "ORD-43": 0,
         # Pillar 4 (42)
         "ORD-44": 1, "ORD-45": 1, "ORD-46": 1, "ORD-47": 1, "ORD-48": 1, "ORD-49": 1, "ORD-50": 1, "ORD-51": 0, "ORD-52": 1, "ORD-53": 1, "ORD-54": 0, "ORD-55": 0, "ORD-56": 1, "ORD-57": 1,
@@ -237,31 +240,31 @@ CODING_MATRIX = {
         "ORD-78": 0, "ORD-79": 0, "ORD-80": 0, "ORD-81": 0, "ORD-82": 0, "ORD-83": 0, "ORD-84": 0, "ORD-85": 0,
     },
     "CoinSwitch": {
-        # Pillar 1 (9): Bitcipher Labs LLP + Nextgendev, addr(Bengaluru/Chennai)=1, contact=1, law=1, FIU=1, mult=0, ISO27001:2022=1
+        # Pillar 1 (9): Bitcipher Labs LLP (coinswitch_terms.txt & coinswitch_aml_policy.txt), ISO27001:2022=1
         "ORD-01": 1, "ORD-02": 1, "ORD-03": 1, "ORD-04": 1, "ORD-05": 1, "ORD-06": 1, "ORD-07": 1, "ORD-08": 0, "ORD-09": 1,
-        # Pillar 2 (23): VAPT=0, BugBounty=1(BugBase), Anomaly=1(tx monitoring), DDoS=0, PastComp=0, PoR/Audit=1(SRS 4400 >=1:1), BgCheck=0, InOffice=0, RBAC=0,
-        # FundSeg=0, Omnibus=0, HotCold=1, PortionOffline=0, AirGap=0, Multisig=0, ColdEnc=0, HSM=0, GeoDist=0, MPC=0, DelayTx=0, RemoteBackup=0, InsurLtd=0, InsurUnavail=0
+        # Pillar 2 (23): BugBase=1, Anomaly(continuous monitoring in aml_policy)=1, PoR=1, HotCold=1
         "ORD-10": 0, "ORD-11": 1, "ORD-12": 1, "ORD-13": 0, "ORD-14": 0, "ORD-15": 1, "ORD-16": 0, "ORD-17": 0, "ORD-18": 0,
         "ORD-19": 0, "ORD-20": 0, "ORD-21": 1, "ORD-22": 0, "ORD-23": 0, "ORD-24": 0, "ORD-25": 0, "ORD-26": 0, "ORD-27": 0,
         "ORD-28": 0, "ORD-29": 0, "ORD-30": 0, "ORD-31": 0, "ORD-32": 0,
-        # Pillar 3 (11): Force Majeure/disclaimers present; Note: ORD-37 Force Majeure is standard (no explicit cyberattack naming verified vs Delta/ZebPay/Unocoin, still disclaims service interruptions/unauth access)
-        "ORD-33": 1, "ORD-34": 0, "ORD-35": 0, "ORD-36": 0, "ORD-37": 1, "ORD-38": 0, "ORD-39": 0, "ORD-40": 1, "ORD-41": 0, "ORD-42": 0, "ORD-43": 0,
-        # Pillar 4 (42): coinswitch_privacy.txt mentions notifying users/regulators if legally mandated (MayNotify=1)
+        # Pillar 3 (11): coinswitch_terms.txt Sec 8.2 caps liability at INR 100(ORD-40=1); Sec 8.3 Force Majeure explicitly includes
+        # software/smart-contract bugs & information security attacks on service providers(ORD-37=0)
+        "ORD-33": 1, "ORD-34": 0, "ORD-35": 0, "ORD-36": 0, "ORD-37": 0, "ORD-38": 0, "ORD-39": 0, "ORD-40": 1, "ORD-41": 0, "ORD-42": 0, "ORD-43": 0,
+        # Pillar 4 (42): coinswitch_privacy.txt & coinswitch_terms.txt contain no user breach notification commitment(ORD-79=0, ORD-81=0)
         "ORD-44": 1, "ORD-45": 1, "ORD-46": 1, "ORD-47": 1, "ORD-48": 1, "ORD-49": 1, "ORD-50": 1, "ORD-51": 1, "ORD-52": 1, "ORD-53": 1, "ORD-54": 0, "ORD-55": 0, "ORD-56": 1, "ORD-57": 1,
         "ORD-58": 1, "ORD-59": 1, "ORD-60": 1, "ORD-61": 1, "ORD-62": 1, "ORD-63": 1, "ORD-64": 1,
         "ORD-65": 0, "ORD-66": 0, "ORD-67": 0, "ORD-68": 1,
         "ORD-69": 1, "ORD-70": 1, "ORD-71": 1, "ORD-72": 1, "ORD-73": 1, "ORD-74": 0, "ORD-75": 0, "ORD-76": 1, "ORD-77": 1,
-        "ORD-78": 0, "ORD-79": 1, "ORD-80": 0, "ORD-81": 1, "ORD-82": 0, "ORD-83": 0, "ORD-84": 0, "ORD-85": 0,
+        "ORD-78": 0, "ORD-79": 0, "ORD-80": 0, "ORD-81": 0, "ORD-82": 0, "ORD-83": 0, "ORD-84": 0, "ORD-85": 0,
     },
     "Mudrex": {
-        # Pillar 1 (9): RPFAS Tech Pvt Ltd (IN) + EU/LT entity, addr=1, contact=1, law=1, FIU(VA00031079)=1, mult(EU/LT)=1, ISO27001+SOC2Type2=1
+        # Pillar 1 (9): RPFAS Tech Pvt Ltd + EU/LT entity, FIU(VA00031079)=1, ISO27001+SOC2Type2=1 (mudrex_security.txt)
         "ORD-01": 1, "ORD-02": 1, "ORD-03": 1, "ORD-04": 1, "ORD-05": 1, "ORD-06": 1, "ORD-07": 1, "ORD-08": 1, "ORD-09": 1,
-        # Pillar 2 (23): VAPT=1, BugBounty=0, Anomaly=0, DDoS=0, PastComp=0, PoR/Audit=1(regular security audits, no PoR), BgCheck=0, InOffice=0, RBAC=1,
-        # FundSeg=0, Omnibus=0, HotCold=1(institutional custody), PortionOffline=0, AirGap=0, Multisig=0, ColdEnc=1(AES-256), HSM=0, GeoDist=0, MPC=0, DelayTx=0, RemoteBackup=0, InsurLtd=0, InsurUnavail=0
-        "ORD-10": 1, "ORD-11": 0, "ORD-12": 0, "ORD-13": 0, "ORD-14": 0, "ORD-15": 1, "ORD-16": 0, "ORD-17": 0, "ORD-18": 1,
-        "ORD-19": 0, "ORD-20": 0, "ORD-21": 1, "ORD-22": 0, "ORD-23": 0, "ORD-24": 0, "ORD-25": 1, "ORD-26": 0, "ORD-27": 0,
+        # Pillar 2 (23): mudrex_security.txt: 24/7 continuous monitoring(ORD-12=1), independent audits(ORD-15=1), secured custody(ORD-21=1);
+        # VAPT(ORD-10=0), RBAC(ORD-18=0), ColdEnc(ORD-25=0) not stated in archived mudrex_security.txt/mudrex_terms.txt
+        "ORD-10": 0, "ORD-11": 0, "ORD-12": 1, "ORD-13": 0, "ORD-14": 0, "ORD-15": 1, "ORD-16": 0, "ORD-17": 0, "ORD-18": 0,
+        "ORD-19": 0, "ORD-20": 0, "ORD-21": 1, "ORD-22": 0, "ORD-23": 0, "ORD-24": 0, "ORD-25": 0, "ORD-26": 0, "ORD-27": 0,
         "ORD-28": 0, "ORD-29": 0, "ORD-30": 0, "ORD-31": 0, "ORD-32": 0,
-        # Pillar 3 (11): mudrex_terms.txt disclaims liability for performance, cyber, unauth access ("accept all risks"), Force Majeure standard (0 for broad disclaimer)
+        # Pillar 3 (11): mudrex_terms.txt Force Majeure is generic without explicit cyberattack clause (ORD-37=1)
         "ORD-33": 1, "ORD-34": 0, "ORD-35": 0, "ORD-36": 0, "ORD-37": 1, "ORD-38": 0, "ORD-39": 0, "ORD-40": 1, "ORD-41": 0, "ORD-42": 0, "ORD-43": 0,
         # Pillar 4 (42)
         "ORD-44": 1, "ORD-45": 1, "ORD-46": 1, "ORD-47": 1, "ORD-48": 1, "ORD-49": 1, "ORD-50": 1, "ORD-51": 1, "ORD-52": 1, "ORD-53": 1, "ORD-54": 0, "ORD-55": 0, "ORD-56": 1, "ORD-57": 1,
@@ -271,16 +274,16 @@ CODING_MATRIX = {
         "ORD-78": 0, "ORD-79": 0, "ORD-80": 0, "ORD-81": 0, "ORD-82": 0, "ORD-83": 0, "ORD-84": 0, "ORD-85": 0,
     },
     "Delta Exchange India": {
-        # Pillar 1 (9): Excelium Tech Pvt Ltd, addr(Mumbai WeWork NESCO)=1, contact=1, law=1, FIU(VA00041101)=1, mult=0, ISO=0
+        # Pillar 1 (9): Excelium Tech Pvt Ltd (delta_terms.txt), Mumbai address=1, FIU(VA00041101)=1
         "ORD-01": 1, "ORD-02": 1, "ORD-03": 1, "ORD-04": 1, "ORD-05": 1, "ORD-06": 1, "ORD-07": 1, "ORD-08": 0, "ORD-09": 0,
-        # Pillar 2 (23): VAPT=0, BugBounty=1(P1-P3), Anomaly=1(24/7 AML/monitoring), DDoS=0, PastComp=0, PoR/Audit=0(exploring Merkle PoR, 1:1 claim), BgCheck=0, InOffice=0, RBAC=0,
-        # FundSeg=1(books/records identify customer assets; no creditor lien), Omnibus=0(explicitly discloses omnibus accounts & pooled wallets!), HotCold=0, PortionOffline=0, AirGap=0, Multisig=0, ColdEnc=0, HSM=0, GeoDist=0, MPC=0, DelayTx=0, RemoteBackup=0, InsurLtd=0, InsurUnavail=0
+        # Pillar 2 (23): delta_terms.txt explicitly states "multi-signature controls" (ORD-24=1) and "delayed withdrawals" (ORD-29=1),
+        # plus books/records customer asset segregation (ORD-19=1) alongside omnibus/pooled wallets (ORD-20=0)
         "ORD-10": 0, "ORD-11": 1, "ORD-12": 1, "ORD-13": 0, "ORD-14": 0, "ORD-15": 0, "ORD-16": 0, "ORD-17": 0, "ORD-18": 0,
-        "ORD-19": 1, "ORD-20": 0, "ORD-21": 0, "ORD-22": 0, "ORD-23": 0, "ORD-24": 0, "ORD-25": 0, "ORD-26": 0, "ORD-27": 0,
-        "ORD-28": 0, "ORD-29": 0, "ORD-30": 0, "ORD-31": 0, "ORD-32": 0,
-        # Pillar 3 (11): delta_terms.txt explicitly lists cyberattack/hacking/malware/ransomware/DDoS/data breach/unauth access under Force Majeure (0) & disclaims liability (0)
+        "ORD-19": 1, "ORD-20": 0, "ORD-21": 0, "ORD-22": 0, "ORD-23": 0, "ORD-24": 1, "ORD-25": 0, "ORD-26": 0, "ORD-27": 0,
+        "ORD-28": 0, "ORD-29": 1, "ORD-30": 0, "ORD-31": 0, "ORD-32": 0,
+        # Pillar 3 (11): delta_terms.txt explicitly includes cyberattack/malware/DDoS/data breach under Force Majeure (0)
         "ORD-33": 1, "ORD-34": 0, "ORD-35": 0, "ORD-36": 0, "ORD-37": 0, "ORD-38": 0, "ORD-39": 0, "ORD-40": 1, "ORD-41": 0, "ORD-42": 0, "ORD-43": 0,
-        # Pillar 4 (42): delta_privacy.txt 13.2 explicitly commits to notifying users & regulators of personal data breach where legally required!
+        # Pillar 4 (42): delta_privacy.txt Sec 13.2 explicitly commits to notifying users & regulators of personal data breaches
         "ORD-44": 1, "ORD-45": 1, "ORD-46": 1, "ORD-47": 1, "ORD-48": 1, "ORD-49": 1, "ORD-50": 1, "ORD-51": 1, "ORD-52": 1, "ORD-53": 1, "ORD-54": 0, "ORD-55": 0, "ORD-56": 1, "ORD-57": 1,
         "ORD-58": 1, "ORD-59": 1, "ORD-60": 1, "ORD-61": 1, "ORD-62": 1, "ORD-63": 1, "ORD-64": 1,
         "ORD-65": 0, "ORD-66": 0, "ORD-67": 0, "ORD-68": 1,
@@ -509,6 +512,38 @@ BCMS_25 = [
 ]
 
 
+SOURCE_MANIFEST = [
+    ("CoinDCX", "Terms of Use", "data/layer1_docs/coindcx_terms.txt; data/layer1_docs/pdfs/coindcx_terms.pdf", "https://coindcx.s3.amazonaws.com/static/documents/terms-of-use.pdf", "2026-12-20 (re-captured S3 PDF)", "Complete PDF & text"),
+    ("CoinDCX", "Privacy Policy & Compendium", "data/layer1_docs/coindcx_privacy.txt; data/layer1_docs/pdfs/coindcx_privacy.pdf", "https://coindcx.s3.amazonaws.com/static/documents/privacy-policy.pdf", "2026-12-20 (re-captured S3 PDF)", "Complete PDF & text"),
+    ("CoinDCX", "Risk Disclosure", "data/layer1_docs/coindcx_risk_disclosure.txt; data/layer1_docs/pdfs/coindcx_risk_disclosure.pdf", "https://coindcx.s3.amazonaws.com/static/documents/risk-disclosure.pdf", "2026-12-20 (captured S3 PDF)", "Complete PDF & text"),
+    ("CoinDCX", "Security Page", "data/layer1_docs/coindcx_security.txt", "https://coindcx.com/security/", "2026-12-06", "Complete text"),
+    ("WazirX", "User Agreement / Terms of Use", "data/layer1_docs/wazirx_terms.txt; data/layer1_docs/pdfs/wazirx_terms.pdf", "https://s3.ap-south-1.amazonaws.com/wrx-assets/WazirXUserAgreement.pdf?v1", "2026-12-20 (re-captured S3 PDF)", "Complete PDF & text (47 pages)"),
+    ("WazirX", "Privacy Policy v2.0", "data/layer1_docs/wazirx_privacy.txt; data/layer1_docs/pdfs/wazirx_privacy.pdf", "https://s3.ap-south-1.amazonaws.com/wrx-assets/privacy-policy/privacy-policy-v2.pdf", "2026-12-20 (captured S3 PDF)", "Complete PDF & text (14 pages)"),
+    ("WazirX", "Security Page (Guardians of Trust)", "data/layer1_docs/wazirx_security.txt", "https://wazirx.com/guardians-of-trust", "2026-12-20", "Complete rendered text"),
+    ("WazirX", "Bug Bounty Support Article", "data/layer1_docs/wazirx_bug_bounty.txt", "https://support.wazirx.com/hc/en-us/articles/360002288734-Do-you-have-a-Bug-Bounty-program", "2026-12-20", "Complete rendered text"),
+    ("ZebPay", "Legal & Privacy Policy", "data/layer1_docs/zebpay_legal.txt", "https://zebpay.com/legal-privacy", "2026-12-06", "Complete text"),
+    ("ZebPay", "Security Page", "data/layer1_docs/zebpay_security.txt", "https://zebpay.com/in/features/security", "2026-12-06", "Complete text"),
+    ("Unocoin", "Live Website Capture", "(none archived locally)", "https://www.unocoin.com/", "2026-12-06 baseline (re-check blocked 2026-12-20)", "HTTP 403 Cloudflare anti-bot challenge; baseline ex-ante coding retained (ORD-30 set to 0)"),
+    ("CoinSwitch", "Terms of Use", "data/layer1_docs/coinswitch_terms.txt", "https://coinswitch.co/terms-of-use", "2026-12-20 (rendered SPA)", "Complete rendered text"),
+    ("CoinSwitch", "Privacy Policy", "data/layer1_docs/coinswitch_privacy.txt", "https://coinswitch.co/bc/privacy-policy", "2026-12-06", "Complete text"),
+    ("CoinSwitch", "KYC-AML Policy", "data/layer1_docs/coinswitch_aml_policy.txt", "https://coinswitch.co/aml-policy", "2026-12-20 (rendered SPA)", "Complete rendered text"),
+    ("CoinSwitch", "Trading Policy", "data/layer1_docs/coinswitch_trading_policy.txt", "https://coinswitch.co/trading-policy", "2026-12-20 (rendered SPA)", "Complete rendered text"),
+    ("CoinSwitch", "Security Page", "data/layer1_docs/coinswitch_security.txt", "https://coinswitch.co/security", "2026-12-06", "HTTP 404 (no dedicated security page)"),
+    ("Mudrex", "Terms & Conditions", "data/layer1_docs/mudrex_terms.txt", "https://mudrex.com/terms", "2026-12-06", "Complete text"),
+    ("Mudrex", "Security Page", "data/layer1_docs/mudrex_security.txt", "https://mudrex.com/security", "2026-12-20", "Complete text"),
+    ("Delta Exchange India", "Terms of Use", "data/layer1_docs/delta_terms.txt", "https://www.delta.exchange/terms-of-use", "2026-12-06", "Complete text"),
+    ("Delta Exchange India", "Privacy Policy", "data/layer1_docs/delta_privacy.txt", "https://www.delta.exchange/privacy-policy", "2026-12-06", "Complete text"),
+]
+
+# Stratified 20-criterion sample across all 4 pillars for independent second-coder reliability
+INTER_RATER_SAMPLE_20 = [
+    "ORD-01", "ORD-07", "ORD-08", "ORD-09",                                  # P1 (4)
+    "ORD-10", "ORD-11", "ORD-15", "ORD-19", "ORD-20", "ORD-21", "ORD-28", "ORD-31",  # P2 (8)
+    "ORD-35", "ORD-37", "ORD-40", "ORD-41",                                  # P3 (4)
+    "ORD-51", "ORD-61", "ORD-78", "ORD-83",                                  # P4 (4)
+]
+
+
 def symbol_for(req_type: str, score: int) -> str:
     if req_type == "Statutory_53":
         return "✓" if score == 1 else "✗"
@@ -558,10 +593,15 @@ def build_csvs():
     df_bcms = pd.DataFrame(bcms_rows)
     df_bcms.to_csv(os.path.join(DATA_DIR, "bcms_25_controls_mapping.csv"), index=False, encoding="utf-8-sig")
 
-    return df_crit, df_l1, df_l2, df_bcms
+    df_manifest = pd.DataFrame(SOURCE_MANIFEST, columns=[
+        "exchange", "document_type", "archived_path", "source_url", "capture_date", "status"
+    ])
+    df_manifest.to_csv(os.path.join(DATA_DIR, "layer1_source_manifest.csv"), index=False, encoding="utf-8-sig")
+
+    return df_crit, df_l1, df_l2, df_bcms, df_manifest
 
 
-def build_workbook(df_crit, df_l1, df_l2, df_bcms):
+def build_workbook(df_crit, df_l1, df_l2, df_bcms, df_manifest):
     wb = Workbook()
     header_fill = PatternFill("solid", fgColor="1F3864")
     header_font = Font(bold=True, color="FFFFFF", size=10)
@@ -677,12 +717,31 @@ def build_workbook(df_crit, df_l1, df_l2, df_bcms):
         ws5.append([ex, s_comp, c_p1, c_p2, c_p3, c_p4, r_p1, r_p2, r_p3, r_p4, s_resil, scalar_gap, l2_gap])
     style_sheet(ws5, {i: 18 for i in range(1, 14)})
 
+    # Sheet 6: Layer1_Source_Provenance
+    ws6 = wb.create_sheet("Layer1_Source_Provenance")
+    ws6.append(["exchange", "document_type", "archived_path", "source_url", "capture_date", "status", "coder_attribution"])
+    for r in df_manifest.itertuples(index=False):
+        ws6.append(list(r) + ["Single Coder (Deepesh Batra; 2026-12-06 baseline, 2026-12-20 re-verified)"])
+    style_sheet(ws6, {1: 20, 2: 26, 3: 46, 4: 58, 5: 28, 6: 36, 7: 44})
+
+    # Sheet 7: InterRater_20_Sample (stratified 20-criterion template for independent second coder)
+    ws7 = wb.create_sheet("InterRater_20_Sample")
+    ws7.append(["criterion_id", "pillar", "criterion_name", "polarity"] + [f"{e}_Coder1" for e in EXCHANGES] + [f"{e}_Coder2" for e in EXCHANGES] + ["Agreement_Count_of_7"])
+    sub_l1 = df_l1[df_l1["criterion_id"].isin(INTER_RATER_SAMPLE_20)].copy()
+    for r_idx, (_, row) in enumerate(sub_l1.iterrows(), start=2):
+        c1_vals = [int(row[e]) for e in EXCHANGES]
+        c2_blanks = ["" for _ in EXCHANGES]
+        agree_terms = [f"IF({get_column_letter(5+i)}{r_idx}={get_column_letter(12+i)}{r_idx},1,0)" for i in range(len(EXCHANGES))]
+        agree_formula = f"=IF(COUNTA(L{r_idx}:R{r_idx})=7,SUM({','.join(agree_terms)}),\"\")"
+        ws7.append([row["criterion_id"], row["pillar"], row["criterion_name"], row["polarity"]] + c1_vals + c2_blanks + [agree_formula])
+    style_sheet(ws7, {1: 12, 2: 26, 3: 36, 4: 10, **{5+i: 13 for i in range(14)}, 19: 20})
+
     out_xlsx = os.path.join(DELIV_DIR, "India_Crypto_Compliance_Audit_Workbook.xlsx")
     wb.save(out_xlsx)
     print("Saved workbook:", out_xlsx)
 
 
 if __name__ == "__main__":
-    df_crit, df_l1, df_l2, df_bcms = build_csvs()
-    build_workbook(df_crit, df_l1, df_l2, df_bcms)
+    df_crit, df_l1, df_l2, df_bcms, df_manifest = build_csvs()
+    build_workbook(df_crit, df_l1, df_l2, df_bcms, df_manifest)
     print("CSV files generated successfully in data/")

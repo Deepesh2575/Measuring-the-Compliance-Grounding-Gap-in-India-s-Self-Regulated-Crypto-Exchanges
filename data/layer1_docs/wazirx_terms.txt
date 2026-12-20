@@ -1,145 +1,1966 @@
-URL: https://wazirx.com/terms
-STATUS: 200
+SOURCE_PDF: data/layer1_docs/pdfs/wazirx_terms.pdf
+PAGES: 47
 
-Buy Bitcoin, Cryptocurrency at Indiaâs Largest Exchange | Trading Platform | WazirX
-F.I.U.
-Registered
-India à¤à¤¾
-Bitcoin
-Exchange
-Chosen by
-1.5 crore+ registered users
-Sign up & start trading
-In the media
-300+ Cryptos
-Access to the widest range of cryptos
-15M+ Users
-Join Indiaâs most trusted and fastest-growing crypto community.
-Best Prices
-Powered by the highest liquidity in the Indian crypto market.
-Institutional-Grade Custody
-Assets are safeguarded by BitGo, a leading custodian trusted globally.
-Trade Crypto Futures on WazirX
-Go long when markets rise. Go short when they fall. Trade INR perpetual futures with flexibility, control, and low trading fees on WazirX
-With Lowest Fees
-Leverage up to 150x
-Trade futures now
-Trade Unlimited Crypto with Zero Trading Fee
-With WazirX ZERO, unlock unlimited spot trading with zero trading fees for just â¹99/month.
-Zero trading fees on spot trading
-Unlimited trading across 300+ cryptos
-Try WazirX ZERO
-One Platform. Every Kind of Crypto Trader.
-Trade with confidence on Indiaâs most trusted crypto exchange - seamless INR support, deep liquidity, and institutional-grade security for every trader.
-Start trading now
-Powerful Features. Built for Every Trader.
-Everything you need to trade crypto with confidence, from simple buys to advanced strategies, on Indiaâs most trusted and compliant exchange
-QuickBuy
-Buy and sell crypto instantly with QuickBuy, the simplest way to get started in seconds.
-Futures Trading
-Go long or short on your favourite crypto with INR perpetual futures and leverage up to 150x.
-Seamless API Trading
-Amplify your trading experience with WazirX through seamless API integration.
-Refer & Earn
-Invite friends to WazirX and earn upto 50% of their trading fees with our referral program.
-QuickBuy
-Buy and sell crypto instantly with QuickBuy, the simplest way to get started in seconds.
-Get Started in 3 Simple Steps
-1
-Sign up on WazirX
-Create your WazirX account in minutes with a quick and seamless KYC process.
-2
-Transfer INR to Wallet
-Add INR to your WazirX wallet easily using secure and trusted payment gateways.
-3
-Buy and Sell Crypto
-Buy, sell, and trade crypto effortlessly while tracking your portfolio in one place.
-Sign up & start trading
-Institutional-Grade Custody
-Assets are safeguarded by BitGo, a leading custodian trusted globally.
-Two-factor Authentication
-Protect your account with mandatory 2FA adding an extra layer of security to logins, and critical actions.
-End-to-End Encryption
-Advanced encryption protocols protect your personal data, and account activity across the platform.
-Transparency - Your Right to Know
-Built on transparency and compliance, with clearly defined policies and security standards.
-Frequently Asked Questions
-Which is the best crypto exchange in India?
-WazirX is one of India's most trusted crypto exchanges, with over 15 million registered users. As an FIU-IND registered crypto exchange, it offers INR and USDT markets, zero-fee trading in the spot market via WazirX ZERO, and INR-settled crypto futures.
-Can I start crypto trading on WazirX with just â¹100?
-Yes, you can start crypto trading on WazirX with just â¹100. Users can buy, sell, and trade Bitcoin, Ethereum, Dogecoin, and Shiba Inu, and 300+ other cryptos. WazirX also offers WazirX ZERO, which gives traders access to unlimited spot crypto trading with zero trading fees at a monthly charge of just â¹99.
-What is WazirX ZERO, and how does it reduce crypto trading fees?
-WazirX ZERO gives unlimited spot crypto trading opportunities to traders at zero trading fees with a monthly charge of â¹99 only. Available across 300+ supported cryptos, including Bitcoin, Ethereum, Shiba Inu, Dogecoin, it helps traders manage costs more predictably without paying a percentage-based fee on every eligible spot trade.
-Why choose WazirX Futures for crypto futures trading in India?
-WazirX Futures offers the lowest futures trading fees in India to WazirX ZERO members, with a maker fee of 0.02% and a taker fee of 0.04%, without requiring them to meet higher trading-volume thresholds. It is INR-settled, allowing traders to open long or short positions directly in INR markets. Traders can also access up to 150x leverage on supported crypto perpetual futures contracts.
-How do I get started on WazirX?
-To start trading on WazirX, create an account with your email address and complete KYC verification using your PAN card and Aadhaar. As an FIU-IND-registered exchange, WazirX complies with mandatory KYC requirements under Indian PMLA regulations. Once verified, you can add funds through supported deposit methods, benefit from fast deposits and withdrawals, and start buying Bitcoin, Ethereum, and 300+ listed cryptos with as little as â¹100.
-How do I deposit money in my WazirX Account?
-You can deposit INR to your WazirX account through bank transfers. To deposit, go to Funds > INR > Deposit > Instant Bank Transfer (IMPS/NEFT/RTGS) and transfer funds using the displayed bank details.
-Can I place Limit Orders on WazirX?
-Yes. WazirX supports Limit Orders for both Spot and Futures trading. Spot trading also supports Stop-Limit Orders.
-What risk management tools are available on WazirX Futures?
-WazirX Futures lets you manage open positions using Take Profit(TP) and Stop Loss(SL). You can also choose a margin mode and set your preferred leverage before placing an order.
-F.I.U.
-Registered
-300+
-Crypto Assets
-1.5 Crore+
-Registered Users
-Institutional Grade
-Custody By BitGo
-Company
-About Us
-Security
-Careers
-Integration Partners
-Contact Us
-Services
-Buy Crypto
-Trade Crypto Futures
-Referral Program
-API Trading
-Corporate Account
-List Your Coin
-Free Tax Report
-Resources
-Blog
-Fees
-What Is Bitcoin?
-What Is Cryptocurrency?
-What Is Crypto Spot Trading?
-What Is Crypto Futures Trading?
-API Documentation
-Announcements
-Buy Crypto
-Buy Bitcoin
-Buy Ethereum
-Buy Tether
-Buy XRP
-Futures
-Trade Bitcoin Futures
-Trade Ethereum Futures
-Trade XRP Futures
-Trade Cardano Futures
-Futures Trading Guides
-Legal
-Terms of Use
-Privacy Policy
-AML & CFT Policy Statement
-KYC & PMLA Policy
-Support
-Help Center
-Contact Support
-Security
-Law Enforcement Requests
-Bug Bounty Program
-Follow Us
-X
-Telegram
-YouTube
-Instagram
-LinkedIn
-Facebook
-CoinMarketCap
-Â© 2026 WazirX, All rights reserved.
-HD-024, WeWork Enam Sambhav, C-20, G Block Road, Bandra Kurla Complex, Bandra East, Mumbai, Maharashtra, 400051
+INDEX
+Sr. No. Particulars Pages
+1 Introduction - Interplay and Order of Precedence of Terms / Policies 2
+2 WazirX User Agreement / Terms of Use 3-22
+3 Terms & Conditions for Futures Services 23-33
+4 WazirX AI Policy 34-47
+1. INTRODUCTION - UNDERSTANDING THE WAZIRX TERMS AND POLICIES
+This document brings together the key terms, conditions and policies governing Your registration, access to and use of the
+WazirX Platform and its Services, operated by Zanmai Labs Private Limited ("Zanmai", "WazirX", "We", "Us" or "Our").
+1. Terms of Use - The Primary Governing Document
+The WazirX Terms of Use ("Terms of Use") constitute the principal and overarching agreement between You and Zanmai
+and govern Your registration, Account, access to and use of the WazirX Platform and all Services offered through it. The
+Terms of Use must be read together with all applicable policies, guidelines, disclosures and additional terms published by
+WazirX from time to time, including the Terms & Conditions for Futures Services ("Futures T&C") and the WazirX AI Policy
+("AI Policy").
+2. Futures Services - Additional Terms
+Where You access or use Futures Services on the WazirX Platform, the Futures T&C shall apply in addition to the Terms of
+Use and other applicable policies. In the event of any conflict or inconsistency between the Terms of Use and the Futures
+T&C in relation to Futures Services, the Futures T&C shall prevail to the extent of such conflict or inconsistency.
+3. AI-Related Services - Additional Policy
+Where You access or use any artificial intelligence-based or AI-enabled features, tools or services made available through
+the WazirX Platform, the AI Policy shall apply in addition to the Terms of Use and other applicable policies. The AI Policy
+shall govern matters specifically relating to AI Services and their functionality, operation and use. In the event of any
+inconsistency concerning such AI-specific matters, the AI Policy shall apply to the extent of such inconsistency, subject to any
+applicable product-specific terms.
+4. Applicability of All Terms and Policies
+By registering or onboarding Yourself on the WazirX Platform, creating an Account, or accessing or using the WazirX
+Platform, You acknowledge and agree to be bound by the Terms of Use and all applicable policies, terms and conditions
+published by WazirX, including the Futures T&C and AI Policy, irrespective of whether You actively access or use Futures
+Services or AI-related Services. However, provisions specifically governing Futures Services or AI-related Services shall
+operate in relation to those respective Services, where applicable. Your non-use of any particular Service shall not, by itself,
+exclude the applicability of the relevant terms and policies forming part of the overall contractual framework.
+5. Reading the Documents Together
+All the above documents are intended to be read together and shall be construed harmoniously, to the extent possible. The
+Terms of Use shall continue to govern all general matters relating to Your Account and use of the WazirX Platform, while the
+Futures T&C and AI Policy shall govern matters specifically relating to their respective Services. Where You use AI-related
+features in connection with Futures Services, the Terms of Use, Futures T&C and AI Policy shall apply together, with the
+Futures T&C governing Futures-specific matters and the AI Policy governing AI-specific functionality. Nothing in this
+Introduction shall limit or otherwise affect any rights, remedies, protections or obligations provided under the Terms of Use or
+any other applicable WazirX policy.
+You are encouraged to carefully read all the documents before registering, accessing or using the WazirX Platform and its
+Services.
+ 
+1 
+TERMS OF USE 
+A. This document is an electronic record in terms of the Information Technology Act, 2000, and 
+any amendments thereof from time to time and the rules thereunder as applicable and the 
+amended provisions pertaining to electronic records in various statutes as amended by the 
+Information Technology Act, 2000. This electronic record is generated by a computer system 
+and does not require any physical or digital signatures. 
+B. Please read these Terms of Use carefully before registering, accessing or using the Services (as 
+defined below). These Terms of Use (“Terms”) constitute a legal and binding agreement 
+between You (as defined below) and Zanmai (as defined below). As provided under the Scheme 
+of Arrangement dated 23 July 2025 sanctioned with modifications by the Hon’ble Singapore 
+High Court pursuant to its order dated 13 October 2025, the crypto-to-crypto trading services 
+and other related services on the WazirX Platform (previously operated by Binance since 
+November 2019) are now operated by Zanmai, subject to the ongoing dispute between Zettai 
+Pte. Ltd. and Binance regarding the ownership of the WazirX Platform. These Terms along 
+with Know Your Client (KYC) and Anti Money Laundering (AML) terms and conditions state 
+the grounds on which the User can sign up, register with Zanmai through WazirX Platform (as 
+defined below) and use the WazirX Platform.  
+C. The Terms are updated from time to time at Our sole discretion without prior notice to You and 
+the most updated version is available on the WazirX Platform at all times along with the date 
+of last revision. You may be notified of any material change in these Terms by way of notice 
+on the WazirX Platform. Continued use by the User of the WazirX Platform after any revision 
+indicates the User’s acceptance of the updated/ revised Terms. You understand and agree that 
+You are solely responsible for reviewing these Terms from time to time. Certain features of the 
+WazirX Platform may be subject to additional guidelines, terms, or rules, which will be posted 
+on the WazirX Platform in connection with such features. All such additional terms, guidelines, 
+and rules are incorporated by reference into these Terms. 
+D. You are required to keep your KYC Details updated and shall provide Zanmai with Your latest, 
+updated and active mobile number and email address where Zanmai may send You notices, 
+intimations, updates, notifications, etc. regarding these Terms and matters incidental thereto. 
+E. The WazirX Platform is operated by Zanmai Labs Private Limited, a private limited company 
+incorporated in accordance with the laws of India and having its registered office at, HD-024, 
+WeWork Enam Sambhav, C - 20, G Block Road, G Block BKC, Bandra Kurla Complex, 
+Bandra East, Mumbai City, MUMBAI, Maharashtra, India, 400051 and registered with the 
+Financial Intelligence Unit (FIU) under registration number VA00031068, the National Cyber 
+Crime Reporting Portal (NCRP) and the Sahyog Portal. 
+F. BY ACCESSING OR USING THE SERVICES, YOU ARE ACCEPTING THESE TERMS 
+(ON BEHALF OF YOURSELF OR THE ENTITY THAT YOU REPRESENT), AND YOU 
+REPRESENT AND WARRANT THAT YOU HAVE THE RIGHT, AUTHORITY, AND 
+CAPACITY TO ENTER INTO THESE TERMS (ON BEHALF OF YOURSELF OR THE 
+ENTITY THAT YOU REPRESENT).  YOU ARE AN INDIAN NATIONAL AND 
+ACCESSING THE SERVICES FROM INDIA, YOU MAY NOT ACCESS OR USE THE 
+SERVICES OR ACCEPT THESE TERMS IF YOU ARE NOT AT LEAST 18 YEARS OLD. 
+IF YOU DO NOT AGREE WITH ALL OF THE PROVISIONS OF THESE TERMS, DO NOT 
+ACCESS AND/OR USE THE WAZIRX PLATFORM. THESE TERMS REQUIRE THE USE 
+OF ARBITRATION (CLAUSE 17.2) ON AN INDIVIDUAL BASIS TO RESOLVE 
+DISPUTES AND ALSO LIMIT THE REMEDIES AVAILABLE TO YOU IN THE EVENT 
+OF A DISPUTE. 
+ 
+2 
+G. WE MAY AMEND THESE TERMS RELATED TO THE SERVICES FROM TIME TO 
+TIME. AMENDMENTS WILL BE EFFECTIVE UPON OUR POSTING OF SUCH 
+UPDATED TERMS AT THIS LOCATION OR THE AMENDED POLICIES OR 
+SUPPLEMENTAL TERMS ON THE APPLICABLE SERVICE. YOUR CONTINUED 
+ACCESS OR USE OF THE SERVICES AFTER SUCH POSTING CONSTITUTES YOUR 
+CONSENT TO BE BOUND BY THE TERMS, AS AMENDED. 
+H. YOU ACKNOWLEDGE THAT TRADING IN CRYPTOCURRENCIES (ALSO REFERRED 
+TO AS VIRTUAL DIGITAL ASSETS, CRYPTO-ASSETS, ETC.) INVOLVES A HIGH 
+DEGREE OF RISK. CRYPTOCURRENCIES ARE SUBJECT TO CONSTANT AND 
+FREQUENT FLUCTUATIONS IN VALUE AND EXCHANGE RATES, AND THE VALUE 
+OF CRYPTOCURRENCY ASSETS HELD IN CONNECTION WITH YOUR ACCOUNT 
+MAY INCREASE OR DECREASE AT ANY TIME. ACCORDINGLY, YOU MAY SUFFER 
+A COMPLETE LOSS OF THE FUNDS HELD IN YOUR ACCOUNT. YOU 
+ACKNOWLEDGE THAT YOU ARE SOLELY RESPONSIBLE FOR DETERMINING THE 
+NATURE, SUITABILITY, AND APPROPRIATENESS OF THESE TRADING RISKS FOR 
+YOU. YOU ACKNOWLEDGE AND AGREE THAT ZANMAI BEARS NO 
+RESPONSIBILITY OR LIABILITY TO YOU OR ANY OTHER PERSON WHATSOEVER 
+FOR ANY LOSSES OR GAINS INCURRED IN CONNECTION WITH YOUR USE OF THE 
+SERVICES. YOU ALSO ACKNOWLEDGE AND AGREE THAT ZANMAI DOES NOT 
+GIVE ADVICE OR RECOMMENDATIONS REGARDING THE TRADING OF 
+CRYPTOCURRENCIES, INCLUDING THE SUITABILITY AND APPROPRIATENESS 
+OF, AND INVESTMENT STRATEGIES FOR, CRYPTOCURRENCIES. YOU ALSO 
+DECLARE THAT YOU ARE NOT IN THE BUSINESS OR PROFESSION OF REFERRING 
+NEW USERS TO US. THE REFERRALS MADE BY YOU TO US ARE IN YOUR 
+INDIVIDUAL CAPACITY. IN THE EVENT YOU ARE UNDERTAKING SUCH 
+REFERRALS IN FURTHERANCE TO A BUSINESS OR PROFESSION, YOU ARE 
+UNDER THE OBLIGATION TO BRING IT TO OUR NOTICE. IN SUCH A CASE, WE 
+WILL BE ENTITLED TO DEDUCT/COLLECT ADDITIONAL WITHHOLDING TAXES 
+AS MAY BE REQUIRED BY APPLICABLE LAW. 
+I. YOU ACKNOWLEDGE AND AGREE THAT VIRTUAL ASSETS ARE UNREGULATED 
+IN INDIA AND THE WORLD AT LARGE. AS SUCH, VIRTUAL ASSETS CONSTITUTE 
+ONE OF THE RISKIEST AND MOST VOLATILE ASSET CLASS. ANY INVESTMENT 
+IN VIRTUAL ASSETS ARE AT YOUR OWN RISK AND CONSEQUENCE AND ZANMAI 
+ASSUMES NO LIABILITY TOWARDS THE SAME.  
+J. YOU ALSO ACKNOWLEDGE AND AGREE THAT ZANMAI AND YOUR ABILITY TO 
+USE THE SERVICES MAY BE DETRIMENTALLY IMPACTED BY REGULATORY 
+ACTION OR CHANGES IN REGULATIONS APPLICABLE TO CRYPTOCURRENCY. 
+YOU AGREE THAT WE MAY DISCLOSE YOUR PERSONAL AND ACCOUNT 
+INFORMATION IF WE BELIEVE THAT IT IS REASONABLY NECESSARY TO 
+COMPLY WITH A LAW, REGULATION, LEGAL PROCESS, OR GOVERNMENTAL 
+REQUEST. 
+K. YOU HEREBY ACKNOWLEDGE AND AGREE THAT ZANMAI IS NOT A FINANCIAL 
+INSTITUTION, BANK, CREDIT UNION, TRUST, HEDGE FUND, BROKER OR 
+INVESTMENT OR FINANCIAL ADVISOR, AND IS NOT SUBJECT TO THE SAME 
+LAWS, REGULATIONS, DIRECTIVES OR REQUIREMENTS APPLICABLE TO SUCH 
+PERSONS. YOU ACKNOWLEDGE AND AGREE THAT NO ORAL OR WRITTEN 
+INFORMATION OR ADVICE PROVIDED BY ZANMAI, ITS OFFICERS, DIRECTORS, 
+EMPLOYEES, OR AGENTS, NOR ANY INFORMATION OBTAINED THROUGH THE 
+SERVICES, WILL OR SHALL CONSTITUTE INVESTMENT, OR FINANCIAL ADVICE. 
+YOU ARE SOLELY AND EXCLUSIVELY RESPONSIBLE FOR ALL TRADING 
+DECISIONS MADE BY YOU WHILE USING THE SERVICES. 
+ 
+3 
+L. ZANMAI IS MERELY A TECHNOLOGY PLATFORM AND YOU ARE SOLELY AND 
+ENTIRELY RESPONSIBLE FOR THE LEGAL, REGULATORY AND TAX 
+COMPLIANCE OF ALL TRANSACTIONS CARRIED OUT BY YOU USING THE 
+SERVICES, SUBJECT TO THESE TERMS. 
+M. ANY REFERENCE TO WAZIRX ACCOUNT/WAZIRX WALLET ARE TO BE 
+CONSTRUED TO BE REFERENCE TO YOUR ACCOUNT ON THE WAZIRX 
+PLATFORM. PLEASE NOTE THAT NO SEPARATE, DISTINGUISHABLE AND 
+IDENTIFIABLE WALLET WILL BE PROVIDED TO YOU FOR THE VIRTUAL ASSETS 
+WHICH ARE BEING TRANSACTED BY YOU ON THE WAZIRX PLATFORM USING 
+THE SAID FIAT DEPOSITS AND/OR THE VIRTUAL ASSETS THAT ARE DEPOSITED 
+ONTO THE PLATFORM. THE VIRTUAL ASSETS ARE STORED IN OMNIBUS 
+WALLETS BY ZANMAI, EITHER WITH ITSELF OR THROUGH APPOINTED 
+CUSTODIANS AND THIRD-PARTY CRYPTOCURRENCY EXCHANGES. PLEASE 
+NOTE THAT THE CRYPTO ASSETS WHICH ARE BEING HELD BY ZANMAI WITH 
+ITSELF, CUSTODIANS OR THIRD-PARTY EXCHANGES ARE NOT HELD IN TRUST, 
+EITHER EXPRESS, IMPLIED OR IN ANY OTHER MANNER OF TRUST 
+WHATSOEVER, AND ZANMAI SHALL NOT BE LIABLE IN ANY MANNER 
+WHATSOEVER FOR ANY LOSS OF THE SAID CRYPTO CURRENCY ASSETS DUE TO 
+CYBER ATTACKS AND/OR ANY FORCE MAJURE EVENTS, AS DEFINED 
+HEREINUNDER. ANY CLAIM THAT YOU MAY HAVE AGAINST ZANMAI SHALL BE 
+LIMITED AND RESTRICTED TO A CLAIM ON THE MONETARY VALUE OF THE 
+CRYPTO ASSETS AND NOT AN IN-SPECIE CLAIM ON THE CRYPTO ASSETS AS 
+SUCH. 
+N. ZANMAI AND/OR ITS AGENTS, AUTHORISED REPRESENTATIVES’ MAY PRESENT, 
+HOST, ARTICULATE, UPLOAD, PUBLISH VARIOUS INFORMATION, CONTENT, 
+WRITE-UPS, VIDEOS, CHARTS, PROJECTIONS ETC. ON PUBLICATIONS, EITHER 
+ONLINE OR OFF-LINE, AND/OR SOCIAL MEDIA TOWARDS INFORMATIONAL AND 
+EDUCATIONAL PURPOSES (“MEDIA CONTENT”). YOU HEREBY ACCEPT AND 
+ACKNOWLEDGE THAT YOU SHALL NOT; (I) REFER TO OR RELY UPON SUCH 
+MEDIA CONTENT TO ARRIVE AT ANY INVESTMENT DECISION IN VIRTUAL 
+ASSETS ON THE WAZIRX PLATFORM; (II) CONSTRUE THE MEDIA CONTENT TO 
+BE AN INDUCEMENT BY ZANMAI TO INVEST, BUY OR SELL OR DEAL IN 
+CRYPTOCURRENCIES IN ANY MANNER WHATSOEVER; (III) CONSTRUE THE 
+SAME TO BE INVESTMENT ADVICE; (IV) ASSUME THE CONTENTS TO BE A 
+REFLECTION OF THE OFFICIAL POSITION OF ZANMAI; (V) ASSUME THAT THE 
+PROMOTERS, DIRECTORS, OFFICERS, EMPLOYEES, REPRESENTATIVES OR 
+AGENTS HAVE ENDORSED SUCH MEDIA CONTENT. YOU FURTHER AGREE AND 
+ACKNOWLEDGE THAT THE CONTENTS OF THE FAQS AVAILABLE ON THE 
+WAZIRX PLATFORM ARE INDICATIVE IN NATURE AND ARE NOT LEGALLY 
+BINDING ON ZANMAI. FOR THE AVOIDANCE OF ANY DOUBT, IT IS CLARIFIED 
+THAT IN THE EVENT OF ANY CONFLICT BETWEEN THE MEDIA CONTENT/FAQ’S 
+AND ZANMAI’S OFFICIAL POSITION, AS LAID DOWN IN DETAIL IN THESE TERMS 
+OF USE, THE TERMS OF USE SHALL PREVAIL.  
+1. DEFINITIONS 
+1.1 In this Terms the following terms shall have the following meanings: 
+(a) “Account” shall have the meaning ascribed to the term in Clause 2.1 of these Terms; 
+(b) “Applicable Data Protection Laws” means the applicable data protection legislation 
+or regulations supplementing it in those jurisdictions in which relevant Services are 
+provided to User by Zanmai from time to time; 
+ 
+4 
+(c) “Applicable Laws” means any applicable Indian statute, law, ordinance, regulation, 
+rule, order, bye-law, administrative interpretation, writ, injunction, directive, judgment 
+or decree or other instrument which has a force of law in India, as is in force from time 
+to time; 
+(d) “Designated Jurisdiction” shall have the meaning ascribed to the term in Clause 2.6; 
+(e) “Fiat Wallet” means the INR balance accessible through the WazirX Platform and 
+operated by a User in connection with transactions on the WazirX Platform; 
+(f) “Indemnified Parties” shall have the meaning ascribed to the term in Clause 14.1; 
+(g) “Media Content” shall have the meaning ascribed to the term in Recital N; 
+(h) “Sanction” shall have the meaning ascribed to the term in Clause 2.6; 
+(i) “Services” means all services Zanmai offers to Users on or via the WazirX Platform, 
+including:  
+(i) providing a Virtual Asset Wallet for online trading of Virtual Assets using a 
+Fiat Wallet or other Virtual Assets; 
+(ii) facilitating deposits and withdrawals of Virtual Assets and/or fiat currency 
+from the Virtual Asset Wallet and/or Fiat Wallet; 
+(iii) offering online storage and custody of Virtual Assets; 
+(iv) providing allied services, products, or contests related to Virtual Assets (as 
+announced from time to time); 
+(v) the provision of the WazirX Platform itself and any associated content; and 
+(vi) any other service or product that Zanmai may (whether directly or licensed 
+from and/or procured through a third-party) offer through the WazirX Platform 
+from time to time. 
+(j) “Supported Cryptocurrencies” shall have the same meaning as ascribed to the term 
+in Clause 3.2 (a); 
+(k) “Third Party Claims” shall have the same meaning ascribed to the term in Clause 
+14.1. 
+(l) “User”, “You”, “Your” shall refer to any natural person or entity and its authorised 
+users that subscribes or uses the Services on WazirX Platform; 
+(m) “Virtual Asset Transaction” shall have the same meaning ascribed to the term in 
+Clause 3.2 (a); 
+(n) “Virtual Asset” means a digital representation of value or rights that can be stored or 
+transferred electronically, including any crypto asset, but excluding fiat currency; 
+(o) “Virtual Asset Wallet” shall have the meaning assigned to the term in Clause 3.2 (a);  
+(p) “WazirX Platform” means the platform/ mobile application(s) by the name ‘WazirX’, 
+hosted by Zanmai for providing Services to the Users; and 
+ 
+5 
+(q) “Zanmai”, “We”, “Our”, “Us” shall be a reference to Zanmai Labs Private Limited, a 
+private company incorporated in accordance with the laws of India and having its 
+registered office at HD-024, WeWork Enam Sambhav, C - 20, G Block Road, G Block, 
+Bandra Kurla Complex, Bandra East, Mumbai, Maharashtra, India - 400051. 
+2. USER REGISTRATION  
+2.1 Account creation 
+In order to use certain features of the WazirX Platform, You must register on WazirX Platform 
+and create an account (“Account”) and provide certain information about Yourself as prompted 
+by the account registration form. A step-by-step guide for signing up and creating an Account 
+on the WazirX Platform is available at https://support.wazirx.com/hc/en-us/signing up and 
+KYC.  
+2.2 Identity Verification 
+(a) You must complete the Know Your Customer (“KYC”) verification process to use the 
+Services on the WazirX Platform, in strict adherence to Our KYC policies and 
+Applicable Law. As part of the KYC process, You will be required to verify Your 
+identity by submitting specific information and documents. We reserve the right to 
+request additional documents or information at any time, as deemed necessary by Us 
+or as mandated by Applicable Law. 
+(b) We may engage third-party service providers to facilitate the KYC process. In such 
+instances, the terms and conditions of these third parties will apply to You for the 
+duration of their service provision. 
+(c) We retain the sole discretion to verify, validate, and authenticate any information, data, 
+or documentation You provide, including by conducting KYC or other due diligence 
+checks, to ensure its accuracy, authenticity, and legitimacy in accordance with 
+Applicable Laws and Zanmai’s internal policies. 
+2.3 Information Accuracy and Authorization 
+You agree to provide Us with the information We request for the purposes of identity 
+verification and the detection of money laundering, terrorist financing, fraud, or any other 
+financial crime and permit Us to keep a record of such information. You will need to complete 
+certain verification procedures before You are permitted to use the Services and Your access 
+to the Services may be altered as a result of information collected on an ongoing basis. The 
+information we request may include certain personal information, including, but not limited to, 
+Your name, address, telephone number, e-mail address, date of birth, taxpayer identification 
+number, government identification number, and information regarding Your bank account 
+(such as the name of the bank, the account type, routing number, and account number). In 
+providing Us with this or any other information that may be required, You confirm that the 
+information is accurate and authentic. You agree to update this information and keep it current 
+at all times. You authorize Us to make the inquiries, whether directly or through third parties, 
+that We consider appropriate, in Our sole discretion, to verify Your identity or protect You 
+and/or Us against fraud or other financial crimes, and to take action We reasonably deem 
+necessary based on the results of such inquiries. 
+2.4 Eligibility 
+By accessing Services and WazirX Platform, You represent that: 
+ 
+6 
+(a) You are 18 years of age or older; 
+(b) You are an Indian citizen, as contemplated under the Citizenship Act, 1955; 
+(c) You are Resident in India; 
+(d) You are capable of entering into a contract /legally binding agreement; 
+(e) You have the right, authority and capability to enter into these Terms abiding by all the 
+provisions of the Terms of Use of Services; 
+(f) You are not barred or otherwise legally prohibited from accessing or using Services of 
+Zanmai under the laws of India; 
+(g) You are not impersonating any person or entity or falsely stating Your age or affiliation 
+with any person or entity. Zanmai shall reserve the right to terminate Your contract to 
+use WazirX Platform in case of any incorrect representation of the above-mentioned 
+conditions;  
+(h) The mandatory information and officially valid document(s) “OVD”/ document details 
+mentioned by You are true & correct and belong to You; and 
+(i) You are accessing the WazirX Platform for your own personal use and not as a broker 
+on behalf of other individuals or entities. 
+2.5 Account Security  
+You are solely responsible for maintaining the confidentiality of Your Account login 
+credentials (e.g., username, password, OTP, biometrics, PAN, Aadhar etc. or any other login 
+mechanism used by you to log in to Your Account) and for all activities that occur under Your 
+Account, including all consequences under Applicable Laws. You agree to immediately notify 
+Zanmai of any unauthorized use, suspected unauthorized use of Your Account, or any other 
+breach of security. Zanmai shall not be liable for any loss or damage arising from Your failure 
+to comply with these security requirements. Zanmai disclaims all liability and responsibility 
+for any compromise, unauthorized use, or suspected unauthorized use of Your Account, or any 
+claims or actions in any manner related thereto. 
+2.6 Certain Restrictions  
+By using the Services, You represent and warrant that: (i) neither You nor any of Your directors, 
+officers, employees, agents, affiliates or representatives is an individual or an entity that is, or 
+is owned or controlled by an individual or entity that is (a) currently the subject of any 
+Sanctions, or (b) located, organized or resident in a Designated Jurisdiction; (ii) You have 
+complied in all material respects with all Applicable Laws relating to Sanctions, anti-terrorism, 
+anti-corruption and anti-money laundering; and (iii) You have instituted and maintained 
+policies and procedures designed to promote and achieve compliance with such laws. For the 
+purpose of these Terms, “Designated Jurisdiction” means any country or territory to the extent 
+that such country or territory itself is the subject of any Sanction; “Sanction(s)” means any 
+international economic sanction administered or enforced by the United States Government 
+(including Office of Foreign Assets Control (“OFAC”)), the United Nations Security Council, 
+the European Union or other relevant sanctions authority. 
+2.7 Compliance  
+You are solely responsible for ensuring that Your use of the Services is in compliance with all 
+ 
+7 
+Applicable Laws, rules and regulations applicable to You and the right to access the Services 
+is automatically revoked where use of the Services is prohibited or to the extent that the offering 
+or provision of the Services conflicts with any Applicable Law, rule or regulation applicable to 
+You. 
+3. SERVICES OFFERED AND OPERATED BY ZANMAI 
+Upon completion of the verification process by Zanmai, the User shall be entitled to avail the 
+Services including using the Fiat Wallet and a Virtual Asset Wallet on WazirX Platform. The 
+Services shall be available on display for the User upon signing-in to the WazirX Platform. It 
+is clarified that Zanmai may, at its own discretion, restrict, discontinue or re-instate, re-start 
+one or more Services, at any point in time. 
+3.1 Fiat Wallets 
+To avail the Services, Users resident in India shall be entitled to use a Fiat Wallet exclusively 
+for depositing and/or storing Indian Rupees (INR) transferred from their registered bank 
+account or payment instrument into Zanmai’s or its partner’s designated bank account via 
+regulated channels for the purpose of conducting a Virtual Asset Transaction (as defined below) 
+on WazirX Platform. Users can redeem their balance from their Fiat Wallet by submitting a 
+withdrawal request to Zanmai as per defined processes, which will then transfer the requested 
+amount to the User's registered bank account or payment instrument, subject to successful KYC 
+verification, other safeguards determined at Zanmai’s sole discretion, and prevailing 
+withdrawal limits published on the WazirX Platform. The same shall be subject to deduction 
+of applicable fees and charges which are due and payable by You to Zanmai. You agree that 
+any funds transferred from a bank account other than Your registered bank account may be lost 
+and expressly release Zanmai from any liability for such loss. The INR stored in the Fiat Wallet 
+is a non-interest-bearing amount held on Your behalf and/or as an advance for platform 
+transactions, and You hereby duly appoint Zanmai as Your agent for this purpose, 
+acknowledging that in this capacity, Zanmai acts solely as Your agent and does not operate a 
+payment system.  
+3.2 Virtual Asset Wallet 
+(a) Supported Cryptocurrencies and Wallet Use 
+Zanmai enables You to buy, sell, and store Virtual Assets (collectively, “Virtual Asset 
+Transactions”). These Virtual Asset Transactions are recorded in a notional wallet 
+(“Virtual Asset Wallet”) associated with Your Account on the WazirX Platform. The 
+Virtual Asset Wallet may only be used in respect of those Virtual Assets that Zanmai, 
+in its sole discretion, determines to support from time to time (“Supported 
+Cryptocurrencies”). The list of Supported Cryptocurrencies is available on the FAQ 
+page of the WazirX Platform and may be updated periodically. You may only initiate 
+or complete Virtual Asset Transactions in Supported Cryptocurrencies explicitly listed 
+on the WazirX Platform. You must not attempt to initiate or complete any Virtual Asset 
+Transaction in relation to any Virtual Asset other than a Supported Cryptocurrency not 
+explicitly listed on WazirX Platform. If You attempt to send, receive, or store an 
+unsupported Virtual Asset using the Virtual Asset Wallet, any resulting loss or 
+irrecoverable asset is solely Your responsibility, and Zanmai shall not be liable for any 
+damages, direct, indirect or consequential, arising therefrom. 
+(b) Custody and Ownership of Virtual Assets 
+All Virtual Assets held on the WazirX Platform are legally and beneficially owned by 
+Zanmai. The Virtual Asset Wallet associated with Your Account is a record of Your 
+ 
+8 
+monetary claim against Zanmai for a specific quantity and type of Virtual Asset at that 
+point of time, which may be acquired by You through the use of Your INR balance in 
+the Fiat Wallet, by depositing Virtual Assets (where permitted), or by exchanging one 
+Virtual Asset for another. This Virtual Asset Wallet does not represent direct 
+ownership, legal, beneficial or otherwise, of the underlying Virtual Assets. Your right 
+is limited to this monetary claim, which may be realized by: (i) executing a sale of the 
+Virtual Asset on the WazirX Platform for INR, which will be credited to Your Fiat 
+Wallet; or (ii) exchanging the Virtual Asset for another Supported Cryptocurrency; or 
+(iii) submitting a request to withdraw the Virtual Asset to an external wallet. You 
+acknowledge and agree that in respect of this monetary claim, You are a contingent, 
+unsecured creditor of Zanmai. You acknowledge and agree that the ability to deposit 
+or withdraw Virtual Assets is not a guaranteed right and is offered at the sole and 
+absolute discretion of Zanmai, which may enable, disable, or place limits on such 
+functionalities at any time. Furthermore, Zanmai is under no obligation to provide an 
+INR trading market/withdrawal for every Virtual Asset. For Virtual Assets without a 
+direct INR market, You may need to exchange them for another Virtual Asset that has 
+an INR market before converting to INR, in order to withdraw the amount from your 
+Fiat Wallet. Zanmai holds Virtual Assets in omnibus accounts which may include its 
+proprietary assets and assets of others and is under no obligation to segregate assets 
+corresponding to Your notional balance. Zanmai is not a trustee and owes no trustee 
+duties in relation to any Virtual Assets to the Users. To clarify, You do not have an in-
+specie claim on any of the Virtual Assets that are being held by Zanmai in its custody 
+or through custodians and other third-party cryptocurrency exchanges/liquidity 
+providers. For the avoidance of doubt, it is expressly clarified that your relationship 
+with Zanmai is purely contractual in nature and there exists no relationship in the nature 
+of a Trust, either express, implied or in any other manner of Trust relationship. You 
+agree and acknowledge that You are not permitted to use Virtual Assets as fiat 
+currency. 
+The Virtual Assets held by Zanmai are stored in omnibus wallets by Zanmai, either 
+with itself or through appointed custodians and third-party cryptocurrency exchanges. 
+You agree and acknowledge that the Virtual Assets which are being held by Zanmai 
+with itself, custodians or third-party exchanges are not held in trust, either express, 
+implied or in any other manner of trust whatsoever, and Zanmai shall not be liable in 
+any manner whatsoever for any loss of the said Virtual Assets due to cyberattacks 
+and/or any Force Majeure Event (as defined below), except to the extent of the 
+insurance coverage which is extended by the said custodians and/or third-party 
+cryptocurrency exchanges. 
+3.3 Transactions in Virtual Assets 
+(a) To initiate Virtual Asset Transactions on the WazirX Platform, Users must maintain a 
+verified Account with sufficient INR in their Fiat Wallet and/or a sufficient notional 
+balance of Virtual Assets in their Virtual Asset Wallet to cover the entire order plus any 
+applicable fees. Transactions may be initiated by either placing an order against the 
+User's Fiat Wallet balance or by using the notional balance of an existing Virtual Asset 
+in their Virtual Asset Wallet. An order shall be rejected if the required balances are not 
+present. 
+(b) By submitting a transaction order, You provide Zanmai with irrevocable authorization 
+to execute the Virtual Asset Transaction according to Your instructions. This 
+authorization extends to Zanmai placing corresponding orders on third-party exchanges 
+at its discretion to ensure fulfilment of the order on a best-effort basis. You further 
+authorize Zanmai to deduct all applicable fees for the Services rendered directly from 
+Your Fiat Wallet and/or Virtual Asset Wallet. 
+ 
+9 
+(c) To facilitate a Virtual Asset Transaction, the corresponding Virtual Assets or fiat 
+currency required for the transaction will be locked in the User’s respective wallet until 
+the order is fully executed, expires, or is cancelled according to the WazirX Platform's 
+order execution mechanisms. 
+(d) Notwithstanding the foregoing, in the event We determine, at Our sole discretion, that 
+as a result of a technical issue an executed Virtual Asset Transaction did not reflect the 
+fair market value for the applicable trade, we may cancel or correct such order. 
+(e) Virtual Asset Transaction initiated by You are final, irreversible, non-refundable and 
+non-cancellable to the extent such orders are executed whether fully or partially. Once 
+a transaction is initiated by You, the said transaction is absolute and unconditional. You 
+cannot seek or claim or demand refund or reversal for any reason whatsoever nor can 
+it be cancelled, modified or reversed by Us/ anyone else upon Your/ third-party request. 
+We reserve the right to cancel/negate any Virtual Asset Transaction if such are placed 
+during scheduled or unscheduled downtime or violate any terms. At Our sole 
+discretion, we reserve the right to accept or reject any order or instruction from You 
+and We shall not be responsible for any losses incurred by You as a result of our 
+decision to cancel or refuse an order placed by You. You agree and acknowledge that 
+depending on market forces, there may be delays in matching and settling orders placed 
+by You.  
+(f) We may serve as a broker to carry out Users' instructions for carrying out a Virtual 
+Asset Transaction. To do this, We may either directly or through affiliates enter into 
+separate transactions with third-party liquidity service providers to enable the 
+execution of trades by the Users. 
+3.4 Transaction instructions  
+Zanmai enables Users to trade with each other in trading pairs involving INR on the one hand, 
+and Supported Cryptocurrency on the other hand e.g., INR-BTC, INR-ETH. Zanmai will 
+process Virtual Asset Transactions on WazirX Platform according to Your instructions. You 
+accept and agree that: 
+(a) We do not guarantee the identity of any user, receiver, or other party to a Virtual Asset 
+Transaction. You are solely responsible for ensuring all transaction details are correct, 
+and You should carefully verify all transaction information prior to submitting 
+transaction instructions on WazirX Platform; 
+(b) We do not have any control over, or any liability in relation to, the delivery, quality or 
+any other aspect of any goods or services that You may buy from or sell to any third 
+party. We shall not be responsible for, and will take no action in relation to, ensuring 
+that any buyer or seller You transact with using Your Virtual Asset Wallet completes 
+the relevant transaction or has the requisite authority to do so; and 
+(c) (i) if You send Supported Cryptocurrency using the Virtual Asset Wallet (if permitted 
+by Zanmai), You shall send such Supported Cryptocurrency only to another blockchain 
+wallet owned by You; or (ii) if You send Supported Cryptocurrency using the Virtual 
+Asset Wallet to a third party (if permitted by Zanmai), You shall not receive any 
+consideration for such transfer; and 
+(d) without prejudice to the generality of this Agreement, You will strictly comply with the 
+Applicable Laws (including but not limited to Foreign Exchange Management Act, 
+1999 and Income Tax Act, 1961) in connection with all Virtual Asset Transactions. 
+ 
+10 
+3.5 Sharing User Information 
+In the course of processing a Virtual Asset Transaction, Zanmai may be required to share Your 
+user information with other contractual third parties, or as required under Applicable Laws or 
+demanded upon a lawful request by any governmental authority or law enforcement agency. 
+You hereby irrevocably grant full permission and authority for Zanmai to share this information 
+with such contractual third parties, or as required under Applicable Laws or demanded upon a 
+lawful request by any governmental authority or law enforcement agency, and release Zanmai 
+from any liability, error, mistake, or negligence related thereto. 
+4. PROHIBITED ACTIVITIES 
+4.1 In connection with Your use of Services on WazirX Platform, You hereby agree that You will 
+not: 
+(a) violate (or assist any other party in violating) any Applicable Law, statute, ordinance, 
+or regulation; 
+(b) intentionally try to defraud (or assist in the defrauding of) Zanmai or any other User; 
+(c) provide false, inaccurate, or misleading information; 
+(d) trade taking advantage of any technical glitch, malfunction, failure, delay, default, or 
+security breach; 
+(e) take any action that interferes with, intercepts, or expropriates any system, data, or 
+information; 
+(f) partake in any transaction involving the proceeds of illegal activity; 
+(g) attempt to gain unauthorized access to other Zanmai Accounts, the Services, or any 
+related networks or systems; 
+(h) use the Services on behalf of any third party or otherwise act as an intermediary 
+between Zanmai and any third parties, unless Zanmai and the User have specifically 
+entered into a written agreement enabling such use or action; 
+(i) use the Services to engage in conduct that is detrimental to Zanmai or to any other User 
+or any other third party; 
+(j) collect any user information from other Users, including, without limitation, email 
+addresses; 
+(k) defame, harass, or violate the privacy or intellectual property rights of Zanmai or any 
+other User;  
+(l) upload, display or transmit any messages, photos, videos or other media that contain 
+illegal goods, pornographic, violent, obscene or copyrighted images or materials for 
+use as an avatar, in connection with a payment or payment request, or otherwise; 
+(m) deploy or employ bots, robot, spider, parser, scraper, scripts, programs, routines, or 
+other means to access the WazirX Platform or the Services or attempt to gain 
+unauthorized access to other user accounts, the WazirX Platform or Services, or any 
+related networks or systems; 
+(n) use any form of automation, software and/or programming to access the WazirX 
+ 
+11 
+Platform, unless expressly permitted by us in writing or by way of authorised 
+Application Programming Interface (API) access; or 
+(o) use any intellectual property associated with the WazirX Platform and owned by 
+Zanmai like trademark, tradename, trade dress, service marks, logos, domain names, 
+copyrighted material and other distinctive brand features of Zanmai or its affiliates, 
+group companies, or partner entities.  
+4.2 In addition, You agree not to: (i) upload, transmit, or distribute to or through the Services any 
+computer viruses, worms, or any software intended to damage or alter a computer system or 
+data; (ii) interfere with, disrupt, or create an undue burden on servers or networks connected to 
+the Services, or violate the regulations, policies or procedures of such networks; (iii) attempt to 
+reverse engineer, de-compile, disable, interfere with, disassemble, copy, or disrupt the integrity 
+or the performance of the Services, any third-party use of the Services, or any third-party data 
+contained therein (except to the extent such restrictions are prohibited by applicable law; or (iv) 
+access the Services in order to build a competitive product or service or copy any ideas, features, 
+functions, or graphics of the Services. 
+4.3 We reserve the right (but have no obligation) to investigate and/or take appropriate action 
+against You in our sole discretion if You engage in Prohibited Activities or violate any other 
+provision of these Terms or otherwise create liability for us or any other person. Such action 
+may include, in our sole and absolute discretion, terminating Your Account in accordance with 
+Clause 9, reporting You to law enforcement authorities without providing any notice of You 
+about any such report and confiscating any balance remaining in an Account which has been 
+terminated. 
+5. THIRD-PARTY PRODUCTS AND SERVICES 
+You acknowledge that the Service on WazirX Platform will enable or assist You to access, 
+interact with, and/or purchase services from several supported platforms and other third parties 
+via third-party websites or applications (collectively, “Third-Party Services”). Such Third-
+Party Services are not under the control of Zanmai, Zanmai does not review, approve, monitor, 
+endorse, warrant, or make any representations with respect to Third-Party Services and is not 
+responsible for any Third-Party Services. You use all Third-Party Services at Your own risk 
+and should apply a suitable level of caution and discretion in doing so. Any use of Third-Party 
+Services is governed solely by the terms and conditions of such Third-Party Services and any 
+contract entered into, or any transaction completed via any Third- Party Services, is between 
+You and the relevant third party, and not with Zanmai. You shall comply in all respects with 
+all applicable terms of the Third-Party Services that You access or subscribe to in connection 
+with the Services. If at any time any Third-Party Services cease to make their programs 
+available to us on reasonable terms, we may cease to provide such features to You without 
+entitling You to refund, credit, or other compensation. 
+6. FEES AND TAXES 
+6.1 General  
+You agree to pay Zanmai the fees set forth on the WazirX Platform for the Services, which may 
+be updated from time to time at Our sole discretion. Any such updated fees will apply 
+prospectively to any trades or other transactions that take place following the effective date of 
+such updated fees. You authorize Zanmai to deduct any amounts from Your Fiat Wallet and/or 
+Virtual Asset Wallet for any applicable fees owed by You under these Terms. 
+6.2 Withdrawal / Send fees  
+ 
+12 
+You may be charged a fee to send or withdraw a Virtual Asset (if permitted by Zanmai) from 
+Your Virtual Asset Wallet. We currently do not charge fees to deposit or receive Virtual Asset 
+(if permitted by Zanmai) into Your Virtual Asset Wallet. 
+6.3 Taxes  
+All fees paid by You shall be made free and clear of, and without reduction for, any and all 
+taxes, except any required withholding of taxes pursuant to Applicable Law or on account of 
+any Goods and Services Tax to the extent applicable. In case where You withhold taxes 
+pursuant to Applicable Law, You shall furnish to us a statement detailing such withholding and 
+deposit of withheld taxes. 
+You are solely responsible for determining, reporting, and discharging Your tax obligations 
+arising from Your trading activities and use of the Services, including but not limited to taxes 
+applicable to the holding, transfer, payment, or receipt of Virtual Assets. It is Your sole 
+responsibility to collect, report, and remit the correct amount of tax to the appropriate tax 
+authority and to comply with all applicable tax filing and payment requirements. We do not 
+and will not determine whether any taxes apply to Your transactions, except as per Clause 6.4 
+below. 
+You acknowledge that We may, in Our sole discretion or where required by Applicable Law, 
+report certain transactions to tax authorities and/or provide You with documentation or records 
+to assist You in meeting Your tax obligations. 
+6.4 Withholding taxes  
+It is hereby notified that Zanmai, acting as an exchange for all trades in market transactions, 
+shall withhold and deposit applicable taxes on Your behalf under Section 194S of the Income-
+tax Act, 1961, within the timelines prescribed under Applicable Law. 
+You hereby authorize Zanmai to withhold tax and deposit on Your behalf in accordance with 
+this Clause with effect from July 1, 2022. Unless otherwise specified in these Terms, Zanmai 
+will withhold tax at rate of 1% (or at such rate(s) as specified under law) of the total order value 
+as per transactions undertaken by You in Supported Cryptocurrencies. For the purpose of this 
+Clause, You will be presumed to be an Indian resident if You have provided an Indian address 
+at time of Account creation, unless such information is updated subsequently in accordance 
+with Clause 2.3. In case where Zanmai withholds tax, Zanmai shall provide You with evidence 
+of such withholding as per the statutory requirements. You would be solely responsible for 
+ascertaining the total volume of relevant transactions carried out by You and claim 
+exemption(s), if any, from tax authorities. Zanmai shall not be responsible in any manner 
+whatsoever for the same. 
+7. CONTESTS 
+We may from time to time offer You the ability to participate in contests of skill (“Contest” or 
+“Contests”). If You choose to participate in any Contests, You accept and agree to be bound 
+and abide by the applicable Contest terms and conditions which will be published on the 
+WazirX Platform from time to time and incorporated herein by reference (the “Contest 
+Terms”). WazirX reserves the right to modify the Contest Terms or discontinue any contests 
+at any time for any reason, including but not limited to product availability, pricing issues, 
+reduced demand. Prizes, discounts and special pricing may be changed or substituted at any 
+time without prior notice. Taxes on any prize or award are the sole responsibility of the 
+recipient. We have the right to withhold tax as may be applicable at applicable rates on the 
+winnings in Contest. In such a case, we will provide You with evidence of such withholding as 
+per prescribed timelines. 
+ 
+13 
+8. OTHER REWARDS 
+Your Virtual Asset Wallet may be credited with a notional balance of Virtual Assets as airdrops 
+or on redemption of coupons or campaign rewards or referral rewards. You hereby declare that 
+You have not paid any consideration, either in kind or otherwise, for receipt of these rewards. 
+You hereby also agree that You are solely responsible for paying any taxes and / or complying 
+with tax obligations which may be applicable pursuant to receipt of such rewards by You. 
+9. SUSPENSION AND TERMINATION.  
+9.1 Termination by the User: 
+(a) A User may request closure of their Virtual Asset Wallet, Fiat Wallet, and deletion of 
+their Account through such process as Zanmai may prescribe on the WazirX Platform. 
+Such closure will be subject to completion of all verification, settlement, and 
+compliance requirements as determined by Zanmai in its sole discretion. A step-by-
+step guide on the process relating to Account closure is available at 
+https://support.wazirx.com/hc/en-us/How-to-Close-My-WazirX-Account. 
+9.2 Termination and suspension of use of the WazirX Platform by Zanmai:  
+(a) Zanmai reserves the absolute right, at any time and without prior notice, to refuse, 
+restrict, suspend, or terminate access to the WazirX Platform or any Services, in whole 
+or in part, to any User, including where: 
+(i) the User does not complete the user verification within 30 (thirty) business 
+days of the registration on the WazirX Platform; or 
+(ii) Upon User verification, WazirX is of the opinion that the User is a tax resident 
+of a jurisdiction not serviced by Zanmai or if there is any suspected discrepancy 
+in the KYC documentation or information provided by You; or 
+(iii) the User engages, or is suspected of engaging, in any activity prejudicial to the 
+interests of Zanmai, abusive of the system, fraudulent, mala fide, non-
+compliant with these Terms, or otherwise improper in Zanmai’s opinion; or 
+(iv) the User violates, or is suspected of violating, any applicable law or regulation; 
+or 
+(v) such action is deemed necessary by Zanmai to address potential fraud, misuse, 
+security threats, operational risks, or to comply with any applicable law, 
+regulation, or direction of an authority. 
+(b) Zanmai may, at its discretion, suspend, restrict, delay, or refuse to process any deposit, 
+withdrawal, order, or transaction if it considers such action necessary for reasons 
+including but not limited to inactivity, suspicious activity, non-compliance with these 
+Terms, insolvency, death, bankruptcy, operational exigencies, or any other cause 
+Zanmai deems appropriate. During suspension, balances in the User’s Account may be 
+frozen. If an Account is terminated for fraud, violation of law, or breach of these Terms, 
+Zanmai may confiscate any remaining balances and remit them to government, 
+regulatory, or enforcement authorities, if required.  
+(c) Zanmai shall not be liable to You or any third party for any losses, damages, or claims 
+arising from or in connection with any suspension, restriction, or termination of 
+Services, refusal to process a transaction, freezing or confiscation of balances, or any 
+ 
+14 
+other action taken in accordance with this clause. 
+9.3 General  
+These terms will continue to apply to You until terminated by either You or Zanmai. Any 
+provision of these Terms which, either by its terms or to give effect to its meaning, must survive, 
+and such other provisions which expressly, or by their nature, are intended to survive 
+termination shall survive the expiration or termination of these Terms. 
+10. IP PROTECTION 
+10.1 The User acknowledges that all text, images, trademarks, logos, compilations (defined as the 
+collection, arrangement, and assembly of information), data, other content, software, source 
+code, know-how, and materials displayed on WazirX Platform or utilized by Zanmai are the 
+proprietary property of Zanmai. 
+10.2 Zanmai expressly reserves all rights, including all intellectual property rights, in connection 
+with the aforementioned materials. Except as explicitly permitted by these Terms, any use, 
+redistribution, sale, de-compilation, reverse engineering, disassembly, translation, or other 
+exploitation of such materials is strictly prohibited. These Terms do not confer upon the User 
+or any third party any rights, title, or interest in or to such intellectual property rights. 
+10.3 The User agrees, represents, and warrants that their use of Services, or any part thereof, will 
+adhere to the aforementioned covenants and restrictions and will not infringe upon or violate 
+the rights of any third party or breach of any contract or legal obligation owed to any other 
+parties. 
+11. DATA PROTECTION AND PRIVACY 
+In connection with the provision of Services, Zanmai may periodically access certain personal 
+data from the User, which will be processed by Zanmai on behalf of User. Both the User and 
+Zanmai acknowledge and agree to adhere to all Applicable Data Protection Laws at all times. 
+The terms of collection, storage and use of Your data shall be governed by the privacy policy, 
+which shall be deemed incorporated to these Terms by reference. 
+12. USER REPRESENTATIONS AND WARRANTIES 
+12.1 By registering on, accessing, or using the WazirX Platform and the Services, you hereby 
+represent and warrant, on a continuing basis, that: 
+(a) You are (i) an Indian citizen; or (ii) an authorised representative of a legal entity validly 
+incorporated and registered under the Applicable Laws; 
+(b) You are an Indian resident in accordance with the provisions of the Income-tax Act, 
+1961 (as amended) and the Foreign Exchange Management Act, 1999; 
+(c) You are not a minor and are otherwise legally capable of entering into, performing, and 
+being bound by these Terms; 
+(d) You are not (i) subject to any sanctions, restrictions, or embargoes imposed by any 
+governmental or regulatory authority, or (ii) subject to any adverse media coverage in 
+connection with financial crimes, fraud, or unlawful activity; 
+(e) Your Account has not previously been suspended, restricted, or terminated by WazirX 
+Platform for any reason whatsoever; 
+ 
+15 
+(f) You currently do not have more than one Account, and shall only maintain one User’s 
+Account at all times; 
+(g) Your access to and use of the Services shall at all times be in full compliance with these 
+Terms; 
+(h) Your access to and use of the Services on WazirX Platform shall not contravene any 
+Applicable Laws, including but not limited to the Foreign Exchange Management Act, 
+1999, the Income-tax Act, 1961, the Prevention of Money Laundering Act, 2002, and 
+all rules and regulations made thereunder; 
+(i) You are not a “U.S. Person” as such term is defined under Regulation S of the United 
+States Securities Act of 1933 or under any analogous legislation; 
+(j) Your registration as a User and your use of WazirX Platform and the Services are 
+undertaken voluntarily, at your sole discretion, and not on behalf of, or at the behest of, 
+any other person, nor under any undue influence, coercion, or duress; and 
+(k) All Virtual Assets owned, deposited, transferred, or otherwise delivered by You to the 
+Virtual Wallet on the WazirX Platform are legally and beneficially owned by you, free 
+and clear of all liens, charges, pledges, claims, encumbrances, or other adverse 
+interests, and you have good, valid, and marketable title thereto; and 
+(l) You are fully aware of, and acknowledge, the current regulatory position in India (and 
+in all other jurisdictions applicable to you) with respect to Virtual Assets, and the risks 
+associated with dealing in, trading, holding, or storing Virtual Assets. You undertake 
+to remain informed of such risks and regulatory developments on an ongoing basis. 
+13. DISCLAIMERS 
+THE SERVICES ARE PROVIDED ON AN “AS-IS” AND “AS AVAILABLE” BASIS, AND 
+ZANMAI EXPRESSLY DISCLAIMS ANY AND ALL WARRANTIES AND CONDITIONS 
+OF ANY KIND, WHETHER EXPRESS, IMPLIED, OR STATUTORY, INCLUDING ALL 
+WARRANTIES OR CONDITIONS OF MERCHANTABILITY, FITNESS FOR A 
+PARTICULAR PURPOSE, TITLE, QUIET ENJOYMENT, ACCURACY, OR NON-
+INFRINGEMENT. WE (AND OUR SUPPLIERS) MAKE NO WARRANTY THAT THE 
+SERVICES WILL MEET YOUR REQUIREMENTS, WILL BE AVAILABLE ON AN 
+UNINTERRUPTED, TIMELY, SECURE, OR ERROR-FREE BASIS, OR WILL BE 
+ACCURATE, RELIABLE, FREE OF VIRUSES OR OTHER HARMFUL CODE, 
+COMPLETE, LEGAL, OR SAFE. IF APPLICABLE LAW REQUIRES ANY WARRANTIES 
+WITH RESPECT TO THE WAZIRX PLATFORM, ALL SUCH WARRANTIES ARE 
+LIMITED IN DURATION TO 90 (NINETY) DAYS FROM THE DATE OF FIRST USE. 
+ZANMAI DISCLAIMS ANY AND ALL RESPONSIBILITY OR LIABILITY IN 
+RELATION TO THE CONTENT MADE AVAILABLE THROUGH THE SERVICES, 
+INCLUDING THE CUSTOMER CONTENT, OR ANY CONTENT OR SERVICES 
+PROVIDED BY THIRD PARTIES. ZANMAI DOES NOT CONTROL OR VET 
+CUSTOMER CONTENT AND IS NOT RESPONSIBLE FOR WHAT USERS POST, 
+TRANSMIT, OR SHARE ON OR THROUGH THE SERVICES. WAZIRX IS NOT 
+RESPONSIBLE OR LIABLE IN ANY MANNER FOR ANY THIRD-PARTY SERVICES 
+ASSOCIATED WITH OR UTILIZED IN CONNECTION WITH THE SERVICES, 
+INCLUDING THE FAILURE OF ANY SUCH THIRD-PARTY SERVICES OR 
+SUPPORTED PLATFORMS.  
+14. INDEMNIFICATION 
+ 
+16 
+14.1 Third Party Claims 
+You agree to indemnify, defend, and hold harmless Zanmai, including its officers, employees, 
+subcontractors, affiliates, and agents (collectively, the "Indemnified Parties"), from and 
+against any and all claims, actions, suits, demands, allegations, or investigations brought by 
+any third party, governmental authority, or industry body ("Third-Party Claims"), and all 
+related liabilities, damages (whether actual, consequential, direct, or indirect), losses, costs, and 
+expenses, including without limitation, reasonable attorneys ’fees and other professional costs 
+("Losses"), to the extent such Third-Party Claims and associated Losses arise out of or are 
+connected with: (a) Your use of the WazirX Platform and/or the Services; (b) Your breach of 
+any provision of these Terms; (c) Your violation of any Applicable Laws, rules, or regulations; 
+or (d) Your access to or use of any Third-Party Services. Zanmai reserves the right, at Your 
+sole expense, to assume the exclusive defence and control of any matter for which You are 
+required to indemnify Us. You agree to provide full and timely cooperation with our defence 
+of these claims. You shall not settle any Third-Party Claim without the prior written consent of 
+Zanmai. This obligation to indemnify shall be effective upon demand by Zanmai. 
+14.2 Release 
+You hereby irrevocably and unconditionally agree to release and forever discharge Zanmai, 
+along with our officers, employees, agents, successors, and assigns, from any and all past, 
+present, and future disputes, claims, controversies, demands, rights, obligations, liabilities, 
+actions, and causes of action of any kind and nature (including those related to personal injury, 
+death, or property damage), which have arisen or may arise, whether directly or indirectly, from 
+or in connection with the Services. This includes, without limitation, any matters arising from 
+interactions with, or acts or omissions of, other users or any third-party products and services. 
+15. LIMITATION OF LIABILITY 
+15.1 TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT 
+SHALL ZANMAI, ITS AFFILIATES AND THEIR RESPECTIVE SHAREHOLDERS, 
+MEMBERS, DIRECTORS, OFFICERS, EMPLOYEES, ATTOR NEYS , AGENTS, 
+REPRESENTATIVES, SUPPLIERS OR CONTRACTORS BE LIABLE TO YOU FOR ANY 
+INCIDENTAL, INDIRECT, SPECIAL, PUNITIVE, CONSEQUENTIAL OR SIMILAR 
+DAMAGES OR LIABILITIES WHATSOEVER (INCLUDING, WITHOUT LIMITATION, 
+DAMAGES FOR LOSS OF DATA, INFORMATION, REVENUE, GOODWILL, PROFITS 
+OR OTHER BUSINESS OR FINANCIAL BENEFIT) ARISING OUT OF OR IN 
+CONNECTION WITH THE SERVICES, ANY PERFORMANCE OR NON-
+PERFORMANCE OF THE SERVICES, OR ANY OTHER PRODUCT, SERVICE OR 
+OTHER ITEM PROVIDED BY OR ON BEHALF OF ZANMAI AND ITS AFFILIATES, 
+WHETHER UNDER CONTRACT, STATUTE, STRICT LIABILITY OR OTHER THEORY 
+EVEN IF ZANMAI HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES 
+OR BASED ON THEORY OF LIABILITY, INCLUDING BREACH OF CONTRACT OR 
+WAR RA NTY, NEGLIGENCE OR OTHER TORTIOUS ACTIONS.  
+15.2 NOTWITHSTANDING THE FOREGOING, IN NO EVENT WILL THE LIABILITY OF 
+ZANMAI, ITS AFFILIATES AND THEIR RESPECTIVE SHAREHOLDERS, MEMBERS, 
+DIRECTORS, OFFICERS, EMPLOYEES, ATTOR NEYS , AGENTS, REPRESENTATIVES, 
+SUPPLIERS OR CONTRACTORS ARISING OUT OF OR IN CONNECTION THE 
+SERVICES, ANY PERFORMANCE OR NON- PERFORMANCE OF THE SERVICES, OR 
+ANY OTHER PRODUCT, SERVICE OR OTHER ITEM PROVIDED BY OR ON BEHALF 
+OF ZANMAI OR ITS AFFILIATES WHETHER UNDER CONTRACT, STATUTE, STRICT 
+LIABILITY OR OTHER THEORY, EXCEED THE AMOUNT OF THE FEES PAID BY YOU 
+TO WAZI RX UNDER THESE TERMS IN THE SIX-MONTH PERIOD IMMEDIATELY 
+PRECEDING THE EVENT GIVING RISE TO THE CLAIM FOR LIABILITY. 
+ 
+17 
+15.3 YOU SPECIFICALLY ACKNOWLEDGE AND AGREE THAT ZANMAI SHALL NOT BE 
+LIABLE FOR USER SUBMISSIONS OR THE DEFAMATORY, OFFENSIVE, OR ILLEGAL 
+CONDUCT OF ANY USER OR THIRD PARTY AND THAT THE RISK OF HARM OR 
+DAMAGE FROM THE FOREGOING RESTS ENTIRELY WITH YOU. 
+15.4 FURTHER, WE ARE A SERVICE PROVIDER, INFORMATION INTERMEDIARY, 
+FACILITATOR OF USER TRANSACTIONS ON THIRD PARTY CRYPTO EXCHANGES, 
+AND DO NOT GUARANTEE THAT THE WAZI RX PLATFORM WILL ALWAYS BE 
+AVA I L A B L E OR THAT ACCESS WILL BE UNINTERRUPTED, ALTHOUGH WE WILL 
+ENDEAVOR TO MINIMIZE DOWNTIME. WE SHALL NOT BE LIABLE FOR ANY 
+LOSSES, INCLUDING WITHOUT LIMITATION THOSE ARISING FROM PRICE 
+VOLATILITY OF VIRTUAL ASSETS, IN THE EVENT THE WAZI RX PLATFORM IS 
+UNAVAILABLE AT ANY TIME OR FOR ANY DURATION. 
+16. COMMUNICATION 
+16.1 Zanmai may communicate with You on the contact information that You may have provided 
+to Us during the course of Your engagement, including but not limited to sign-up, transacting 
+or availing any other services on WazirX Platform. 
+16.2 We will send You communication alerts via emails or SMS or push notifications or via other 
+progressive technology. You also agree that there can be disruption in communications due to 
+factors that are not under Our control, including but not limited to Your Phone being switched 
+off, incorrect email address, network interruptions or any other similar circumstances. In all 
+such cases, the communication shall be deemed to have been duly provided to You and shall 
+be binding on You. You agree not to hold Zanmai liable for non-delivery for any alert or any 
+loss suffered by You due to delay, distortion or failure of communication. 
+16.3 You further acknowledge that You are responsible for the contact details shared with Us and 
+shall update us on any change on Your contact details. You authorize Us to contact You and 
+communicate with You for any Service or offer(s). We may use third party service providers 
+to send alerts or communicate with You. You authorize Zanmai to override the DND settings 
+to reach out to You over calls, SMS, emails and any other mode of communication. 
+16.4 You shall be bound by actions taken by Zanmai on Your behalf based on instructions received. 
+17. GENERAL 
+17.1 Governing Law and Jurisdiction  
+(a) The WazirX Platform, the Services, and Our relationship shall be governed by the laws 
+of India, without regard to conflict of law principles. 
+(b) You agree that subject to the Clause 17.2 below, all claims, differences and disputes 
+which We may have shall be subject to the exclusive jurisdiction of the competent 
+courts located in Mumbai, India. 
+17.2 Dispute Resolution and Arbitration:  
+In consideration for Zanmai granting You access to and use of the WazirX Platform and the 
+Services, these Terms shall be exclusively governed by and construed in accordance with the 
+laws of India. Any dispute, conflict, claim or controversy arising out of or broadly in connection 
+with or relating to the services or these Terms, including those relating to its validity, its 
+construction or its enforceability (any “Dispute”) shall be resolved by arbitration under the 
+Arbitration and Conciliation Act, 1996 (“Act”). The Dispute shall be resolved by a sole 
+ 
+18 
+arbitrator, who shall be appointed in terms of the Act. The seat and venue of the arbitration 
+shall be Mumbai, India. The language of the arbitration shall be English. The existence and 
+content of the arbitration proceedings, including documents and briefs submitted by the parties, 
+and correspondence, orders and awards issued by the sole arbitrator, shall remain strictly 
+confidential and shall not be disclosed to any third party without the express written consent 
+from the other party unless: (i) the disclosure to the third party is reasonably required in the 
+context of conducting arbitration proceedings; and (ii) the third party agrees unconditionally in 
+writing to be bound by the confidentiality obligation stipulated herein. 
+17.3 Force Majeure 
+Zanmai shall not be liable for any failure, delay, or interruption in performing its obligations 
+under these Terms to the extent such failure, delay, or interruption arises from or is caused by 
+acts of God, natural disasters (including but not limited to fires, floods, earthquakes, or adverse 
+weather conditions); war, hostilities, invasion, rebellion, revolution, insurrection, military or 
+usurped power, acts of public enemies; national or regional emergencies; governmental acts or 
+omissions (including, without limitation, lawful acts of public authorities, changes in law or 
+regulation, or imposition of sanctions); widespread outages or failures of power, 
+telecommunications, or the internet; any and all market movements, shifts, or extreme volatility 
+impacting digital assets, fiat currencies, or other financial instruments; strikes, lock-outs or 
+other industrial disputes (whether involving the workforce of Zanmai or any other party); 
+computer, server, or Internet malfunctions; security breaches, Distributed Denial-of-Service 
+(DDoS) attacks, cyberattacks, phishing, or other unauthorized intrusions into Zanmai's systems 
+or networks; criminal acts, sabotage, or terrorism; delays or defaults caused by common carriers 
+or other infrastructure providers; acts or omissions of third parties (including but not limited to, 
+failures of blockchain networks, liquidity providers, or other service providers essential to the 
+Services); or any other cause, event, or circumstance, whether similar or dissimilar to any of 
+the foregoing, which is beyond the reasonable control of Zanmai and could not have been 
+reasonably foreseen or provided against (each, a "Force Majeure Event"). In the event of a 
+Force Majeure Event, Zanmai shall be immediately and fully excused from any and all 
+performance obligations under these Terms, and these Terms shall be deemed fully and 
+conclusively at an end, without any liability accruing to Zanmai as a result thereof. Further, in 
+case of a Force Majeure Event, Zanmai shall have the right to take any decision or implement 
+any measure it deems necessary or appropriate to ensure that the User’s Virtual Asset Wallet 
+and Fiat Wallet are protected and that the operations of the WazirX Platform and Zanmai are 
+not adversely affected. You further acknowledge and agree that while Zanmai holds title to the 
+Virtual Assets, these may be stored and maintained either by Zanmai directly, through third-
+party custody service providers or through third-party cryptocurrency exchanges engaged by 
+Zanmai, and such providers may hold Virtual Assets in pooled or omnibus wallets. While 
+Zanmai endeavours to select reputable service providers, it does not control or guarantee the 
+performance, security, or operations of such providers. Accordingly, Zanmai shall not be liable 
+for any loss, theft, hacking incident, security breach, system compromise, or other event 
+affecting the Virtual Assets held by Zanmai or such third-party service providers, irrespective 
+of whether such event constitutes a Force Majeure Event.  
+17.4 Set off 
+Without prejudice to any other rights or remedies available to Us under these Terms or 
+Applicable Law, should any amounts, charges, fees, liabilities, penalties, damages, costs, or 
+expenses of any nature whatsoever become due and payable by You to Us, We shall be entitled, 
+at Our sole discretion and without prior notice, to debit, set-off, or appropriate such amounts 
+from Your Fiat Wallet. In the event of insufficient funds in Your Fiat Wallet, We are 
+irrevocably authorised to trigger a sale of Virtual Assets corresponding to the notional balance 
+in Your Virtual Asset Wallet to cover the outstanding dues. Additionally, We may withhold, 
+suspend, or retain any amounts credited to, or proposed to be transferred from, Your Fiat Wallet 
+ 
+19 
+until all such dues are fully satisfied. 
+17.5 Assignment 
+(a) You shall not, whether voluntarily, involuntarily, by operation of law, or otherwise, 
+assign, novate, delegate, transfer, encumber, or otherwise dispose of, in whole or in 
+part, any of your rights, interests, or obligations arising under or in connection with 
+these Terms and/or the Services. Any purported assignment, transfer, or delegation in 
+contravention of this Clause shall be null, void, and of no legal effect. 
+(b) Zanmai (including its successors and assigns) may, at its sole and absolute discretion, 
+assign, novate, transfer, delegate, encumber, or otherwise dispose of any or all of its 
+rights, benefits, interests, or obligations under these Terms and/or in relation to the 
+Services, in whole or in part, to any of its affiliates, group companies, subsidiaries, 
+associated entities, or to any third party, including pursuant to a merger, restructuring, 
+acquisition, reorganisation, or sale of business, without restriction and without the 
+requirement of any prior notice to, or consent of, the User. 
+17.6 No waiver 
+No delay, forbearance, indulgence, or omission by Zanmai in the exercise, enforcement, or 
+pursuit of any right, power, privilege, or remedy arising under, pursuant to, or in connection 
+with these Terms shall operate as, or be construed to constitute, a waiver of such right, power, 
+privilege, or remedy, nor shall any single or partial exercise thereof preclude any other or 
+further exercise of the same or the exercise of any other right, power, privilege, or remedy. All 
+rights, powers, privileges, and remedies conferred upon Zanmai under these Terms are 
+cumulative, in addition to, and not in substitution of, or exclusive of, any rights, powers, 
+privileges, or remedies conferred by Applicable Law, equity, or otherwise.  
+17.7 Third party rights  
+No provision of these Terms, whether express or implied, shall be construed as conferring upon, 
+or giving rise to, any rights, benefits, remedies, claims, or causes of action, whether legal or 
+equitable, in favour of any person, entity, or third party other than the parties hereto and their 
+respective successors and permitted assigns. These Terms, together with all clauses, sub-
+clauses, covenants, conditions, and obligations contained herein, are intended solely for the 
+exclusive benefit and enforceability of the parties hereto and their successors and permitted 
+assigns, and no third party shall have any right to rely upon, enforce, or otherwise seek to derive 
+any benefit from the same. 
+17.8 Relationship of the parties  
+You acknowledge and agree that Zanmai acts solely as an independent contractor and service 
+provider in relation to the Services. Nothing contained in these Terms shall be construed to 
+create, and these Terms shall not be deemed to evidence or imply any relationship of agency, 
+employment, partnership, joint venture, fiduciary duty, franchise or trust, whether express of 
+implied, between the Parties. Neither Party shall have any authority to bind, commit, or incur 
+obligations on behalf of the other Party in any manner whatsoever, unless expressly authorised 
+in writing. 
+17.9 Anti-money laundering 
+You acknowledge that, due to anti-money laundering regulations under the Prevention of 
+Money Laundering Act, 2002 and the rules made thereunder, We may require further 
+documentation to verify Your identity and the source of funds used to trade using the Services 
+ 
+20 
+prior to confirming any order. You further agree to provide Us, at any time, with such 
+information as We determine to be necessary and appropriate to ensure compliance with the 
+anti-money laundering regulations or to respond to requests for information concerning Your 
+identity from any governmental authority, self-regulatory organization, or financial institution 
+in connection with its anti-money laundering compliance procedures, and to update such 
+information as necessary. 
+17.10 Foreign Exchange Management Act  
+You are solely responsible for complying with the provisions of the Foreign Exchange 
+Management Act, 1999, and any rules, regulations, notifications, or orders issued thereunder, 
+as well as any other applicable laws and regulations, in connection with all Virtual Asset 
+Transactions and your use of the Service on the WazirX Platform. 
+17.11 Further Assurances 
+The User shall execute and deliver such additional instruments and other documents and shall 
+take such further actions as may be necessary or appropriate to effectuate, carry out and comply 
+with all of the terms of these Terms and Applicable Law. 
+17.12 Severability 
+If any word, phrase, sentence, clause or provision of these Terms as applied to a party or to any 
+circumstance is adjudged by a court to be invalid or unenforceable, the same will in no way 
+affect any other circumstance or the validity or enforceability of any other word, phrase, 
+sentence, clause or provision of these Terms. If any provision of these Terms, or any part 
+thereof, is held to be unenforceable because of the duration of such provision or the area 
+covered thereby, the parties agree that the court making such determination shall have the 
+power to reduce the duration and/or area of such provision, and/or to delete specific words or 
+phrases, and in its reduced form, such provision shall then be enforceable and shall be 
+enforceable. 
+17.13 Feedback 
+If you provide Zanmai with any feedback or suggestions regarding the WazirX Platform 
+(“Feedback”), You hereby assign to Zanmai all rights in such Feedback and agree that Zanmai 
+shall have the right to use and fully exploit such Feedback and related information in any 
+manner it deems appropriate. Zanmai will treat any Feedback You provide to Zanmai as non-
+confidential and non-proprietary. You agree that you will not submit to Zanmai any information 
+or ideas that you consider to be confidential or proprietary. 
+17.14 Entire Agreement  
+These Terms, together with the privacy policy and any other policies, notices, guidelines, or 
+supplemental terms issued by Zanmai from time to time, constitute the entire agreement and 
+understanding between You and Us with respect to the subject matter hereof and supersede all 
+prior or contemporaneous agreements, arrangements, negotiations, representations, warranties, 
+understandings, or communications, whether oral or written, relating thereto. Each party 
+acknowledges and agrees that, in entering into these Terms, it has not relied upon, and shall 
+have no right or remedy (whether in contract, tort, equity, or otherwise) arising out of, any 
+statement, representation, assurance, warranty, undertaking, or understanding (whether made 
+innocently, negligently, or otherwise) which is not expressly set out herein. 
+****** 
+ 
+1 
+Terms & Conditions for Futures Services 
+ 
+TRADING IN CRYPTOCURRENCY PERPETUAL FUTURES INVOLVES SUBSTANTIAL 
+RISK OF LOSS AND IS NOT SUITABLE FOR ALL USERS. YOU MAY SUFFER LOSSES 
+AND LOSE ALL OF THE FUNDS IN YOUR FUTURES WALLET OR MORE THAN YOUR 
+MARGIN. LEVERAGED TRADING AMPLIFIES BOTH GAINS AND LOSSES. ONLY 
+TRADE WITH FUNDS YOU CAN AFFORD TO LOSE. PAST PERFORMANCE IS NOT 
+INDICATIVE OF FUTURE RESULTS. YOU ARE ADVISED TO CONSULT YOUR 
+FINANCIAL ADVISOR BEFORE MAKING ANY TRADING DECISIONS.  TRADING IN 
+CRYPTOCURRENCY FUTURES IS SUBJECT TO MARKET RISKS. 
+A. These Terms & Conditions for Futures Services (“T&C’s”) form an integral part of the Terms 
+of Use. By signing up, accessing, or using the futures trading services on the WazirX Platform, 
+You agree that You have read, understood, and accepted each of the terms contained herein, 
+including all associated risks, and agree to be bound by the same. 
+B. All capitalised terms used in these T&C’s but not defined herein shall have the meaning 
+ascribed to them in the Terms of Use. These T&C’s must be read in conjunction with the Terms 
+of Use, Privacy Policy, Risk Disclosure Statement, AML/KYC Policy, and any other policies 
+or notices published by Zanmai on the WazirX Platform. 
+C. If You have objections to these T&C’s, or any part thereof, and/or if You do not agree to be 
+bound by these terms, or any part thereof, please do not access the futures trading services on 
+the WazirX Platform. 
+1. INTRODUCTION AND ACTIVATION 
+1.1 Scope and Acceptance  
+These T&C’s governs Your access to and use of the perpetual futures trading services 
+)“Futures Services”( made available on the WazirX Platform. The Futures Services are 
+provided and operated by a third-party Service Provider (as defined below). Zanmai’s role is 
+limited to facilitating Your access to the Futures Services on the WazirX Platform. Zanmai does 
+not operate or control the underlying trading, execution, liquidation, or settlement systems. 
+Information regarding the Service Provider’s platform and operating model may be made 
+available on the WazirX Platform for transparency. You are encouraged to familiarize Yourself 
+with such information to understand the risks associated with reliance on third-party 
+infrastructure. You are not required to enter into a separate contractual relationship with the 
+Service Provider, and Your contractual relationship for access to the Futures Services remains 
+solely with Zanmai under these T&C’s and the Terms of Use. 
+The Perpetual Futures Contracts (as defined below) offered are cash-settled derivative contracts 
+denominated in Indian Rupees (INR) and does not involve the delivery or transfer of any Virtual 
+Assets. By using the Futures Services, You acknowledge and agree that all trading, execution, 
+settlement, and related services are provided by the Service Provider. You are advised to visit 
+and to familiarize yourself with the terms and conditions (available at https://pi42.com/terms-
+and-conditions) as amended and modified from time to time of the Service Provider.   
+In the event of any conflict between these T&C’s  and the Terms of Use, the provisions of these 
+T&C’s shall prevail in respect of matters relating to the Futures Services. For the avoidance of 
+doubt, nothing in this T&C’s shall be construed as creating any partnership, joint venture, 
+agency, fiduciary, or trust relationship between Zanmai and You, or between You and the 
+ 
+2 
+Service Provider. Zanmai does not act as Your broker, counterparty, financial advisor, or agent 
+in relation to any Perpetual Futures Contract.  
+You acknowledge that the regulatory framework for Virtual Assets and derivatives thereof in 
+India is evolving, and You agree to comply with all Applicable Laws. Zanmai reserves the right 
+to modify, suspend, or discontinue the Futures Services at any time in its sole discretion or 
+response to regulatory developments or changes in Applicable Laws or change of business 
+strategy.  
+The legal and regulatory framework governing Virtual Assets, derivatives thereof, and 
+cryptocurrency futures trading in India is currently evolving and remains subject to 
+interpretation and change. The Futures Services made available on the WazirX Platform operate 
+under a third-party facilitation model, pursuant to which Zanmai does not offer, execute, clear, 
+or settle any derivative or futures contracts. Perpetual Futures Contracts are not exchange-
+traded or regulated as securities or commodity derivatives under Indian law. Any future 
+regulatory guidance, legislative change, or enforcement action may require Zanmai to modify, 
+restrict, suspend, or discontinue the Futures Services, either permanently or temporarily. You 
+hereby agree and confirm that You shall not hold Zanmai or the Service Provider or their 
+employees, directors, affiliates, subsidiaries, liable in any manner for such events. 
+1.2 Amendments  
+We reserve the right to change, amend, modify, or discontinue these T&C’s, in whole or in 
+part, at Our sole discretion. In the event of any material changes that adversely affect User 
+rights or obligations, Zanmai will make reasonable efforts to notify You through the WazirX 
+Platform, email, or other appropriate means. Amendments will be effective upon Our posting 
+of such updated T&C’s  on the WazirX Platform. Your continued use of the Futures Services 
+after such posting constitutes Your consent to be bound by the T&C’s , as amended. You are 
+responsible for regularly checking and reviewing these T&C’s on the WazirX Platform Futures 
+Account Activation [To access the Futures Services, You must first mandatorily activate Your 
+futures trading account (“Futures Account”) by following the instructions on 
+(https://support.wazirx.com/hc/en-us/articles/10182139665562-How-to-Get-Started-with-
+Crypto-Futures-Trading-on-WazirX ).  
+2. DEFINITIONS 
+2.1 In these T&C’s, the following terms shall have the following meanings:  
+(a) “Bankruptcy Price” means the price at which Your losses on a position equal Your 
+initial collateral, resulting in a zero-margin balance. 
+(b) “Futures Services” shall have the meaning ascribed to the term in Clause 1.1. 
+(c) “Futures Wallet” means the INR balance accessible through the WazirX Platform, 
+designated for the purpose of trading in Perpetual Futures Contracts. 
+(d) “Funding Fee” means the periodic payments that apply to Perpetual Futures Contracts 
+that are either paid to You or owed by You based on the difference between the spot 
+price and the contract price, depending on whether You are holding a long or a short 
+position. 
+(e) “Index Price” means the weighted average price of the underlying Virtual Asset as 
+determined by reference to multiple spot exchanges, used as a benchmark for the 
+Perpetual Futures Contract price. 
+ 
+3 
+(f) “Initial Margin” means the minimum amount of Margin required to open a position 
+in a Perpetual Futures Contract. 
+(g) “Liquidation” means the automatic closing of a User’s open position in a Perpetual 
+Futures Contract by Zanmai and/or Service Provider when the User’s Margin falls 
+below the required Maintenance Margin level. 
+(h) “Liquidation Fee” means the fee payable by a User upon the Liquidation of their 
+position, as further described in Clause 5.3. 
+(i) “Margin” means the amount of funds (in INR) held in Your Futures Wallet that is 
+allocated to open or maintain a position in a Perpetual Futures Contract. 
+(j) “Maintenance Margin” means the minimum amount of Margin required to keep a 
+position open as per Zanmai’s discretion. If Your Margin falls below this level, Your 
+position may be subject to Liquidation. 
+(k) “Mark Price” means the fair value price of a Perpetual Futures Contract, calculated 
+using the Index Price and a funding basis rate, used to prevent market manipulation 
+and unfair liquidations. 
+(l) “Perpetual Futures Contract” means a type of derivative contract available on the 
+WazirX Platform that does not have an expiry date and is designed to track the price of 
+an underlying Virtual Asset, settled in INR. 
+(m) “Service Provider” mean the services provided by Lightningnodes Technologies 
+Private Limited that operates the trading platform “Pi42”, and is responsible for the 
+execution, processing, and settlement of all trades in Perpetual Futures Contracts. 
+(n) “Zanmai” means Zanmai Labs Pvt Ltd, a company within the meaning of the 
+provisions of the Companies Act, 2013, that operates the trading platform “WazirX”.  
+3. YOUR FIAT WALLET AND FUTURES WALLET 
+3.1 Futures Wallet  
+Upon activation of Your Futures Account, You will be provided with access to a Futures 
+Wallet. The Futures Wallet is a distinct wallet from Your Fiat Wallet and Virtual Asset Wallet 
+and is exclusively for the purpose of engaging in transactions involving Perpetual Futures 
+Contracts on the WazirX Platform. 
+3.2 Terms of Future Wallets 
+(a) You can only transfer currency denominated in INR from Your Fiat Wallet to Your 
+Futures Wallet. No direct deposits from Your bank account or any other source into the 
+Futures Wallet are permitted. Similarly, funds can be transferred from Your Futures 
+Wallet back to Your Fiat Wallet. Such transfers between the Fiat Wallet and Futures 
+Wallet are not subject to any fees or limits, unless otherwise specified by Zanmai. The 
+Futures Wallet is a non-interest-bearing wallet, and You will not receive any interest 
+on the funds held therein. The INR held in Your Futures Wallet is an advance for 
+platform transactions related to Futures Services. 
+(b) Zanmai will monitor all transfers for high-risk and fraudulent activity in accordance 
+with Our AML Policy. We reserve the right to place a hold on, cancel, or reverse any 
+transfer if we suspect it to be connected with any fraudulent, unlawful or illegal activity. 
+ 
+4 
+Any funds held on account of suspected fraudulent and unlawful activity will be 
+handled in accordance with our internal policies and/or Applicable Laws and may be 
+reported to relevant authorities. 
+3.3 Withdrawal of Funds  
+(a) To withdraw INR from Your Futures Wallet, You must first transfer the desired amount 
+to Your Fiat Wallet. You can only transfer funds that are not allocated as Margin for 
+open positions or pending orders. Thereafter, You may place a withdrawal request from 
+Your Fiat Wallet to Your registered bank account, subject to the terms and conditions 
+specified in the Terms of Use.  
+(b) Zanmai may impose daily, weekly, or monthly limits on withdrawals from the Futures 
+Wallet to the Fiat Wallet for risk management purposes. Such limits, if any, will be 
+displayed on the WazirX Platform. Processing time for transfers from the Futures 
+Wallet to the Fiat Wallet is typically instant but may be delayed due to system 
+maintenance, security reviews, or other operational requirements.  
+4. PERPETUAL FUTURES TRADING 
+4.1 Orders  
+(a) You may place buy (long) or sell (short) orders for Perpetual Futures Contracts using 
+the order types made available on the WazirX Platform, such as market orders, or limit 
+orders, stop-limit orders, and such other order types as may be introduced from time to 
+time. You must maintain a sufficient balance in Your Futures Wallet to cover the 
+Margin requirements for any order You place, failing which the order may be rejected.  
+4.2 Authorization  
+When You submit an order through the WazirX Platform, You provide Zanmai with irrevocable 
+authorization to transmit Your instructions to the Service Provider for execution. You 
+acknowledge that Zanmai acts solely as a facilitator to pass on Your orders to the Service 
+Provider’s trading platform. You also authorize Zanmai to debit all applicable fees for the 
+Services directly from Your Futures Wallet. 
+4.3 Errors  
+(a) You are solely responsible for the accuracy of the orders You place. Zanmai shall not 
+be liable for any losses, damages, or costs incurred due to mistyped or otherwise 
+incorrectly placed orders. Notwithstanding the foregoing, in the event We or the 
+Service Provider determine, at Our sole discretion, that an executed order did not reflect 
+the fair market value due to a technical issue, system malfunction, error in price feed, 
+or manifest error, We or the Service Provider reserve the right to cancel or correct such 
+an order.  
+(b) An "erroneous trade" may be identified based on the following criteria:  
+(i) The execution price deviates significantly (typically more than 5% to 10%, as 
+determined by the Zanmai and/or the Service Provider) from the Index Price 
+or prevailing market price at the time of execution;  
+(ii) The trade resulted from a technical malfunction, system error, or incorrect data 
+feed; or 
+ 
+5 
+(iii) The trade violates position limits or other risk parameters due to a system error. 
+(c) If an erroneous trade is identified, affected Users will be notified and corrective action 
+may be taken, including cancelling the trade or adjusting the execution price. Decisions 
+regarding erroneous trades are final and binding on all the Users. 
+(d) You acknowledge that the Futures Services is being provided by the Service Provider, 
+through WazirX Platform. Zanmai shall not be liable for any losses, damages, or costs 
+incurred due to any technical issue, system malfunction, error in price feed, or manifest 
+error originating from the Service Provider’s platform, whether or not such issue was 
+foreseeable or preventable. 
+4.4 Cancellation Policy  
+Orders for Perpetual Futures Contracts are final, irreversible, and non-cancellable once they 
+have been executed, whether fully or partially. Limit orders may be cancelled or amended at 
+any time before execution.  
+4.5 Refusal to Process Orders  
+We reserve the right, at Our sole discretion, to refuse to process or to cancel any order. This 
+may occur if: 
+(a) You fail to provide any information or documents requested by Us. 
+(b) We suspect that You are engaged in, or have been involved in, any fraudulent, unlawful 
+or illegal activity, money laundering, terrorist financing, or a breach of any Applicable 
+Laws. 
+(c) The order violates any provision of these T&C’s or the Terms of Use. 
+4.6 Execution and Market Volatility  
+You acknowledge and agree that the price for a Perpetual Futures Contract is subject to high 
+volatility and market fluctuations. The price displayed on the WazirX Platform may change 
+during the actual execution of a trade. You consent to Your order being executed at the 
+prevailing market price on the Service Provider’s platform at the time of execution. Zanmai 
+makes no representation, warranty, or guarantee regarding execution price, execution speed, 
+market depth, liquidity, or order priority, all of which are determined solely by the Service 
+Provider’s platform. 
+4.7 Suspicious Activity  
+We may decline to process any trade, transaction, limit, or suspend Your use of the Futures 
+Services at any time if We believe the transaction is suspicious, may involve fraud or 
+misconduct, or violates Applicable Laws or our policies. Zanmai shall have no liability or 
+responsibility for any losses arising from such actions. 
+5. FEES 
+5.1 Transaction Fee  
+Trading in Perpetual Futures Contracts is subject to a transaction fee on each executed trade. 
+The applicable fee structure is available on the WazirX Platform at [https://wazirx.com/fees] 
+and may be updated from time to time at Our sole discretion without any prior notice or 
+ 
+6 
+subsequent intimation to You. 
+5.2 Funding Fee  
+(a) Perpetual Futures Contracts are subject to a periodic Funding Fee. This fee is 
+exchanged directly between Users holding long and short positions on the Service 
+Provider’s platform and is not collected by Zanmai. The Funding Fee mechanism helps 
+to keep the price of the Perpetual Futures Contract aligned with the price of the 
+underlying Virtual Asset. The Funding Fee is calculated based on the difference 
+between the Mark Price and the Index Price, adjusted by an interest rate component. 
+(b) Depending on market conditions and whether You hold a long or short position, the 
+Funding Fee will either be credited to or debited from Your Futures Wallet at regular 
+intervals as mentioned at ( https://wazirx.com/fees?tab=futures_fees ).  
+(c) The formula for Funding Fee calculation and the current funding rate for each Perpetual 
+Futures Contract are displayed in real-time on the WazirX Platform. A cap may be 
+imposed on the funding rate to limit extreme funding costs during periods of high 
+volatility. Historical funding rates are made available for Your reference. 
+(d) You are responsible for monitoring the funding rate and ensuring sufficient balance in 
+Your Futures Wallet to pay any Funding Fees when they become due. Failure to 
+maintain sufficient balance may result in a reduction of Your Margin and potential 
+Liquidation of Your position.  
+5.3 Liquidation Fee  
+In the event of a Liquidation of Your position, a Liquidation Fee will be charged and debited 
+from Your Futures Wallet in accordance with the fee schedule published on the WazirX 
+Platform at the relevant time. The applicable Liquidation Fee is specified in the fee schedule 
+on the WazirX Platform at [https://wazirx.com/fees] and may be updated from time to time at 
+Our sole discretion without any prior notice or subsequent intimation to You. 
+6. NO INVESTMENT ADVICE  
+You acknowledge and agree that Zanmai provides the Futures Services on an execution-only 
+basis. No communication or information provided to You by Us shall be considered or 
+construed as investment, financial, legal, tax, or any other form of advice. We do not make any 
+determination of Your investment needs or objectives, nor do we assess the suitability of any 
+transaction for You. You are solely responsible for Your investment decisions, transactions, 
+any resulting profits or losses, and any tax consequences.  
+7. RISK DISCLOSURES 
+The risks described below are consolidated for clarity and are not exhaustive. Trading Perpetual 
+Futures Contracts involves multiple interrelated risks, including trading, leverage, operational, 
+regulatory, and counterparty risks. You acknowledge and accept the following risks associated 
+with trading Perpetual Futures Contracts: 
+(a) Risk of Total Loss: Trading in Perpetual Futures Contracts involves substantial risk. 
+You may lose all of the funds in Your Futures Wallet. Due to the nature of futures 
+trading, under normal operating conditions, losses are intended to be limited to the total 
+balance available in Your Futures Wallet.  
+(b) Market Volatility Risk: Cryptocurrency markets are highly volatile and subject to 
+ 
+7 
+rapid price fluctuations. Prices can move significantly within very short time periods, 
+increasing the risk of liquidation and making it difficult to execute orders at desired 
+prices. 
+(c) Liquidation Risk: If the Mark Price moves against Your position such that Your 
+Margin falls below the Maintenance Margin requirement, Your position will be 
+automatically liquidated. Liquidation may occur without prior notice, and You will 
+incur a Liquidation Fee. During periods of extreme volatility, liquidation may occur at 
+prices significantly worse than the Maintenance Margin level, potentially reaching the 
+Bankruptcy Price where your entire Margin is lost. 
+(d) Funding Fee Risk: Perpetual Futures Contracts are subject to periodic Funding Fees. 
+Depending on market conditions, Funding Fees can be substantial and may 
+significantly erode Your profits or increase Your losses, especially if You hold 
+positions for extended periods. 
+(e) Liquidity Risk: There may be insufficient liquidity in the market to execute Your 
+orders at desired prices or to close Your positions when needed. During periods of 
+market stress, liquidity may evaporate, resulting in wider bid-ask spreads and increased 
+slippage. 
+(f) Technology and Operational Risk: The WazirX Platform relies on its own and third-
+party technology infrastructure, including the trading platform operated by the Service 
+Provider, which may be subject to failures, outages, delays, or errors. You may be 
+unable to access Your Account, place orders, or close positions during system outages. 
+Zanmai is not liable for losses resulting from technology failures, particularly those of 
+the Service Provider’s platform. 
+(g) Regulatory and Legal Risk: The regulatory framework for cryptocurrencies and 
+derivatives in India is evolving and uncertain. Changes in laws or regulations may 
+adversely affect the Futures Services, and Zanmai may be required to modify, suspend, 
+or terminate the Futures Services with limited or no notice. 
+(h) Counterparty Risk: All trades are executed on the Service Provider’s platform. While 
+Zanmai facilitates access, it is not a party to or a guarantor of any trade. You are exposed 
+to the financial and operational risks of the Service Provider, including the risk that the 
+Service Provider may fail to meet its obligations, which could result in losses to You. 
+Zanmai does not assume any counterparty or settlement risk. 
+(i) Reliance on Third-Party Service Provider: The Futures Services are provided by the 
+Service Provider. Any operational or financial failure, service disruption, change in 
+service, or discontinuation of services by the Service Provider may adversely affect 
+Your ability to trade or access Your funds. Zanmai makes no representations or 
+warranties regarding the Service Provider’s services and shall not be liable for any act, 
+omission, or failure of the Service Provider. 
+(j) Auto-Deleveraging Risk: Auto-deleveraging may occur without prior notice and may 
+reduce profitable positions even if such positions are otherwise adequately margined. 
+In extreme market conditions, Your profitable positions may be automatically reduced 
+or closed through auto-deleveraging to cover losses from other Users' liquidations. 
+(k) Price Manipulation Risk: Cryptocurrency markets may be subject to manipulation, 
+including spoofing, wash trading, and other practices that can result in artificial price 
+movements. 
+ 
+8 
+(l) No Guaranteed Execution: There is no guarantee that Your orders will be executed, 
+even if the market price reaches Your specified order price. Orders may be rejected or 
+cancelled due to insufficient margin, position limits, or other risk management 
+measures. 
+(m) You agree that all trading losses, including losses arising from liquidation, auto-
+deleveraging, funding fees, system delays, erroneous pricing, or market dislocations, 
+are borne solely by You, and that Zanmai shall have no obligation to compensate You 
+for any such losses. 
+You confirm that You have carefully considered these risks, understand them fully, and accept 
+them. You should not trade in Perpetual Futures Contracts unless You can afford to lose all of 
+Your invested capital.  
+8. TAXES 
+8.1 You are solely responsible for determining, reporting, and discharging Your tax obligations 
+arising from Your trading activities and use of the Futures Services. This includes, but is not 
+limited to, taxes applicable to any gains from trading Perpetual Futures Contracts. 
+8.2 You acknowledge that Zanmai is required to charge Goods and Services Tax (GST) on certain 
+fees, including but not limited to the transaction fee, Liquidation Fee, and any Funding Fee that 
+is debited from Your Futures Wallet. Example: If a transaction fee of ₹100 is charged by 
+Zanmai, applicable GST will be levied on that fee in accordance with prevailing tax laws. 
+8.3 You hereby authorize Zanmai to withhold or collect any applicable taxes as required by 
+Applicable Law and to deposit such taxes on Your behalf. 
+9. TRADING, SETTLEMENT, AND ACCOUNTS 
+9.1 Reporting and Account Discrepancies  
+(a) Any errors or discrepancies in reports, confirmations, or transaction history must be 
+brought to Zanmai’s notice in writing by raising a support ticket at 
+[https://support.wazirx.com/] within 72 (seventy-two) ) hours of the transaction. 
+Failure to report discrepancies within this time period may result in the transaction 
+being deemed final and binding. 
+(b) Upon receipt of Your complaint, Zanmai will investigate and respond within 7 (seven) 
+business days. If the matter is complex and requires additional time, Zanmai will 
+provide You with regular updates on the status of the investigation. If a discrepancy is 
+confirmed to be due to an error by Zanmai, appropriate corrective action will be taken, 
+which may include reversal of transactions, fee refunds, or compensation as determined 
+by Zanmai in its sole discretion. 
+(c) For disputes that cannot be resolved through the support ticket system, You may 
+escalate the matter in accordance with the grievance redressal mechanism specified in 
+the Terms of Use.  
+9.2 Disruptions and System Failures  
+(a) You acknowledge that the Futures Services are provided through an electronic trading 
+system operated by the Service Provider, which may experience temporary disruptions, 
+breakdowns, or failures. Zanmai shall not be liable for any losses incurred by You due 
+ 
+9 
+to the non-execution or cancellation of orders resulting from such events, as the 
+operation of the trading system is beyond Zanmai’s direct control. 
+9.3 Margin and Liquidation  
+(a) You are responsible for monitoring Your open positions and maintaining sufficient 
+Margin in Your Futures Wallet at all times to satisfy the applicable margin 
+requirements, especially during periods of high market volatility. Margin requirements 
+include both Initial Margin (required to open a position) and Maintenance Margin 
+(required to keep a position open). 
+(b) Margin is calculated by the Service Provider’s system based on the Mark Price, not the 
+last traded price, to prevent manipulation. The Margin requirement varies depending 
+on the size of Your position. 
+(c) The Service Provider’s platform uses a tiered margin system where larger positions 
+require higher margin percentages. The margin tiers and requirements for each 
+Perpetual Futures Contract are displayed on the WazirX Platform. 
+(d) You can monitor Your Margin ratio in real-time on the WazirX Platform. The Margin 
+ratio is calculated as (Margin Balance / Maintenance Margin) × 100%. When Your 
+Margin ratio falls to 100% or below, Your position becomes subject to liquidation. 
+(e) The Service Provider’s system through Zanmai may provide margin call notifications 
+when Your Margin ratio approaches the liquidation threshold. However, during periods 
+of rapid price movement, liquidation may occur without prior notification. You should 
+not rely solely on margin call notifications and must actively monitor Your positions.  
+(f) Your failure to maintain sufficient Margin may lead to the Liquidation of Your 
+positions by the Zanmai and/or the Service Provider’s liquidation engine without 
+further notice. You agree that Zanmai shall not be liable for any losses incurred by You 
+as a result of liquidation, whether or not such liquidation occurred due to system 
+latency, rapid price movements, partial fills, market gaps, or delays in margin updates, 
+and irrespective of whether margin call notifications were issued.  
+(g) Liquidation Process: When Your Margin ratio reaches 100% or below (i.e., Your 
+Margin equals or falls below the Maintenance Margin requirement), the liquidation 
+process is automatically triggered by the Service Provider’s system: 
+(i) First, all Your pending orders in the relevant Perpetual Futures Contract are 
+cancelled to release any margin allocated to those orders; 
+(ii) If cancelling orders is insufficient to restore Your Margin ratio above 100%, 
+Your position is taken over by the liquidation engine; 
+(iii) The liquidation engine attempts to close Your position in the market at the best 
+available price; 
+(iv) A Liquidation Fee is charged and deducted from the remaining Margin; 
+(v) If the position is closed at a price better than the bankruptcy price, the 
+remaining Margin (after deducting the Liquidation Fee) is returned to Your 
+Futures Wallet; 
+(h) The bankruptcy price is the price at which Your Margin would be completely 
+ 
+10 
+exhausted. The liquidation engine aims to close positions before they reach the 
+bankruptcy price to minimize losses. 
+(i) In highly volatile markets or markets with low liquidity, liquidation may occur at prices 
+significantly worse than the Maintenance Margin level, potentially resulting in the total 
+loss of Your Margin. 
+(j) If, any portion of your order is unfilled and is subsequently cancelled, or if there is a 
+negative balance on your Futures Wallet following a full liquidation of your open 
+positions, Zanmai through the Service Provider may take over Your remaining open 
+positions and offload such positions onto the market gradually, to recover the negative 
+fees. 
+(k) You can reduce the risk of liquidation by: (i) maintaining a higher Margin ratio; (ii) 
+setting stop-loss orders; (iii) actively monitoring Your positions; and (iv) adding 
+additional Margin when Your Margin ratio declines.  
+9.4 User's Responsibility for Orders  
+(a) Any order placed using Your Account credentials will be considered a valid order for 
+which You are fully responsible, even if placed in error. 
+9.5 Order Confirmation  
+(a) You shall not presume an order has been executed, cancelled, or modified until You 
+receive a confirmation from Zanmai. 
+9.6 Nature of Perpetual Futures Contracts  
+(a) Perpetual Futures Contracts do not have an expiry or settlement date. You can hold a 
+long or short position indefinitely, provided You maintain sufficient Margin in Your 
+Futures Wallet to meet the Maintenance Margin requirements for Your open positions. 
+10. GENERAL PROVISIONS 
+10.1 These T&C’s supplements and is fully subject to the WazirX Terms of Use. All provisions 
+within the Terms of Use, including but not limited to  Clause 4 (Prohibited Activities),  Clause 
+9 (Suspension and Termination),  Clause 13 (Disclaimers), Clause 14 (Indemnification), Clause 
+15 (Limitation of Liability), and Clause 17 (General), shall apply  mutatis mutandis to Your use 
+of the futures services as per these T&C’s . 
+11. ROLE OF ZANMAI, DISCLAIMERS, AND LIMITATION OF LIABILITY 
+(a) Facilitator Role: You expressly acknowledge and agree that Zanmai’s role in 
+providing the Futures Services is strictly limited to that of a facilitator. Zanmai provides 
+the user interface on the WazirX Platform to enable You to access the trading platform, 
+which is owned, operated, and managed by the Service Provider. Zanmai is not a party 
+to any of Your trades and does not engage in the execution, clearing, or settlement of 
+any Perpetual Futures Contracts. 
+(b) No Liability for Service Provider: All aspects of trading, including but not limited to 
+order matching, execution, liquidation, settlement, and data management, are the sole 
+responsibility of the Service Provider. Zanmai shall bear no liability whatsoever for 
+any losses, damages, costs, or claims arising from or in connection with: 
+ 
+11 
+(i) Any act, omission, error, negligence, or default of the Service Provider. 
+(ii) Any failure, malfunction, interruption, or unavailability of the Service 
+Provider’s trading platform or systems. 
+(iii) The execution or non-execution of Your orders, including any delays, price 
+slippage, or errors in settlement. 
+(iv) The liquidation of Your positions by the Service Provider. 
+(v) The accuracy or timeliness of any data, including prices and margin 
+calculations, provided by the Service Provider. 
+(c) Release: You hereby release and forever discharge Zanmai and its officers, directors, 
+agents, employees, and affiliates from any and all claims, demands, and damages 
+(actual and consequential) of every kind and nature, known and unknown, suspected 
+and unsuspected, disclosed and undisclosed, arising out of or in any way connected 
+with the services provided by the Service Provider. 
+(d) Limitation of Liability: Without prejudice to the foregoing, in no event shall Zanmai’s 
+aggregate liability for any and all claims arising out of or in connection with these 
+T&C’s or Your use of the Futures Services exceed the total fees paid by You to Zanmai 
+for the specific transaction giving rise to the claim. 
+(e) To the maximum extent permitted under Applicable Law, Zanmai shall not be liable 
+for any indirect, incidental, special, consequential, exemplary, or punitive damages, 
+including loss of profits, loss of opportunity, loss of market, loss of data, or reputational 
+harm, arising out of or in connection with the Futures Services, even if advised of the 
+possibility of such damages. 
+(f) You agree to indemnify, defend, and hold harmless Zanmai, its affiliates, officers, 
+directors, employees, and agents from and against any and all claims, losses, damages, 
+liabilities, penalties, costs, and expenses (including reasonable legal fees) arising out 
+of or relating to: 
+i. Your use of the Futures Services; 
+ii. Your breach of these T&C’s or the Terms of Use; 
+iii. Any violation of Applicable Laws; 
+iv. Any dispute between You and the Service Provider.  
+(g) In the event, the Service Provider experiences insolvency, prolonged operational 
+failure, regulatory restriction, or suspension of services, Zanmai may suspend Futures 
+trading, restrict new positions, or facilitate an orderly wind-down of open positions 
+where reasonably practicable. Zanmai does not guarantee that positions can be closed 
+at favourable prices in such circumstances. Treatment of open positions and remaining 
+funds will be subject to technical, operational, and legal constraints applicable at that 
+time. 
+ 
+WAZIRX AI POLICY 
+ 
+ 
+ 
+1. INTRODUCTION 
+This Artificial Intelligence Policy ("AI Policy") governs the access to and use of the artificial intelligence-
+powered services made available by Zanmai Labs Private Limited ("WazirX", "Company", "we", "our" 
+or "us") under the name WazirX AI  and any associated artificial intelligence-powered features, chat bots, 
+tools, assistants, agents, automations, recommendation engine, workflow, integrations or functionalities 
+made available through the WazirX Platform from time to time (collectively, the "AI Service(s)"). 
+WazirX AI is intended to enhance a user's experience on the WazirX Platform by providing conversational 
+assistance, educational resources, market intelligence, portfolio insights, research tools and certain user-
+authorised trading assistance capabilities. 
+This AI Policy explains how: (i) WazirX AI operates, (ii) artificial intelligence is used, (iii) information is 
+processed, (iv) the limitations of AI-generated outputs, (v) your responsibilities while using the AI Services 
+and (vi) the safeguards implemented by WazirX. 
+This AI Policy forms an integral part of, and should be read together with, the WazirX Terms of Use, Privacy 
+Policy, Risk Disclosure Statement, Cookie Policy and all other policies published by WazirX from time to 
+time (collectively, the "Platform Documents"). 
+By accessing or using any AI Service(s), you acknowledge that you have read, understood and agreed to be 
+bound by this AI Policy. If you do not agree with this AI Policy, you must immediately discontinue use of 
+the AI Services in any form and manner. 
+ 
+2. SCOPE 
+This AI Policy applies to every individual or entity or User  that accesses, enables, interacts with or 
+otherwise uses any AI-powered functionality available through the WazirX Platform. 
+This Policy applies irrespective of whether the AI Service(s) are used through the WazirX mobile 
+application; the WazirX website; APIs; integrated trading interfaces; automated strategy interfaces; 
+portfolio assistants; voice interfaces; future AI-enabled products introduced by WazirX. 
+Certain AI features may be subject to additional product-specific terms, disclosures or eligibility 
+requirements. Where such additional terms apply, they shall supplement this, AI Policy. 
+ 
+3. DEFINITIONS 
+Unless the context otherwise requires: 
+"AI Service(s)" means any artificial intelligence powered feature, chatbot, tools, assistants, autonomous 
+agents, recommendation engine, workflow, automations, integrations or functionalities or model made 
+available  through WazirX Platform from time to time. 
+"AI Output" means any response, recommendation, explanation, summary, analysis, chart interpretation, 
+market commentary, draft order, portfolio insight, notification or other information generated by an AI 
+Service. 
+"User Input" means any prompt, instruction, command, question, uploaded content, data, document, 
+portfolio information or communication submitted by a user to an AI Service. 
+"Autonomous Agent" means any user-configured AI or automated workflow capable of executing 
+predefined actions within parameters established by the user. 
+"Trading Assistance" means any AI-generated assistance relating to trade preparation, order drafting, 
+market analysis, portfolio analysis, alerts or execution support. 
+"Third-Party AI Provider" means any external provider supplying language models, machine learning 
+models, retrieval systems, embedding services, AI infrastructure, model routing services or similar 
+technologies used by WazirX. 
+ 
+4. PURPOSE OF WAZIRX AI 
+WazirX AI is designed to provide informational, educational and operational assistance to users interacting 
+with the WazirX Platform. 
+Depending upon the functionality made available from time to time, WazirX AI may assist users by: 
+(a) answering questions regarding cryptocurrencies, blockchain technology, trading concepts and digital 
+asset markets; 
+(b) explaining WazirX products, services and platform functionality; 
+(c) summarising publicly available market information, price movements, trading indicators, blockchain 
+analytics and relevant market developments; 
+(d) generating portfolio summaries and performance insights using information available within the user's 
+WazirX account; 
+(e) identifying market events, volatility, trends or user-configured conditions; 
+(f) assisting users in preparing trade orders prior to submission; 
+(g) generating periodic portfolio briefings, notifications or alerts; 
+(h) assisting users in testing strategies within simulated or paper trading environments; 
+(i) facilitating user-configured automation tools, where available; 
+ 
+(j) providing educational explanations regarding trading strategies, market mechanics and blockchain 
+ecosystems; and 
+(k) supporting additional AI-enabled functionality introduced by WazirX from time to time. 
+The availability, functionality and scope of any AI Service may vary depending on technical feasibility, 
+jurisdiction, product availability, regulatory considerations and user eligibility. 
+Nothing contained in this AI Policy shall be construed as creating any obligation upon WazirX to continue 
+offering any specific AI feature or functionality. 
+ 
+5. NATURE OF THE AI SERVICES 
+The AI Services are intended solely as assistive technological tools. The AI Services are intended to 
+facilitate user interaction with the WazirX Platform and improve access to information. They are not 
+intended to replace independent human judgment or decision-making. Users should exercise appropriate 
+caution and independently verify any material information before relying upon AI Outputs for any purpose. 
+The AI Services do not replace a user's independent judgment, investment decision-making process or 
+professional advice. 
+Unless expressly stated otherwise, WazirX AI: (i) does not act as an investment adviser; (ii) does not act as 
+a financial planner; (iii) does not provide portfolio management services; (iv) does not act as a fiduciary; 
+(v) does not provide legal, accounting or tax advice; (vi) does not make discretionary investment decisions; 
+(vii) does not guarantee investment performance; (viii) does not guarantee profitability; (ix) does not 
+guarantee market accuracy; (x) does not guarantee future market movements. 
+The AI Services generate responses using probabilistic machine-learning models. Accordingly, AI Outputs 
+are automatically generated and should not be interpreted as verified facts, definitive market analysis or 
+professional advice.  
+AI Outputs may differ even where substantially similar prompts are provided. Sometimes, AI Outputs might 
+be erroneous and incorrect. Users should use their discretion to verify such AI Outputs independently.   
+ 
+6. HOW WAZIRX AI OPERATES 
+In order to provide the AI Services, WazirX may utilise one or more internally developed or third-party 
+artificial intelligence technologies. 
+The AI Services may utilize one or more internally developed or third-party artificial intelligence, machine 
+learning, natural language processing, information retrieval and related technologies. The underlying 
+technologies used to provide the AI Services may evolve over time and may be modified, replaced or 
+enhanced without any prior notice or intimation,  in sole discretion by WazirX. 
+WazirX may use multiple AI models simultaneously and may dynamically determine which model is most 
+appropriate for a particular request. 
+The underlying AI technologies, providers, vendors, infrastructure, routing mechanisms and processing 
+methodologies may change from time to time without prior notice or intimation where reasonably necessary 
+for security, compliance, operational resilience, performance improvements, product enhancements or 
+commercial reasons. 
+WazirX does not guarantee that any specific AI model or provider will continue to be available or it’s usage 
+will provide consistent or  correct  results at all times. 
+ 
+7. ELIGIBILITY AND USER ACKNOWLEDGEMENTS 
+By using any AI Service, you represent, warrant and undertake that: 
+(a) you are eligible to access and use the WazirX Platform under the applicable Terms of Use; 
+(b) all information submitted to the AI Service is accurate to the best of your knowledge; 
+(c) you understand that AI-generated responses are automatically generated and may contain inaccuracies; 
+(d) you will independently evaluate all AI Outputs before relying upon them; 
+(e) you will not treat AI Outputs as professional investment, financial, legal, accounting or tax advice, or 
+solicitation or inducement in any manner, whatsoever; 
+(f) you remain solely responsible for every trading decision, investment decision and transaction initiated 
+through your account; 
+(g) you understand that digital asset markets are highly volatile and involve substantial financial risk, 
+including the possibility of complete loss of invested capital; and 
+(h) your use of the AI Services is entirely voluntary and at your own risk and cost. 
+ 
+8. Processing of Information 
+In order to provide the AI Services, WazirX processes certain information relating to your interaction with 
+the WazirX Platform. Such processing is undertaken solely for legitimate business purposes, including 
+providing and improving the AI Services, generating contextual and personalized responses, maintaining 
+platform security, detecting and preventing fraud and abuse, complying with applicable legal and regulatory 
+obligations, enforcing the Platform Documents and enhancing the overall safety, reliability and 
+performance of the AI Services. 
+Depending on the nature of your interaction with the AI Services, WazirX may process User Inputs together 
+with contextual information that is reasonably necessary to generate relevant AI Outputs. Such information 
+may include your prompts, instructions and queries, previous interactions with the AI Services, portfolio 
+holdings, account balances, transaction history, watchlists, alerts, preferences, account settings, publicly 
+available market information and other information available within the WazirX Platform that is relevant 
+to the functionality being accessed. The categories of information processed may vary depending on the 
+nature of the request, the features enabled by you and the permissions granted to the AI Services. 
+You acknowledge that the relevance, quality and accuracy of AI Outputs depend, in part, upon the 
+completeness, accuracy and context of the information available to the AI Services. WazirX shall not be 
+responsible for any inaccurate, incomplete or misleading AI Output arising from incorrect, incomplete, 
+outdated or insufficient information provided by you or otherwise available to the AI Services. 
+You represent and warrant that you are authorised to provide any information submitted as User Input and 
+that such submission does not violate any applicable law, contractual obligation, confidentiality obligation 
+or the rights of any third party. WazirX reserves the right to remove, disregard or refuse to process any User 
+Input that it reasonably believes may violate applicable law, this AI Policy or the Platform Documents. 
+The collection, use, storage, disclosure and protection of personal information processed through the AI 
+Services shall remain subject to the WazirX Privacy Policy, which should be read together with this AI 
+Policy. 
+WazirX may also process information generated through your interaction with the AI Services for purposes 
+including maintaining audit trails, detecting fraud or abuse, investigating security incidents, resolving 
+disputes, complying with legal or regulatory obligations, improving system performance, testing new 
+functionality and protecting the integrity of the Platform. 
+ 
+9. Human Oversight and User Control 
+WazirX believes that artificial intelligence should support, and not replace, independent human judgment. 
+Accordingly, unless expressly stated otherwise for a specific AI Service, the AI Services are intended solely 
+to assist users in understanding information, conducting research, navigating the WazirX Platform and 
+facilitating user-directed actions. The AI Services are not designed to independently determine, authorize 
+or execute transactions involving your assets without your express authorization. 
+Where an AI Service assists in preparing, configuring or facilitating a transaction, the proposed transaction 
+shall ordinarily be presented to you for review before submission. It is your responsibility to carefully 
+review all transaction details, including the relevant digital asset, quantity, execution price, order type, 
+applicable fees, leverage, margin requirements and any other relevant parameters before confirming the 
+transaction. 
+Your confirmation of any transaction constitutes your acknowledgement that you have independently 
+reviewed the proposed transaction, understand its implications and have elected to proceed based upon your 
+own judgment. WazirX shall not be responsible for any loss arising from your reliance upon AI-generated 
+suggestions or your failure to independently verify transaction details prior to authorising execution. 
+Nothing contained in this AI Policy shall restrict WazirX from implementing additional safeguards, 
+transaction limits, confirmation requirements, cooling-off mechanisms, risk controls or other protective 
+measures where WazirX reasonably considers such measures necessary to protect users, maintain market 
+integrity, safeguard the Platform or comply with applicable law or regulatory requirements. WazirX may 
+decline to process, delay or require additional verification for any AI-assisted instruction or transaction 
+where it reasonably considers such action necessary to protect users, maintain platform integrity or comply 
+with applicable law. 
+10. AI-Assisted Trading and Automated Features 
+From time to time, WazirX may make available AI-powered features designed to assist users with 
+monitoring markets, preparing trades, configuring alerts, generating portfolio summaries or implementing 
+user-defined automated workflows and trading strategies. Such features are intended solely to assist users 
+in executing strategies determined by them and shall not be construed as discretionary portfolio 
+management, investment advisory services or any other regulated financial service. 
+Unless expressly stated otherwise, any automated functionality shall operate solely within the parameters 
+configured or authorised by the user. You remain solely responsible for determining whether any strategy 
+is appropriate for your financial circumstances, configuring suitable trading parameters, monitoring the 
+operation of automated functionality and ensuring that such functionality continues to reflect your intended 
+investment objectives and risk tolerance. 
+Digital asset markets are inherently volatile and are affected by factors beyond the control of WazirX, 
+including rapid market movements, changes in liquidity, exchange outages, network congestion, blockchain 
+events, pricing anomalies, delays in market data, connectivity failures and interruptions affecting third-
+party service providers. Accordingly, WazirX does not represent or warrant that any AI-assisted trading 
+functionality or automated feature will achieve any particular investment objective, generate profits, 
+minimize losses or operate without interruption or error. 
+WazirX reserves the right, at its sole discretion and without prior notice where reasonably necessary, to 
+suspend, interrupt, modify, restrict or terminate any AI-assisted trading functionality or automated feature 
+in order to address operational issues, security incidents, abnormal market conditions, suspected misuse, 
+excessive risk exposure, legal or regulatory requirements or any circumstance that could adversely affect 
+the stability, integrity or security of the Platform. Any exercise of such rights shall not give rise to any 
+liability on the part of WazirX. The availability of AI-assisted trading functionality shall not be construed 
+as a representation that any strategy, recommendation or trading approach is suitable for any particular user 
+or market condition. 
+ 
+11. Use of Third-Party AI Providers 
+The AI Services may utilize technologies, infrastructure or services provided by independent Third-Party 
+AI Providers for purposes including natural language processing, response generation, semantic search, 
+model routing, information retrieval and other supporting functionalities necessary for the operation of the 
+AI Services. 
+Where reasonably necessary to generate AI Outputs, WazirX may share User Inputs and limited contextual 
+information with such Third-Party AI Providers. WazirX undertakes reasonable diligence in selecting such 
+providers and seeks to ensure that appropriate contractual, organizational and technical safeguards are 
+implemented to protect information processed on WazirX's behalf. 
+While WazirX endeavors to engage reputable service providers that maintain appropriate security and 
+confidentiality standards. WazirX shall not be responsible for any interruption, delay, degradation of 
+performance or unavailability of the AI Services resulting from the acts, omissions or technical limitations 
+of Third-Party AI Providers.  
+WazirX may engage additional Third-Party AI Providers or discontinue existing providers from time to 
+time in response to technological developments, commercial requirements, operational considerations or 
+legal and regulatory obligations. Any such changes shall not affect the validity or enforceability of this AI 
+Policy. 
+ 
+12. AI Outputs and Limitations 
+The AI Services generate responses, analyses, summaries, recommendations, explanations and other 
+outputs through automated artificial intelligence technologies. While WazirX seeks to design and operate 
+the AI Services in a manner that is useful, reliable and responsible, artificial intelligence remains an 
+evolving technology and AI Outputs are inherently probabilistic in nature. Accordingly, AI Outputs may 
+differ in response to similar prompts and may not always be accurate, complete, reliable, current or suitable 
+for your particular circumstances. 
+You acknowledge that AI Outputs are generated automatically without human review and may contain 
+factual inaccuracies, omissions, incorrect assumptions, computational errors, misinterpretations of User 
+Inputs or information that is outdated by the time it is presented to you. AI Outputs may also be affected by 
+limitations in publicly available information, market data, third-party sources, underlying artificial 
+intelligence models or other factors beyond WazirX's reasonable control. 
+Where the AI Services generate summaries of news articles, market commentary, blockchain activity, 
+research reports or other third-party information, such summaries are intended solely to improve 
+accessibility and convenience and should not be regarded as a substitute for reviewing the original source 
+material. WazirX does not independently verify all third-party information processed by the AI Services 
+and does not warrant its completeness, accuracy or timeliness. 
+Similarly, where the AI Services generate market observations, identify trends, explain technical indicators 
+or analyze portfolio information, such outputs are generated using automated analytical processes based on 
+the information available at the relevant time. Market conditions may change rapidly and information that 
+was accurate when generated may subsequently become inaccurate or incomplete. Users should 
+independently verify all material information before relying upon any AI Output. 
+The AI Services are intended to assist users in conducting their own research and making informed 
+decisions. They should not be relied upon as the sole basis for making financial, trading or investment 
+decisions. You acknowledge that any reliance placed upon AI Outputs is entirely at your own discretion and 
+risk, and that you remain solely responsible for evaluating the suitability, accuracy and relevance of any AI 
+Output before acting upon it. 
+Nothing contained in any AI Output shall be construed as creating any representation, warranty or guarantee 
+by WazirX regarding future market movements, the performance of any digital asset, the success of any 
+trading strategy or the likelihood of any particular outcome. Historical information, statistical analyses, 
+hypothetical scenarios, simulations, projections or other forward-looking information generated by the AI 
+Services should not be interpreted as predictions of future performance or assurances of future results. 
+WazirX continuously monitors and seeks to improve the performance, safety and reliability of the AI 
+Services. However, WazirX does not represent or warrant that AI Outputs will always be free from errors, 
+interruptions, inconsistencies, delays, hallucinations or other limitations commonly associated with 
+artificial intelligence technologies. AI Outputs are generated in response to User Inputs at a particular point 
+in time and may become inaccurate or outdated due to subsequent market developments, technological 
+changes or the availability of new information. Users should not assume that any previously generated AI 
+Output remains accurate unless independently verified. 
+ 
+13. No Investment Advice or Professional Services 
+The AI Services are provided solely as informational and assistive tools to facilitate your interaction with 
+the WazirX Platform. Nothing generated, suggested or communicated through the AI Services shall 
+constitute, or be construed as constituting, investment advice, financial advice, legal advice, tax advice, 
+accounting advice or any other professional advice or regulated service. 
+The AI Services are not intended to recommend, endorse or promote any particular digital asset, trading 
+strategy, investment opportunity or financial product. Any information relating to market trends, price 
+movements, technical indicators, portfolio performance or trading strategies is generated for informational 
+purposes only and should not be interpreted as a recommendation or solicitation or inducement to buy, sell, 
+hold or otherwise deal in any digital asset or financial instrument. 
+The AI Services do not assess your personal financial circumstances, investment objectives, risk appetite, 
+suitability or regulatory obligations. Accordingly, AI Outputs are not personalized recommendations and 
+should not be relied upon as the basis for making investment or trading decisions. You acknowledge that 
+any decision to purchase, sell, transfer or otherwise deal in any digital asset shall be made solely on the 
+basis of your own independent judgment and, where appropriate, advice obtained from suitably qualified 
+professional advisers. 
+Nothing contained in the AI Services shall create any fiduciary relationship, advisory relationship or 
+relationship of trust between you and WazirX. WazirX does not undertake to act in your best interests, 
+monitor the suitability of your transactions or provide ongoing investment support through the AI Services. 
+ 
+14. User Responsibilities 
+You acknowledge and agree that you remain solely responsible for your use of the AI Services and for all 
+decisions taken in reliance upon, or in connection with, any AI Output. The AI Services are intended to 
+assist you in accessing information more efficiently and do not diminish or transfer your responsibility for 
+evaluating information, assessing risk or making informed decisions. 
+You are responsible for reviewing and verifying the accuracy, completeness and relevance of all AI Outputs 
+before acting upon them. This includes independently reviewing any market information, portfolio analysis, 
+trading strategy, educational content or transaction prepared with the assistance of the AI Services. Where 
+the AI Services assist in preparing an order or transaction, you must carefully verify all transaction details, 
+including the relevant digital asset, quantity, price, order type, applicable fees, leverage and any other 
+material parameters before confirming the transaction. 
+You are further responsible for maintaining the confidentiality of your account credentials, protecting the 
+security of your devices, monitoring your account activity and ensuring that your use of the AI Services 
+complies with all applicable laws, regulations and contractual obligations. You acknowledge that your 
+reliance upon AI-generated information without independent verification is undertaken entirely at your own 
+risk. 
+ 
+15. Responsible and Acceptable Use 
+The AI Services are provided to enhance the legitimate use of the WazirX Platform and must be used 
+responsibly, lawfully and in accordance with this AI Policy, the Platform Documents and all applicable 
+laws. 
+You shall not use, or attempt to use, the AI Services in any manner that could interfere with the integrity, 
+security or proper functioning of the Platform or that could facilitate unlawful, fraudulent or abusive 
+conduct. Without limiting the generality of the foregoing, you shall not use the AI Services to manipulate 
+markets, facilitate financial crime, evade sanctions, anti-money laundering or know-your-customer 
+requirements, generate misleading or deceptive content, interfere with other users, exploit technical 
+vulnerabilities, circumvent platform controls, reverse engineer or extract underlying AI models, conduct 
+prompt injection or model extraction attacks, introduce malicious code or otherwise misuse the AI Services. 
+You shall not knowingly submit false, misleading, defamatory, unlawful or infringing content as User Input 
+or use the AI Services in a manner that infringes the intellectual property, privacy or other rights of any 
+person. 
+WazirX reserves the right to monitor the use of the AI Services for the purposes of maintaining platform 
+security, investigating suspected misuse, detecting fraudulent or unlawful activity, complying with 
+applicable law and enforcing the Platform Documents. Where WazirX reasonably believes that the AI 
+Services are being used in breach of this AI Policy or applicable law, WazirX may take such action as it 
+considers appropriate, including restricting or terminating access to the AI Services without prior notice. 
+ 
+16. Security and Integrity of the AI Services 
+WazirX implements commercially reasonable administrative, organizational and technical safeguards 
+designed to protect the confidentiality, integrity and availability of the AI Services and the information 
+processed in connection with them. Such safeguards may include authentication controls, access 
+management, encryption of sensitive information, activity logging, monitoring, anomaly detection, rate 
+limiting and other security measures considered appropriate having regard to the nature of the AI Services. 
+While WazirX continuously seeks to improve the resilience and security of the AI Services, no technology 
+platform or internet-based service can guarantee absolute security or uninterrupted availability. 
+Accordingly, WazirX does not represent or warrant that the AI Services will operate without interruption, 
+delay, security incidents, unauthorized access, data corruption or technical failures. 
+You are responsible for maintaining the security of your account credentials and devices used to access the 
+WazirX Platform. You should promptly notify WazirX of any actual or suspected unauthorized access to 
+your account or any security incident that may affect your use of the AI Services. 
+ 
+17. Compliance with Applicable Laws 
+The AI Services are operated in accordance with the legal and regulatory framework applicable to WazirX 
+and are intended to support lawful use of the WazirX Platform. Nothing contained in the AI Services shall 
+be interpreted as permitting or encouraging any activity that is prohibited under applicable law. 
+You remain solely responsible for ensuring that your access to and use of the AI Services complies with all 
+laws applicable to you, including laws relating to digital assets, taxation, sanctions, anti-money laundering, 
+consumer protection and data protection. Where the legal or regulatory status of digital assets differs across 
+jurisdictions, it is your responsibility to determine whether your use of the AI Services is lawful in the 
+jurisdiction from which you access the Platform. 
+WazirX reserves the right to monitor, restrict, suspend or discontinue the AI Services, or any part thereof, 
+where such action is reasonably necessary to comply with applicable law, lawful requests of governmental 
+authorities, regulatory directions, court orders or other legal obligations. WazirX may also suspend or 
+restrict access to the AI Services where it reasonably considers such action necessary to protect the integrity 
+of the Platform, its users or the broader digital asset ecosystem. 
+ 
+18. Experimental Features and Service Evolution 
+The AI Services are based on rapidly evolving technologies and may include features that are designated 
+as alpha, beta, preview, early access, pilot, experimental or by any similar description ("Experimental 
+Features"). Experimental Features are made available to enable users to evaluate new functionality, provide 
+feedback and assist WazirX in improving the AI Services prior to wider release. 
+By using any Experimental Feature, you acknowledge that such functionality may not operate as intended 
+and may be subject to reduced performance, inaccuracies, interruptions, defects, delays or other unexpected 
+behaviour. Experimental Features may be incomplete, may not contain all intended functionality and may 
+be modified, suspended or discontinued at any time, with or without prior notice. 
+Unless expressly stated otherwise, Experimental Features are provided on an "as available" basis solely for 
+evaluation and informational purposes. WazirX makes no representation or warranty that any Experimental 
+Feature will become generally available, continue to be supported, achieve any particular level of 
+performance or remain compatible with other products or services offered through the WazirX Platform. 
+WazirX reserves the right to introduce new AI capabilities, withdraw existing functionality, modify the 
+manner in which AI Services operate, alter user interfaces, introduce usage limits or eligibility criteria, 
+migrate to different underlying technologies or make any other changes that WazirX reasonably considers 
+necessary for commercial, operational, technological, security or regulatory reasons. Continued use of the 
+AI Services following any such change shall constitute acceptance of the AI Services as modified, subject 
+to any additional notices or consents required under applicable law. 
+ 
+19. Intellectual Property 
+All intellectual property rights, including copyrights, trademarks, patents, database rights, trade secrets, 
+know-how and other proprietary rights subsisting in or relating to the AI Services, including the software, 
+algorithms, models, prompts, workflows, interfaces, documentation, designs, visual elements and 
+underlying technology, are owned by or licensed to WazirX and are protected under applicable intellectual 
+property laws. 
+Subject to your compliance with this AI Policy and the Platform Documents, WazirX grants you a limited, 
+personal, non-exclusive, non-transferable and revocable license to access and use the AI Services solely for 
+your lawful personal or internal business use through the WazirX Platform. Except as expressly permitted 
+by applicable law or with WazirX's prior written consent, you shall not copy, reproduce, modify, distribute, 
+publish, sell, sublicense, reverse engineer, decompile, disassemble or otherwise exploit any part of the AI 
+Services or any underlying technology. 
+As between you and WazirX, you retain ownership of the information and content submitted by you as User 
+Input, subject to the rights granted by you under the Platform Documents to enable WazirX to process such 
+information for the purpose of providing, securing, improving and operating the AI Services. To the extent 
+permitted by applicable law, you grant WazirX a non-exclusive, worldwide, royalty-free license to use, 
+reproduce, process, transmit and display User Inputs solely to the extent reasonably necessary for the 
+operation, maintenance, security, improvement and lawful provision of the AI Services. 
+If you voluntarily provide WazirX with suggestions, comments, ideas, enhancement requests or other 
+feedback relating to the AI Services ("Feedback"), you acknowledge that such Feedback is provided 
+voluntarily and without expectation of compensation. You grant WazirX a perpetual, irrevocable, 
+worldwide, royalty-free, transferable and sublicensable right to use, modify, reproduce, incorporate and 
+otherwise exploit such Feedback for any lawful business purpose without restriction or obligation to you. 
+ 
+20. Suspension, Restriction and Termination 
+Without prejudice to any rights available under the Platform Documents or applicable law, WazirX may, 
+without any prior notice or intimation, at its sole discretion and without incurring any liability, suspend, 
+restrict, limit or terminate your access to all or any part of the AI Services without any cause or where 
+WazirX reasonably considers such action necessary to protect the security, integrity or lawful operation of 
+the WazirX Platform or to comply with legal or regulatory requirements. 
+Without limitation, WazirX may exercise the foregoing rights where it reasonably suspects that: (i) the AI 
+Services are being used in breach of this AI Policy or the Platform Documents; (ii) your use of the AI 
+Services poses a security, operational or regulatory risk; (iii) the AI Services are being used to facilitate 
+unlawful, fraudulent, abusive or manipulative conduct; (iv) continued access may adversely affect other 
+users or the stability of the Platform; or (v) suspension or restriction is otherwise required to comply with 
+applicable law, regulatory directions, court orders or lawful requests of governmental authorities. 
+Where reasonably practicable, WazirX may notify you of any suspension or restriction and, where 
+appropriate, provide an opportunity to remedy the relevant issue. However, nothing in this AI Policy shall 
+require WazirX to provide prior notice or intimation  where immediate action is reasonably necessary to 
+protect users, preserve evidence, maintain platform security or comply with legal or regulatory obligations. 
+The suspension, restriction or termination of the AI Services shall not affect any rights, obligations or 
+liabilities accrued prior to such suspension, restriction or termination, nor shall it affect WazirX's right to 
+retain information or records where required under applicable law or the Platform Documents. 
+21. Disclaimer of Warranties 
+The AI Services are provided on an "as is", “where is” "as available" and "with all faults" basis. While 
+WazirX endeavours to provide AI Services that are reliable, secure and useful, the AI Services are dependent 
+upon evolving technologies, third-party infrastructure, publicly available information, market data and 
+external service providers, all of which are subject to limitations beyond WazirX's reasonable control. 
+To the fullest extent permitted under applicable law, WazirX makes no representation or warranty, whether 
+express, implied, statutory or otherwise, regarding the AI Services or any AI Output. Without limitation, 
+WazirX does not warrant that the AI Services will be uninterrupted, error-free, secure, free from 
+vulnerabilities, continuously available or compatible with every device, platform or network environment. 
+Nor does WazirX warrant that AI Outputs will be accurate, complete, reliable, current, suitable for any 
+particular purpose or free from factual inaccuracies, omissions, hallucinations or other limitations 
+commonly associated with artificial intelligence technologies. 
+WazirX further disclaims any warranty that the AI Services will meet your individual requirements or 
+expectations, achieve any intended investment objective, improve trading performance, identify profitable 
+opportunities, minimize losses or otherwise produce any particular commercial or financial outcome. 
+Nothing contained in this AI Policy shall exclude or restrict any warranty or right that cannot lawfully be 
+excluded or restricted under applicable law. 
+ 
+22. Limitation of Liability 
+You acknowledge that the AI Services are intended solely as assistive technological tools and that all 
+decisions relating to trading, investment, portfolio management or the use of information generated by the 
+AI Services remain your sole responsibility. 
+To the fullest extent permitted by applicable law, WazirX, its affiliates, directors, officers, employees, 
+agents, licensors and service providers shall not be liable for any direct, indirect, incidental, special, 
+consequential, exemplary or punitive loss or damage arising out of or in connection with your access to or 
+use of the AI Services, including any loss arising from reliance upon AI Outputs, inaccuracies or omissions 
+in AI-generated content, delays, interruptions, technical failures, market movements, blockchain forks, 
+protocol upgrades, network congestion, oracle failures, exchange outages, liquidity shortages, pricing 
+anomalies or failures of third-party market data providers, trading decisions, missed opportunities, loss of 
+profits, loss of revenue, loss of business, loss of goodwill, loss of data or any other commercial or economic 
+loss. 
+Without limiting the foregoing, WazirX shall not be liable for any loss arising from: (i) the use of inaccurate, 
+incomplete or outdated information by the AI Services; (ii) any act or omission of a Third-Party AI Provider 
+or other third-party service provider; (iii) delays or failures affecting blockchain networks, market data 
+providers or communication networks; (iv) unauthorized access to your account arising from your failure 
+to maintain appropriate security; (v) your failure to independently verify AI Outputs prior to acting upon 
+them; or (vi) any automated strategy or AI-assisted trading functionality configured or authorised by you. 
+ 
+23. Indemnity 
+You agree to indemnify, defend and hold harmless WazirX, its affiliates, directors, officers, employees, 
+agents, licensors and service providers from and against any losses, liabilities, damages, claims, actions, 
+proceedings, penalties, fines, costs and expenses (including reasonable legal fees) arising out of or relating 
+to: (a) your breach of this AI Policy or the Platform Documents; (b) your misuse of the AI Services; (c) 
+your violation of any applicable law or the rights of any third party; (d) any User Input submitted by you; 
+(e) your reliance upon or use of AI Outputs in violation of this AI Policy; or (f) any negligent, fraudulent or 
+unlawful act or omission by you in connection with the AI Services. 
+The obligations contained in this Clause shall survive the suspension, restriction or termination of your 
+access to the AI Services. 
+ 
+24. Changes to the AI Services and this AI Policy 
+Artificial intelligence technologies evolve rapidly, and WazirX expects the AI Services to continue 
+developing over time. Accordingly, WazirX reserves the right to modify, enhance, replace, suspend or 
+discontinue any AI Service, introduce new functionality, revise eligibility requirements, implement 
+additional safeguards or otherwise change the manner in which the AI Services operate where reasonably 
+necessary for operational, technological, commercial, security or regulatory reasons. 
+WazirX may also amend this AI Policy from time to time to reflect changes in applicable law, regulatory 
+guidance, technological developments, industry standards or the AI Services themselves. Where required 
+by applicable law or where WazirX considers a change to be material, reasonable notice of such 
+amendments shall be provided through the WazirX Platform or by such other means as WazirX considers 
+appropriate. 
+Your continued access to or use of the AI Services following the effective date of any amendment shall 
+constitute your acceptance of the revised AI Policy, unless applicable law requires your express consent. 
+ 
+25. User Consent and Acknowledgements 
+By enabling or using the AI Services, you expressly acknowledge and agree that: 
+(a) you have read and understood this AI Policy and agree to be bound by its terms; 
+(b) you understand that the AI Services utilize artificial intelligence technologies to generate responses and 
+that such responses are produced through automated systems without human review; 
+(c) AI Outputs may be inaccurate, incomplete, inconsistent, outdated or otherwise unsuitable for your 
+particular circumstances and should not be relied upon as the sole basis for making any financial, trading 
+or investment decision; 
+(d) you remain solely responsible for evaluating all AI Outputs, conducting your own research, exercising 
+independent judgment and verifying all information before acting upon it; 
+(e) WazirX AI is intended to assist you in using the WazirX Platform and is not a substitute for your own 
+assessment or professional advice; 
+(f) all transactions executed through your WazirX account are deemed to have been authorised by you unless 
+otherwise determined in accordance with the Platform Documents, irrespective of whether such transaction 
+was prepared or facilitated with the assistance of the AI Services; 
+(g) the use of the AI Services is voluntary and you may discontinue using them at any time; and 
+(h) your continued use of the AI Services following any update to this AI Policy or the AI Services shall 
+constitute acceptance of such changes, unless applicable law requires your express consent. 
+ 
+26. Reservation of Rights 
+Nothing contained in this AI Policy shall be construed as limiting WazirX's rights under the Platform 
+Documents or applicable law. 
+WazirX expressly reserves all rights not expressly granted under this AI Policy, including the right to 
+develop, modify, enhance, suspend, restrict or discontinue the AI Services or any part thereof; determine 
+eligibility criteria for access to the AI Services; impose reasonable usage limits or technical restrictions; 
+investigate suspected misuse; implement safeguards to address legal, operational or security risks; and take 
+such action as WazirX reasonably considers necessary to protect its users, the Platform or its legitimate 
+business interests. 
+The failure or delay by WazirX to exercise any right or remedy under this AI Policy shall not constitute a 
+waiver of that right or remedy, nor shall any partial exercise of any right preclude any further exercise of 
+that or any other right available to WazirX. 
+ 
+27. Governing Law and Dispute Resolution 
+This AI Policy shall be governed by and construed in accordance with the laws governing the WazirX Terms 
+of Use. Any dispute arising out of or in connection with the AI Services or this AI Policy shall be resolved 
+in accordance with the dispute resolution mechanism set out in the WazirX Terms of Use, which is 
+incorporated herein by reference as though set out in full. 

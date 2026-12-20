@@ -1,0 +1,21 @@
+﻿exchange,document_type,archived_path,source_url,capture_date,status
+CoinDCX,Terms of Use,data/layer1_docs/coindcx_terms.txt; data/layer1_docs/pdfs/coindcx_terms.pdf,https://coindcx.s3.amazonaws.com/static/documents/terms-of-use.pdf,2026-12-20 (re-captured S3 PDF),Complete PDF & text
+CoinDCX,Privacy Policy & Compendium,data/layer1_docs/coindcx_privacy.txt; data/layer1_docs/pdfs/coindcx_privacy.pdf,https://coindcx.s3.amazonaws.com/static/documents/privacy-policy.pdf,2026-12-20 (re-captured S3 PDF),Complete PDF & text
+CoinDCX,Risk Disclosure,data/layer1_docs/coindcx_risk_disclosure.txt; data/layer1_docs/pdfs/coindcx_risk_disclosure.pdf,https://coindcx.s3.amazonaws.com/static/documents/risk-disclosure.pdf,2026-12-20 (captured S3 PDF),Complete PDF & text
+CoinDCX,Security Page,data/layer1_docs/coindcx_security.txt,https://coindcx.com/security/,2026-12-06,Complete text
+WazirX,User Agreement / Terms of Use,data/layer1_docs/wazirx_terms.txt; data/layer1_docs/pdfs/wazirx_terms.pdf,https://s3.ap-south-1.amazonaws.com/wrx-assets/WazirXUserAgreement.pdf?v1,2026-12-20 (re-captured S3 PDF),Complete PDF & text (47 pages)
+WazirX,Privacy Policy v2.0,data/layer1_docs/wazirx_privacy.txt; data/layer1_docs/pdfs/wazirx_privacy.pdf,https://s3.ap-south-1.amazonaws.com/wrx-assets/privacy-policy/privacy-policy-v2.pdf,2026-12-20 (captured S3 PDF),Complete PDF & text (14 pages)
+WazirX,Security Page (Guardians of Trust),data/layer1_docs/wazirx_security.txt,https://wazirx.com/guardians-of-trust,2026-12-20,Complete rendered text
+WazirX,Bug Bounty Support Article,data/layer1_docs/wazirx_bug_bounty.txt,https://support.wazirx.com/hc/en-us/articles/360002288734-Do-you-have-a-Bug-Bounty-program,2026-12-20,Complete rendered text
+ZebPay,Legal & Privacy Policy,data/layer1_docs/zebpay_legal.txt,https://zebpay.com/legal-privacy,2026-12-06,Complete text
+ZebPay,Security Page,data/layer1_docs/zebpay_security.txt,https://zebpay.com/in/features/security,2026-12-06,Complete text
+Unocoin,Live Website Capture,(none archived locally),https://www.unocoin.com/,2026-12-06 baseline (re-check blocked 2026-12-20),HTTP 403 Cloudflare anti-bot challenge; baseline ex-ante coding retained (ORD-30 set to 0)
+CoinSwitch,Terms of Use,data/layer1_docs/coinswitch_terms.txt,https://coinswitch.co/terms-of-use,2026-12-20 (rendered SPA),Complete rendered text
+CoinSwitch,Privacy Policy,data/layer1_docs/coinswitch_privacy.txt,https://coinswitch.co/bc/privacy-policy,2026-12-06,Complete text
+CoinSwitch,KYC-AML Policy,data/layer1_docs/coinswitch_aml_policy.txt,https://coinswitch.co/aml-policy,2026-12-20 (rendered SPA),Complete rendered text
+CoinSwitch,Trading Policy,data/layer1_docs/coinswitch_trading_policy.txt,https://coinswitch.co/trading-policy,2026-12-20 (rendered SPA),Complete rendered text
+CoinSwitch,Security Page,data/layer1_docs/coinswitch_security.txt,https://coinswitch.co/security,2026-12-06,HTTP 404 (no dedicated security page)
+Mudrex,Terms & Conditions,data/layer1_docs/mudrex_terms.txt,https://mudrex.com/terms,2026-12-06,Complete text
+Mudrex,Security Page,data/layer1_docs/mudrex_security.txt,https://mudrex.com/security,2026-12-20,Complete text
+Delta Exchange India,Terms of Use,data/layer1_docs/delta_terms.txt,https://www.delta.exchange/terms-of-use,2026-12-06,Complete text
+Delta Exchange India,Privacy Policy,data/layer1_docs/delta_privacy.txt,https://www.delta.exchange/privacy-policy,2026-12-06,Complete text

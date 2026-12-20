@@ -61,13 +61,13 @@ def test_seed_and_analytics_metrics(db_session):
     overview = compute_portfolio_analytics(db_session)
     assert overview["sample_size_exchanges"] == 7
     assert overview["total_incidents"] == 11
-    assert overview["mean_S_comp"] == pytest.approx(52.77, abs=0.1)
+    assert overview["mean_S_comp"] == pytest.approx(51.43, abs=0.1)
     assert overview["mean_S_resil"] == pytest.approx(75.89, abs=0.1)
-    assert overview["mean_Delta_CG_Scalar"] == pytest.approx(0.2967, abs=0.005)
-    assert overview["mean_Delta_CG_L2"] == pytest.approx(0.4835, abs=0.005)
-    assert overview["M_audit"] == pytest.approx(0.8035, abs=0.005)
-    assert overview["FCR"]["fcr_exact"] == pytest.approx(1.6667, abs=0.01)
-    assert overview["FCR"]["fcr_smoothed"] == pytest.approx(1.4286, abs=0.01)
+    assert overview["mean_Delta_CG_Scalar"] == pytest.approx(0.3035, abs=0.005)
+    assert overview["mean_Delta_CG_L2"] == pytest.approx(0.4913, abs=0.005)
+    assert overview["M_audit"] == pytest.approx(0.6620, abs=0.005)
+    assert overview["FCR"]["fcr_exact"] == pytest.approx(2.5000, abs=0.01)
+    assert overview["FCR"]["fcr_smoothed"] == pytest.approx(2.0000, abs=0.01)
     assert overview["roc"]["grounded_auc"] > overview["roc"]["paper_auc"]
 
 
