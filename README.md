@@ -69,3 +69,11 @@ curl.exe -X POST http://127.0.0.1:8000/api/layer2/scan-cbom -H "Content-Type: ap
 # 4. Tier 2 ZKP simulation & verification (8-year legacy backup key failure)
 curl.exe -X POST "http://127.0.0.1:8000/api/zkp/simulate?auto_verify=true" -H "Content-Type: application/json" -d "{\"exchange_slug\":\"unocoin\",\"max_key_age_days\":2920,\"cold_storage_pct\":88.0}"
 ```
+
+## Supplemental Research Audit Deliverables
+- `deliverables/archive_completeness.csv` and `deliverables/archive_completeness.md` — document-level archive inventory, including capture gaps and pillar relevance.
+- `deliverables/liability_force_majeure_evidence.csv` — liability and force-majeure spot-check quotes and coding.
+- `deliverables/incident_deduction_rationale.csv` — incident-by-incident pillar deduction rationales.
+- `deliverables/data_provenance_coding_reliability.md` — audit caveats, score reconciliation warning, suggested reliability protocol, paper-ready provenance paragraph, and remaining manual work.
+
+These supplements flag missing primary evidence and an `ORD-37` source-text/score reconciliation issue; they do not silently alter the existing exchange scores.
