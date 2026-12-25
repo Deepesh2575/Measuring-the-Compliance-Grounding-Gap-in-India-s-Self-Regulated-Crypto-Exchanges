@@ -453,6 +453,97 @@ INCIDENTS = [
     },
 ]
 
+INCIDENT_TRACEABILITY = {
+    "INC-01": {
+        "affected_system_or_wallet_function": "Safe multisig signing interface and Liminal custody (as described in primary_vector)",
+        "blockchain_network": "Not specified in incident ledger",
+        "public_forensic_artifact": "No transaction hash, address, block reference, or explorer URL recorded – needs manual collection",
+        "source_urls": "Data not present – needs manual collection",
+        "source_capture_date": "Data not present – needs manual collection",
+        "evidence_modality": "Official post-mortem and secondary reporting named; transaction-level artifact not listed",
+    },
+    "INC-02": {
+        "affected_system_or_wallet_function": "Employee endpoint and internal liquidity hot-wallet key (as described in primary_vector)",
+        "blockchain_network": "Not specified in incident ledger",
+        "public_forensic_artifact": "On-chain alerts are named, but no transaction hash, address, block reference, or explorer URL is recorded – needs manual collection",
+        "source_urls": "Data not present – needs manual collection",
+        "source_capture_date": "Data not present – needs manual collection",
+        "evidence_modality": "Official statements, secondary reporting, and on-chain alerts are named; source-level artifacts are not linked",
+    },
+    "INC-03": {
+        "affected_system_or_wallet_function": "Deprecated TRON deposit addresses and automated wallet-sweeping service (as described in primary_vector and secondary_enabling_factors)",
+        "blockchain_network": "TRON (named in primary_vector)",
+        "public_forensic_artifact": "On-chain alerts are mentioned, but no transaction hash, address, block reference, or explorer URL is recorded – needs manual collection",
+        "source_urls": "Data not present – needs manual collection",
+        "source_capture_date": "Data not present – needs manual collection",
+        "evidence_modality": "Official clarification and secondary reporting named; on-chain alerts mentioned but not linked",
+    },
+    "INC-04": {
+        "affected_system_or_wallet_function": "Upstream liquidity dependency and CoinDCX futures trading (as described in primary_vector and disclosure_behavior)",
+        "blockchain_network": "Not specified in incident ledger",
+        "public_forensic_artifact": "No blockchain transaction artifact is listed; this is recorded as a liquidity/service disruption",
+        "source_urls": "Data not present – needs manual collection",
+        "source_capture_date": "Data not present – needs manual collection",
+        "evidence_modality": "Market advisory and secondary reporting named; no chain-level artifact listed",
+    },
+    "INC-05": {
+        "affected_system_or_wallet_function": "Plotline in-app messaging SaaS integration and customer PII (as described in primary_vector and secondary_enabling_factors)",
+        "blockchain_network": "Not applicable to the described SaaS/data event; no blockchain network stated",
+        "public_forensic_artifact": "No blockchain transaction artifact is listed; this is recorded as a vendor data event",
+        "source_urls": "Data not present – needs manual collection",
+        "source_capture_date": "Data not present – needs manual collection",
+        "evidence_modality": "Vendor/user notices and secondary reporting named; no chain-level artifact listed",
+    },
+    "INC-06": {
+        "affected_system_or_wallet_function": "MoEngage cloud marketing infrastructure, provider credentials, and vendor data sync (as described in primary_vector and secondary_enabling_factors)",
+        "blockchain_network": "Not applicable to the described SaaS/data event; no blockchain network stated",
+        "public_forensic_artifact": "No blockchain transaction artifact is listed; this is recorded as a vendor data event",
+        "source_urls": "Data not present – needs manual collection",
+        "source_capture_date": "Data not present – needs manual collection",
+        "evidence_modality": "User notice and secondary reporting named; no chain-level artifact listed",
+    },
+    "INC-07": {
+        "affected_system_or_wallet_function": "MoEngage cloud marketing infrastructure, provider credentials, and vendor data sync (as described in primary_vector and secondary_enabling_factors)",
+        "blockchain_network": "Not applicable to the described SaaS/data event; no blockchain network stated",
+        "public_forensic_artifact": "No blockchain transaction artifact is listed; this is recorded as a vendor data event",
+        "source_urls": "Data not present – needs manual collection",
+        "source_capture_date": "Data not present – needs manual collection",
+        "evidence_modality": "User notice and secondary reporting named; no chain-level artifact listed",
+    },
+    "INC-08": {
+        "affected_system_or_wallet_function": "Exchange server, legacy paper backup key, and 2-of-3 BitGo multisig (as described in primary_vector)",
+        "blockchain_network": "Not specified in incident ledger",
+        "public_forensic_artifact": "No transaction hash, address, block reference, or explorer URL recorded – needs manual collection",
+        "source_urls": "Data not present – needs manual collection",
+        "source_capture_date": "Data not present – needs manual collection",
+        "evidence_modality": "Official updates and secondary reporting named; no chain-level artifact listed",
+    },
+    "INC-09": {
+        "affected_system_or_wallet_function": "Regulatory search; no technical system compromise is specified in the incident ledger",
+        "blockchain_network": "Not applicable to the described regulatory search; no chain failure stated",
+        "public_forensic_artifact": "No blockchain forensic artifact is listed for this regulatory event",
+        "source_urls": "Data not present – needs manual collection",
+        "source_capture_date": "Data not present – needs manual collection",
+        "evidence_modality": "Official regulatory release and secondary reporting named; this is not recorded as a cyber compromise",
+    },
+    "INC-10": {
+        "affected_system_or_wallet_function": "Regulatory search; no technical system compromise is specified in the incident ledger",
+        "blockchain_network": "Not applicable to the described regulatory search; no chain failure stated",
+        "public_forensic_artifact": "No blockchain forensic artifact is listed for this regulatory event",
+        "source_urls": "Data not present – needs manual collection",
+        "source_capture_date": "Data not present – needs manual collection",
+        "evidence_modality": "Official regulatory release and secondary reporting named; this is not recorded as a cyber compromise",
+    },
+    "INC-11": {
+        "affected_system_or_wallet_function": "Regulatory search; no technical system compromise is specified in the incident ledger",
+        "blockchain_network": "Not applicable to the described regulatory search; no chain failure stated",
+        "public_forensic_artifact": "No blockchain forensic artifact is listed for this regulatory event",
+        "source_urls": "Data not present – needs manual collection",
+        "source_capture_date": "Data not present – needs manual collection",
+        "evidence_modality": "Official regulatory release and secondary reporting named; this is not recorded as a cyber compromise",
+    },
+}
+
 # ---------------------------------------------------------------------------
 # 4. YAVAS & BROMME (2026) 25 BCMS CONTROLS + INDIAN INCIDENT MAPPING
 # Exact control IDs, domains, and descriptions from arXiv:2605.18484v1 Table 2 & Sec 5.2
@@ -576,7 +667,8 @@ def build_csvs():
     df_l1 = pd.DataFrame(rows)
     df_l1.to_csv(os.path.join(DATA_DIR, "layer1_exchange_scores.csv"), index=False, encoding="utf-8-sig")
 
-    df_l2 = pd.DataFrame(INCIDENTS)
+    traceability_rows = [INCIDENT_TRACEABILITY[incident["incident_id"]] for incident in INCIDENTS]
+    df_l2 = pd.concat([pd.DataFrame(INCIDENTS), pd.DataFrame(traceability_rows)], axis=1)
     df_l2.to_csv(os.path.join(DATA_DIR, "layer2_incidents_2024_2026.csv"), index=False, encoding="utf-8-sig")
 
     bcms_rows = []

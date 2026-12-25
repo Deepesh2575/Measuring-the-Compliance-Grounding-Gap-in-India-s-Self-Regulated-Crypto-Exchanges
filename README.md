@@ -10,7 +10,7 @@ Empirical audit of 7 major INR-dealing centralized cryptocurrency exchanges (**C
 - `data/layer1_source_manifest.csv` — Complete provenance manifest of archived URLs, capture dates, and status (noting Cloudflare HTTP 403 gating on `unocoin.com`).
 - `data/ordekian_85_criteria.csv` — Master 85-criterion rubric mapped to Indian statutory/self-regulatory equivalents.
 - `data/layer1_exchange_scores.csv` — 4-state (`✓`, `(✓)`, `(✗)`, `✗`) and binary alignment coding across all 7 exchanges $\times$ 85 criteria.
-- `data/layer2_incidents_2024_2026.csv` — Cross-verified 2024–2026 Indian exchange custody, vendor, liquidity, and FEMA enforcement incidents.
+- `data/layer2_incidents_2024_2026.csv` — 11 curated 2024–2026 Indian exchange custody, vendor, liquidity, and FEMA enforcement incidents, including explicit fields for affected systems, networks, forensic artifacts, direct URLs, capture dates, and evidence modality (unknown traceability data are marked for manual collection).
 - `data/bcms_25_controls_mapping.csv` — Primary/secondary relevance mapping of all 25 BCMS controls across the 11 verified incidents.
 - `analysis/build_corpus_and_workbook.py` — Generates the structured CSVs and formula-linked Excel coding workbook (including `Layer1_Source_Provenance` and `InterRater_20_Sample` sheets).
 - `analysis/verify_layer1_evidence.py` — Extracts verbatim quote & line-number evidence into `deliverables/layer1_evidence_audit.csv`.
@@ -77,3 +77,5 @@ curl.exe -X POST "http://127.0.0.1:8000/api/zkp/simulate?auto_verify=true" -H "C
 - `deliverables/data_provenance_coding_reliability.md` — audit caveats, score reconciliation warning, suggested reliability protocol, paper-ready provenance paragraph, and remaining manual work.
 
 These supplements flag missing primary evidence and an `ORD-37` source-text/score reconciliation issue; they do not silently alter the existing exchange scores.
+
+The manuscript also includes a blockchain-specific cybersecurity subsection distinguishing custody/key lifecycle and off-chain/vendor events from liquidity disruptions and regulatory searches. The incident ledger does not yet contain transaction-level forensic artifacts for independent on-chain analysis.
