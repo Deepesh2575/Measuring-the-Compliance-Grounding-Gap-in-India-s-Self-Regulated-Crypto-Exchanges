@@ -6,6 +6,7 @@ import argparse
 import io
 import logging
 import re
+import sys
 from dataclasses import asdict, dataclass
 from datetime import datetime, timezone
 from pathlib import Path
@@ -20,9 +21,12 @@ from pypdf.errors import PdfReadError
 from requests import Response
 from requests.exceptions import RequestException
 
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
 from app.config import EXCHANGE_META
 
-ROOT = Path(__file__).resolve().parents[1]
 MANIFEST_PATH = ROOT / "data" / "layer1_source_manifest.csv"
 DEFAULT_OUTPUT_DIR = ROOT / "data" / "layer1_docs" / "current_fetches"
 TARGET_EXCHANGES = {"CoinDCX", "WazirX", "CoinSwitch", "Unocoin"}
