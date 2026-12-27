@@ -86,9 +86,17 @@ def test_liability_attributability_override(db_session):
     assert by_slug["coinswitch"]["safe_harbor_active"] is True
 
 
-def test_cbom_cyclonedx_16_schema_and_sunset():
+def test_cbom_cyclonedx_16_schema_and_sunset(monkeypatch: pytest.MonkeyPatch):
+    import app.scanners.cbom_scanner as cbom_module
+
+    def _offline_socket(*args, **kwargs):
+        raise OSError("Simulated offline network for deterministic CBOM fallback test")
+
+    monkeypatch.setattr(cbom_module.socket, "create_connection", _offline_socket)
+
     res_legacy = scan_endpoint_cbom("api.unocoin.com", allow_simulated_fallback=True, timeout=0.01)
     jsonschema.validate(instance=res_legacy["cbom"], schema=CYCLONEDX_16_CBOM_SCHEMA)
+    assert res_legacy["scan_mode"] == "simulated_fallback"
     assert res_legacy["cbom"]["bomFormat"] == "CycloneDX"
     assert res_legacy["cbom"]["specVersion"] == "1.6"
     assert res_legacy["tls_deprecated"] is True
@@ -97,6 +105,7 @@ def test_cbom_cyclonedx_16_schema_and_sunset():
 
     res_pqc = scan_endpoint_cbom("api-trading.coinswitch.co", allow_simulated_fallback=True, timeout=0.01)
     jsonschema.validate(instance=res_pqc["cbom"], schema=CYCLONEDX_16_CBOM_SCHEMA)
+    assert res_pqc["scan_mode"] == "simulated_fallback"
     assert res_pqc["tls_deprecated"] is False
     assert res_pqc["quantum_vulnerable"] is False
     assert res_pqc["safe_harbor_revoked"] is False
