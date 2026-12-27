@@ -14,7 +14,10 @@ wallet pooling, unilateral freezes) and outputs normalized S_comp (0-100).
 from __future__ import annotations
 
 import re
+import socket
+import ipaddress
 from typing import Any, Dict, List, Optional, Tuple
+from urllib.parse import urljoin, urlsplit
 
 import numpy as np
 import requests
@@ -23,6 +26,10 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
 from app.config import PILLARS
+import logging
+
+logger = logging.getLogger(__name__)
+MAX_POLICY_RESPONSE_BYTES = 2_000_000
 
 # Regex patterns per criterion ID (matched case-insensitively on policy text)
 CRITERION_PATTERNS: Dict[str, List[str]] = {
@@ -126,20 +133,194 @@ RED_FLAG_DESCRIPTIONS: Dict[str, Tuple[str, str]] = {
 }
 
 
+def _validate_public_policy_url(url: str) -> None:
+    """Reject non-HTTP and locally routed URLs before a policy fetch."""
+    parsed = urlsplit(url)
+    host = parsed.hostname
+    if parsed.scheme not in {"http", "https"} or not host or parsed.username or parsed.password:
+        raise ValueError("Policy URL must be an HTTP(S) URL without embedded credentials.")
+    if host.casefold() == "localhost" or host.casefold().endswith((".localhost", ".local", ".internal")):
+        raise ValueError("Policy URL must resolve to a public host.")
+    try:
+        address = ipaddress.ip_address(host)
+    except ValueError:
+        try:
+            addresses = {
+                ipaddress.ip_address(item[4][0])
+                for item in socket.getaddrinfo(host, parsed.port or (443 if parsed.scheme == "https" else 80))
+            }
+        except OSError as exc:
+            raise ValueError("Policy URL host could not be resolved safely.") from exc
+        if not addresses:
+            raise ValueError("Policy URL host did not resolve to an address.")
+        if addresses and any(not address.is_global for address in addresses):
+            raise ValueError("Policy URL must resolve only to public IP addresses.")
+    else:
+        if not address.is_global:
+            raise ValueError("Policy URL must resolve only to public IP addresses.")
+
+
 def fetch_policy_text_from_url(url: str, timeout: float = 8.0) -> str:
-    """Download and extract clean visible text from a public T&C or security page."""
-    resp = requests.get(
-        url,
-        timeout=timeout,
-        headers={"User-Agent": "CryptoGuard-Policy-Analyzer/1.0"},
-    )
-    resp.raise_for_status()
-    soup = BeautifulSoup(resp.text, "html.parser")
+    """Download visible text from a public policy page with validated redirects."""
+    current_url = url
+    for _ in range(6):
+        _validate_public_policy_url(current_url)
+        resp = requests.get(
+            current_url,
+            timeout=timeout,
+            headers={"User-Agent": "CryptoGuard-Policy-Analyzer/1.0"},
+            allow_redirects=False,
+            stream=True,
+        )
+        if resp.is_redirect:
+            destination = resp.headers.get("Location")
+            resp.close()
+            if not destination:
+                raise requests.RequestException("Redirect response omitted its Location header.")
+            current_url = urljoin(current_url, destination)
+            continue
+        try:
+            resp.raise_for_status()
+            chunks: list[bytes] = []
+            total_bytes = 0
+            for chunk in resp.iter_content(chunk_size=64 * 1024):
+                total_bytes += len(chunk)
+                if total_bytes > MAX_POLICY_RESPONSE_BYTES:
+                    raise ValueError("Policy URL response exceeds the 2 MB limit.")
+                chunks.append(chunk)
+            page_text = b"".join(chunks).decode(
+                resp.encoding or "utf-8", errors="replace"
+            )
+            soup = BeautifulSoup(page_text, "html.parser")
+        finally:
+            resp.close()
+        break
+    else:
+        raise requests.TooManyRedirects("Policy URL exceeded the redirect limit.")
     for tag in soup(["script", "style", "noscript", "svg"]):
         tag.decompose()
     text = soup.get_text(separator="\n")
     lines = [ln.strip() for ln in text.splitlines() if ln.strip()]
     return "\n".join(lines)
+
+
+def _sentence_spans(text: str) -> list[tuple[int, int]]:
+    """Find approximate sentence and clause spans without altering source offsets."""
+    spans: list[tuple[int, int]] = []
+    start = 0
+    for match in re.finditer(r"[.!?](?:[\"')\]]*)?(?:\s+|$)|\n+", text):
+        end = match.end()
+        if text[start:end].strip():
+            spans.append((start, end))
+        start = end
+    if text[start:].strip():
+        spans.append((start, len(text)))
+    return spans
+
+
+def _quote_bounds(text: str, start: int, end: int) -> tuple[int, int]:
+    """Return bounded sentence context enclosing an exact regex match."""
+    left_boundary = max(
+        text.rfind("\n", 0, start),
+        text.rfind(".", 0, start),
+        text.rfind("!", 0, start),
+        text.rfind("?", 0, start),
+    )
+    right_candidates = [
+        position
+        for marker in ("\n", ".", "!", "?")
+        if (position := text.find(marker, end)) >= 0
+    ]
+    left = left_boundary + 1
+    right = min(right_candidates) + 1 if right_candidates else len(text)
+    if right - left > 1600:
+        left = max(left, start - 500)
+        right = min(right, max(end + 500, left + 1000))
+    while left < right and text[left].isspace():
+        left += 1
+    while right > left and text[right - 1].isspace():
+        right -= 1
+    return left, right
+
+
+def extract_liability_clauses(
+    text: str, criteria_rows: List[Dict[str, Any]]
+) -> List[Dict[str, Any]]:
+    """Extract evidence spans for the eleven Exchange Liability criteria ORD-33..43."""
+    clean_text = text or ""
+    criteria_by_id = {
+        str(criterion["id"]): criterion
+        for criterion in criteria_rows
+        if str(criterion["id"]) in {f"ORD-{number:02d}" for number in range(33, 44)}
+    }
+    sentence_spans = _sentence_spans(clean_text)
+    liability_ids = [f"ORD-{number:02d}" for number in range(33, 44)]
+    fallback_criteria = [
+        criteria_by_id.get(
+            criterion_id,
+            {
+                "id": criterion_id,
+                "criterion_name": criterion_id,
+                "sub_category": "Exchange Liability",
+                "indian_regulatory_mapping": "",
+            },
+        )
+        for criterion_id in liability_ids
+    ]
+    semantic_matches: dict[str, tuple[int, int] | None] = {
+        criterion_id: None for criterion_id in liability_ids
+    }
+    if sentence_spans:
+        sentences = [clean_text[start:end] for start, end in sentence_spans]
+        criterion_documents = [
+            f"{item['criterion_name']} {item.get('sub_category', '')} "
+            f"{item.get('indian_regulatory_mapping', '')}"
+            for item in fallback_criteria
+        ]
+        try:
+            vectorizer = TfidfVectorizer(stop_words="english", ngram_range=(1, 2))
+            matrix = vectorizer.fit_transform(criterion_documents + sentences)
+            similarities = cosine_similarity(
+                matrix[: len(liability_ids)], matrix[len(liability_ids) :]
+            )
+            for index, criterion_id in enumerate(liability_ids):
+                sentence_index = int(np.argmax(similarities[index]))
+                if float(similarities[index, sentence_index]) >= 0.30:
+                    semantic_matches[criterion_id] = sentence_spans[sentence_index]
+        except ValueError:
+            logger.debug("TF-IDF fallback had no usable terms for liability extraction.")
+
+    extracted: list[Dict[str, Any]] = []
+    for criterion_id in liability_ids:
+        criterion = criteria_by_id.get(criterion_id, {})
+        regex_match: re.Match[str] | None = None
+        for pattern in CRITERION_PATTERNS.get(criterion_id, []):
+            match = re.search(pattern, clean_text, flags=re.IGNORECASE | re.DOTALL)
+            if match:
+                regex_match = match
+                break
+        if regex_match:
+            start, end = _quote_bounds(clean_text, regex_match.start(), regex_match.end())
+            method = "regex"
+        elif semantic_matches[criterion_id] is not None:
+            start, end = semantic_matches[criterion_id] or (0, 0)
+            method = "nlp_tfidf"
+        else:
+            start, end = 0, 0
+            method = "not_found"
+        excerpt = clean_text[start:end] if method != "not_found" else ""
+        extracted.append(
+            {
+                "criterion_id": criterion_id,
+                "criterion_name": criterion.get("criterion_name", criterion_id),
+                "clause_type": "force_majeure" if criterion_id == "ORD-37" else "liability",
+                "matched": method != "not_found",
+                "detection_method": method,
+                "quote": excerpt,
+                "span": {"start": start, "end": end} if excerpt else None,
+            }
+        )
+    return extracted
 
 
 def _find_matching_excerpt(text: str, patterns: List[str]) -> Optional[str]:
@@ -279,5 +460,6 @@ def analyze_policy_text(
             "P4": pillar_scores[PILLARS[3]],
         },
         "red_flags": red_flags,
+        "liability_clauses": extract_liability_clauses(clean_text, criteria_rows),
         "criteria_results": results,
     }

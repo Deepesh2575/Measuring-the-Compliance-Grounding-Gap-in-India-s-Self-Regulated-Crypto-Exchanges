@@ -12,19 +12,21 @@ Implements:
 """
 
 import json
-import os
+import logging
+from pathlib import Path
+from typing import Any
+
 import numpy as np
 import pandas as pd
 from scipy import stats
 import matplotlib.pyplot as plt
 import matplotlib.patches as mpatches
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DATA_DIR = os.path.join(ROOT, "data")
-DELIV_DIR = os.path.join(ROOT, "deliverables")
-FIG_DIR = os.path.join(ROOT, "figures")
-os.makedirs(DELIV_DIR, exist_ok=True)
-os.makedirs(FIG_DIR, exist_ok=True)
+ROOT = Path(__file__).resolve().parents[1]
+DATA_DIR = ROOT / "data"
+DELIV_DIR = ROOT / "deliverables"
+FIG_DIR = ROOT / "figures"
+logger = logging.getLogger(__name__)
 
 EXCHANGES = [
     "CoinDCX",
@@ -60,7 +62,9 @@ def binary_entropy(p: np.ndarray) -> float:
     return float(-np.sum(probs * np.log2(probs)))
 
 
-def conditional_entropy_and_mi(s_vec: np.ndarray, c_vec: np.ndarray):
+def conditional_entropy_and_mi(
+    s_vec: np.ndarray, c_vec: np.ndarray
+) -> tuple[float, float, float, float]:
     """
     Compute H(S), H(S|C), I(S;C), and Audit Masking Index M_audit = H(S|C) / H(S).
     Returns (H_S, H_S_given_C, I_SC, M_audit).
@@ -79,7 +83,9 @@ def conditional_entropy_and_mi(s_vec: np.ndarray, c_vec: np.ndarray):
     return float(h_s), float(h_s_given_c), float(i_sc), float(m_audit)
 
 
-def compute_fcr(s_vuln_mask: np.ndarray, c_high_mask: np.ndarray):
+def compute_fcr(
+    s_vuln_mask: np.ndarray, c_high_mask: np.ndarray
+) -> dict[str, float | None]:
     """
     False Confidence Ratio:
       FCR = P(C=1 | s in S_vuln) / P(C=1 | s in S_resil)
@@ -106,11 +112,14 @@ def compute_fcr(s_vuln_mask: np.ndarray, c_high_mask: np.ndarray):
     }
 
 
-def main():
-    df_crit = pd.read_csv(os.path.join(DATA_DIR, "ordekian_85_criteria.csv"))
-    df_l1 = pd.read_csv(os.path.join(DATA_DIR, "layer1_exchange_scores.csv"))
-    df_l2 = pd.read_csv(os.path.join(DATA_DIR, "layer2_incidents_2024_2026.csv"))
-    df_bcms = pd.read_csv(os.path.join(DATA_DIR, "bcms_25_controls_mapping.csv"))
+def main(seed: int = 42, write_results: bool = True) -> dict[str, Any]:
+    """Recompute primary scores, tables, figures, and bootstrap intervals."""
+    DELIV_DIR.mkdir(parents=True, exist_ok=True)
+    FIG_DIR.mkdir(parents=True, exist_ok=True)
+    df_crit = pd.read_csv(DATA_DIR / "ordekian_85_criteria.csv")
+    df_l1 = pd.read_csv(DATA_DIR / "layer1_exchange_scores.csv")
+    df_l2 = pd.read_csv(DATA_DIR / "layer2_incidents_2024_2026.csv")
+    df_bcms = pd.read_csv(DATA_DIR / "bcms_25_controls_mapping.csv")
 
     # ------------------------------------------------------------------
     # 1. Layer 1 Scores (S_comp)
@@ -170,7 +179,7 @@ def main():
         })
 
     df_summary = pd.DataFrame(ex_rows)
-    df_summary.to_csv(os.path.join(DELIV_DIR, "exchange_summary.csv"), index=False)
+    df_summary.to_csv(DELIV_DIR / "exchange_summary.csv", index=False)
 
     # ------------------------------------------------------------------
     # 2. Pillar-Level Summary
@@ -189,7 +198,7 @@ def main():
             "Mean_Abs_Gap": round(float(np.mean(np.abs(c_vals - r_vals))), 2),
         })
     df_pillars = pd.DataFrame(pillar_rows)
-    df_pillars.to_csv(os.path.join(DELIV_DIR, "pillar_summary.csv"), index=False)
+    df_pillars.to_csv(DELIV_DIR / "pillar_summary.csv", index=False)
 
     # ------------------------------------------------------------------
     # 3. Information-Theoretic & Classification Metrics (Adhikari et al.)
@@ -231,7 +240,7 @@ def main():
     # ------------------------------------------------------------------
     # 4. 10,000-Iteration Bootstrap Confidence Intervals
     # ------------------------------------------------------------------
-    rng = np.random.default_rng(42)
+    rng = np.random.default_rng(seed)
     n_boot = 10000
     n_ex = len(EXCHANGES)
     boot_delta_l2 = []
@@ -268,7 +277,7 @@ def main():
     df_bcms_sorted = df_bcms.sort_values(
         by=["primary_count", "total_implicated"], ascending=[False, False]
     )
-    df_bcms_sorted.to_csv(os.path.join(DELIV_DIR, "bcms_summary.csv"), index=False)
+    df_bcms_sorted.to_csv(DELIV_DIR / "bcms_summary.csv", index=False)
 
     results = {
         "sample_size_exchanges": n_ex,
@@ -313,12 +322,15 @@ def main():
         "top_bcms_controls": df_bcms_sorted[["bcms_id", "description", "primary_count", "secondary_count", "total_implicated"]].head(10).to_dict(orient="records"),
     }
 
-    with open(os.path.join(DELIV_DIR, "audit_results.json"), "w", encoding="utf-8") as f:
-        json.dump(results, f, indent=2)
+    if write_results:
+        (DELIV_DIR / "audit_results.json").write_text(
+            json.dumps(results, indent=2), encoding="utf-8"
+        )
 
-    print("=== SUMMARY RESULTS ===")
-    print(df_summary[["Exchange", "S_comp", "S_resil", "Delta_CG_L2", "Delta_CG_Scalar", "Incidents_2024_2026"]].to_string(index=False))
-    print("\nMetrics:", json.dumps({k: results[k] for k in [
+    logger.info("Primary exchange summary:\n%s", df_summary[
+        ["Exchange", "S_comp", "S_resil", "Delta_CG_L2", "Delta_CG_Scalar", "Incidents_2024_2026"]
+    ].to_string(index=False))
+    logger.info("Primary metrics: %s", json.dumps({k: results[k] for k in [
         "mean_S_comp", "mean_S_resil", "mean_Delta_CG_L2", "ci95_Delta_CG_L2",
         "M_audit", "ci95_M_audit", "FCR", "pearson_r", "pearson_p", "spearman_rho"
     ]}, indent=2))
@@ -384,8 +396,8 @@ def main():
     ax2.legend(loc="lower left", fontsize=8, frameon=True)
 
     plt.tight_layout()
-    fig.savefig(os.path.join(FIG_DIR, "fig1_compliance_vs_resilience.png"), dpi=300)
-    fig.savefig(os.path.join(FIG_DIR, "fig1_compliance_vs_resilience.pdf"))
+    fig.savefig(FIG_DIR / "fig1_compliance_vs_resilience.png", dpi=300)
+    fig.savefig(FIG_DIR / "fig1_compliance_vs_resilience.pdf")
     plt.close(fig)
 
     # Figure 2: 4-Pillar Stated vs Grounded Heatmap
@@ -418,8 +430,8 @@ def main():
 
     cbar = fig.colorbar(im2, ax=[ax1, ax2], fraction=0.025, pad=0.03)
     cbar.set_label("Score (0–100)")
-    plt.savefig(os.path.join(FIG_DIR, "fig2_four_pillar_heatmap.png"), dpi=300, bbox_inches="tight")
-    plt.savefig(os.path.join(FIG_DIR, "fig2_four_pillar_heatmap.pdf"), bbox_inches="tight")
+    plt.savefig(FIG_DIR / "fig2_four_pillar_heatmap.png", dpi=300, bbox_inches="tight")
+    plt.savefig(FIG_DIR / "fig2_four_pillar_heatmap.pdf", bbox_inches="tight")
     plt.close(fig)
 
     # Figure 3: BCMS-25 Incident Matrix & Top Implicated Controls
@@ -458,8 +470,8 @@ def main():
     ax2.legend(loc="lower right", fontsize=8.5)
 
     plt.tight_layout()
-    fig.savefig(os.path.join(FIG_DIR, "fig3_bcms_incident_matrix.png"), dpi=300, bbox_inches="tight")
-    fig.savefig(os.path.join(FIG_DIR, "fig3_bcms_incident_matrix.pdf"), bbox_inches="tight")
+    fig.savefig(FIG_DIR / "fig3_bcms_incident_matrix.png", dpi=300, bbox_inches="tight")
+    fig.savefig(FIG_DIR / "fig3_bcms_incident_matrix.pdf", bbox_inches="tight")
     plt.close(fig)
 
     # Figure 4: Bootstrap Distributions (Delta_CG & M_audit)
@@ -485,11 +497,13 @@ def main():
     ax2.legend(fontsize=8.5)
 
     plt.tight_layout()
-    fig.savefig(os.path.join(FIG_DIR, "fig4_bootstrap_masking_sensitivity.png"), dpi=300)
-    fig.savefig(os.path.join(FIG_DIR, "fig4_bootstrap_masking_sensitivity.pdf"))
+    fig.savefig(FIG_DIR / "fig4_bootstrap_masking_sensitivity.png", dpi=300)
+    fig.savefig(FIG_DIR / "fig4_bootstrap_masking_sensitivity.pdf")
     plt.close(fig)
-    print("Saved 4 figures to figures/")
+    logger.info("Saved four figures to %s", FIG_DIR)
+    return results
 
 
 if __name__ == "__main__":
+    logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
     main()

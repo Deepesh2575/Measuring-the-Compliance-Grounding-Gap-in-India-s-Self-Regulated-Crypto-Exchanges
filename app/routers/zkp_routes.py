@@ -9,10 +9,12 @@ from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
 
 from app.analytics.engine import evaluate_exchange_metrics
+from app.config import APP_ENV
 from app.database import get_db
 from app.models.db_models import Exchange, ZKPAttestation
 from app.models.schemas import ZKPSimulateRequest, ZKPVerifyRequest
 from app.zkp.internal_agent import run_mock_internal_agent, verify_zkp_attestation
+from app.zkp.legacy_key_demo import run_legacy_key_verification_demo
 
 router = APIRouter(prefix="/api/zkp", tags=["zkp"])
 
@@ -24,6 +26,11 @@ def simulate_internal_agent_and_zkp(
     persist: bool = Query(default=True),
     db: Session = Depends(get_db),
 ) -> Dict[str, Any]:
+    if APP_ENV == "production" and persist:
+        raise HTTPException(
+            status_code=409,
+            detail="Pedagogical simulation results cannot be persisted in production.",
+        )
     ex = db.query(Exchange).filter(Exchange.slug == req.exchange_slug).first()
     if not ex:
         raise HTTPException(status_code=404, detail=f"Exchange '{req.exchange_slug}' not found")
@@ -67,6 +74,11 @@ def simulate_internal_agent_and_zkp(
             updated_metrics = evaluate_exchange_metrics(db, ex)
 
     return {
+        "disclaimer": (
+            "Pedagogical cryptographic simulation only; this is not an exchange custody system "
+            "or evidence of an exchange's actual controls."
+        ),
+        "pedagogical_legacy_key_demo": run_legacy_key_verification_demo(),
         "prover_bundle": bundle,
         "verification": verification,
         "updated_exchange_metrics": updated_metrics,
@@ -75,6 +87,11 @@ def simulate_internal_agent_and_zkp(
 
 @router.post("/verify")
 def verify_zkp_bundle(req: ZKPVerifyRequest, db: Session = Depends(get_db)) -> Dict[str, Any]:
+    if APP_ENV == "production" and req.persist:
+        raise HTTPException(
+            status_code=409,
+            detail="Pedagogical simulation results cannot be persisted in production.",
+        )
     ex = db.query(Exchange).filter(Exchange.slug == req.exchange_slug).first()
     if not ex:
         raise HTTPException(status_code=404, detail=f"Exchange '{req.exchange_slug}' not found")
@@ -112,6 +129,11 @@ def verify_zkp_bundle(req: ZKPVerifyRequest, db: Session = Depends(get_db)) -> D
 
 @router.get("/history/{slug}")
 def zkp_history(slug: str, db: Session = Depends(get_db)) -> List[Dict[str, Any]]:
+    if APP_ENV == "production":
+        raise HTTPException(
+            status_code=503,
+            detail="No production custody-attestation source is configured.",
+        )
     ex = db.query(Exchange).filter(Exchange.slug == slug).first()
     if not ex:
         raise HTTPException(status_code=404, detail=f"Exchange '{slug}' not found")

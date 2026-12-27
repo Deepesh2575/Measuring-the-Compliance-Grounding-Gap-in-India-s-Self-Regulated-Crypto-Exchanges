@@ -139,5 +139,897 @@
       "secondary_count": 1,
       "total_implicated": 4
     }
-  ]
+  ],
+  "robustness": {
+    "seed": 42,
+    "bootstrap_resamples": 10000,
+    "exact_permutation": {
+      "statistic": -0.595,
+      "two_sided_p": 0.1861,
+      "permutations": 5040,
+      "extreme_permutations": 938
+    },
+    "leave_one_out": [
+      {
+        "omitted_exchange": "CoinDCX",
+        "n_exchanges": 6,
+        "mean_Delta_CG_L2": 0.4819,
+        "mean_Delta_CG_Scalar": 0.3329,
+        "M_audit": 0.7064,
+        "FCR": {
+          "p_c_given_vuln": 1.0,
+          "p_c_given_resil": 0.4,
+          "fcr_exact": 2.5,
+          "fcr_smoothed": 1.7999999999999998
+        },
+        "pearson_r": -0.3684
+      },
+      {
+        "omitted_exchange": "WazirX",
+        "n_exchanges": 6,
+        "mean_Delta_CG_L2": 0.5568,
+        "mean_Delta_CG_Scalar": 0.3409,
+        "M_audit": 0.7064,
+        "FCR": {
+          "p_c_given_vuln": 1.0,
+          "p_c_given_resil": 0.4,
+          "fcr_exact": 2.5,
+          "fcr_smoothed": 1.7999999999999998
+        },
+        "pearson_r": -0.5423
+      },
+      {
+        "omitted_exchange": "ZebPay",
+        "n_exchanges": 6,
+        "mean_Delta_CG_L2": 0.4933,
+        "mean_Delta_CG_Scalar": 0.2983,
+        "M_audit": 0.5,
+        "FCR": {
+          "p_c_given_vuln": 1.0,
+          "p_c_given_resil": 0.25,
+          "fcr_exact": 4.0,
+          "fcr_smoothed": 2.777777777777778
+        },
+        "pearson_r": -0.8096
+      },
+      {
+        "omitted_exchange": "Unocoin",
+        "n_exchanges": 6,
+        "mean_Delta_CG_L2": 0.4973,
+        "mean_Delta_CG_Scalar": 0.3014,
+        "M_audit": 0.5,
+        "FCR": {
+          "p_c_given_vuln": 1.0,
+          "p_c_given_resil": 0.25,
+          "fcr_exact": 4.0,
+          "fcr_smoothed": 2.777777777777778
+        },
+        "pearson_r": -0.7337
+      },
+      {
+        "omitted_exchange": "CoinSwitch",
+        "n_exchanges": 6,
+        "mean_Delta_CG_L2": 0.4714,
+        "mean_Delta_CG_Scalar": 0.2678,
+        "M_audit": 0.5,
+        "FCR": {
+          "p_c_given_vuln": 1.0,
+          "p_c_given_resil": 0.25,
+          "fcr_exact": 4.0,
+          "fcr_smoothed": 2.777777777777778
+        },
+        "pearson_r": -0.5171
+      },
+      {
+        "omitted_exchange": "Mudrex",
+        "n_exchanges": 6,
+        "mean_Delta_CG_L2": 0.4657,
+        "mean_Delta_CG_Scalar": 0.2906,
+        "M_audit": 0.5,
+        "FCR": {
+          "p_c_given_vuln": 1.0,
+          "p_c_given_resil": 0.25,
+          "fcr_exact": 4.0,
+          "fcr_smoothed": 2.777777777777778
+        },
+        "pearson_r": -0.5727
+      },
+      {
+        "omitted_exchange": "Delta Exchange India",
+        "n_exchanges": 6,
+        "mean_Delta_CG_L2": 0.4726,
+        "mean_Delta_CG_Scalar": 0.2925,
+        "M_audit": 0.5,
+        "FCR": {
+          "p_c_given_vuln": 1.0,
+          "p_c_given_resil": 0.25,
+          "fcr_exact": 4.0,
+          "fcr_smoothed": 2.777777777777778
+        },
+        "pearson_r": -0.5919
+      }
+    ],
+    "threshold_grid": [
+      {
+        "resilience_threshold": 60,
+        "compliance_threshold_label": "median",
+        "compliance_threshold": 50.59,
+        "n_resilient": 5,
+        "n_high_compliance": 4,
+        "H_S_bits": 0.8631,
+        "H_S_given_C_bits": 0.5714,
+        "I_SC_bits": 0.2917,
+        "M_audit": 0.662,
+        "FCR": {
+          "p_c_given_vuln": 1.0,
+          "p_c_given_resil": 0.4,
+          "fcr_exact": 2.5,
+          "fcr_smoothed": 2.0
+        }
+      },
+      {
+        "resilience_threshold": 60,
+        "compliance_threshold_label": "50",
+        "compliance_threshold": 50.0,
+        "n_resilient": 5,
+        "n_high_compliance": 4,
+        "H_S_bits": 0.8631,
+        "H_S_given_C_bits": 0.5714,
+        "I_SC_bits": 0.2917,
+        "M_audit": 0.662,
+        "FCR": {
+          "p_c_given_vuln": 1.0,
+          "p_c_given_resil": 0.4,
+          "fcr_exact": 2.5,
+          "fcr_smoothed": 2.0
+        }
+      },
+      {
+        "resilience_threshold": 60,
+        "compliance_threshold_label": "52",
+        "compliance_threshold": 52.0,
+        "n_resilient": 5,
+        "n_high_compliance": 3,
+        "H_S_bits": 0.8631,
+        "H_S_given_C_bits": 0.3936,
+        "I_SC_bits": 0.4696,
+        "M_audit": 0.456,
+        "FCR": {
+          "p_c_given_vuln": 1.0,
+          "p_c_given_resil": 0.2,
+          "fcr_exact": 5.0,
+          "fcr_smoothed": 3.3333333333333335
+        }
+      },
+      {
+        "resilience_threshold": 60,
+        "compliance_threshold_label": "55",
+        "compliance_threshold": 55.0,
+        "n_resilient": 5,
+        "n_high_compliance": 2,
+        "H_S_bits": 0.8631,
+        "H_S_given_C_bits": 0.8014,
+        "I_SC_bits": 0.0617,
+        "M_audit": 0.9285,
+        "FCR": {
+          "p_c_given_vuln": 0.5,
+          "p_c_given_resil": 0.2,
+          "fcr_exact": 2.5,
+          "fcr_smoothed": 2.0
+        }
+      },
+      {
+        "resilience_threshold": 60,
+        "compliance_threshold_label": "58",
+        "compliance_threshold": 58.0,
+        "n_resilient": 5,
+        "n_high_compliance": 0,
+        "H_S_bits": 0.8631,
+        "H_S_given_C_bits": 0.8631,
+        "I_SC_bits": 0.0,
+        "M_audit": 1.0,
+        "FCR": {
+          "p_c_given_vuln": 0.0,
+          "p_c_given_resil": 0.0,
+          "fcr_exact": null,
+          "fcr_smoothed": 2.0
+        }
+      },
+      {
+        "resilience_threshold": 70,
+        "compliance_threshold_label": "median",
+        "compliance_threshold": 50.59,
+        "n_resilient": 5,
+        "n_high_compliance": 4,
+        "H_S_bits": 0.8631,
+        "H_S_given_C_bits": 0.5714,
+        "I_SC_bits": 0.2917,
+        "M_audit": 0.662,
+        "FCR": {
+          "p_c_given_vuln": 1.0,
+          "p_c_given_resil": 0.4,
+          "fcr_exact": 2.5,
+          "fcr_smoothed": 2.0
+        }
+      },
+      {
+        "resilience_threshold": 70,
+        "compliance_threshold_label": "50",
+        "compliance_threshold": 50.0,
+        "n_resilient": 5,
+        "n_high_compliance": 4,
+        "H_S_bits": 0.8631,
+        "H_S_given_C_bits": 0.5714,
+        "I_SC_bits": 0.2917,
+        "M_audit": 0.662,
+        "FCR": {
+          "p_c_given_vuln": 1.0,
+          "p_c_given_resil": 0.4,
+          "fcr_exact": 2.5,
+          "fcr_smoothed": 2.0
+        }
+      },
+      {
+        "resilience_threshold": 70,
+        "compliance_threshold_label": "52",
+        "compliance_threshold": 52.0,
+        "n_resilient": 5,
+        "n_high_compliance": 3,
+        "H_S_bits": 0.8631,
+        "H_S_given_C_bits": 0.3936,
+        "I_SC_bits": 0.4696,
+        "M_audit": 0.456,
+        "FCR": {
+          "p_c_given_vuln": 1.0,
+          "p_c_given_resil": 0.2,
+          "fcr_exact": 5.0,
+          "fcr_smoothed": 3.3333333333333335
+        }
+      },
+      {
+        "resilience_threshold": 70,
+        "compliance_threshold_label": "55",
+        "compliance_threshold": 55.0,
+        "n_resilient": 5,
+        "n_high_compliance": 2,
+        "H_S_bits": 0.8631,
+        "H_S_given_C_bits": 0.8014,
+        "I_SC_bits": 0.0617,
+        "M_audit": 0.9285,
+        "FCR": {
+          "p_c_given_vuln": 0.5,
+          "p_c_given_resil": 0.2,
+          "fcr_exact": 2.5,
+          "fcr_smoothed": 2.0
+        }
+      },
+      {
+        "resilience_threshold": 70,
+        "compliance_threshold_label": "58",
+        "compliance_threshold": 58.0,
+        "n_resilient": 5,
+        "n_high_compliance": 0,
+        "H_S_bits": 0.8631,
+        "H_S_given_C_bits": 0.8631,
+        "I_SC_bits": 0.0,
+        "M_audit": 1.0,
+        "FCR": {
+          "p_c_given_vuln": 0.0,
+          "p_c_given_resil": 0.0,
+          "fcr_exact": null,
+          "fcr_smoothed": 2.0
+        }
+      },
+      {
+        "resilience_threshold": 75,
+        "compliance_threshold_label": "median",
+        "compliance_threshold": 50.59,
+        "n_resilient": 5,
+        "n_high_compliance": 4,
+        "H_S_bits": 0.8631,
+        "H_S_given_C_bits": 0.5714,
+        "I_SC_bits": 0.2917,
+        "M_audit": 0.662,
+        "FCR": {
+          "p_c_given_vuln": 1.0,
+          "p_c_given_resil": 0.4,
+          "fcr_exact": 2.5,
+          "fcr_smoothed": 2.0
+        }
+      },
+      {
+        "resilience_threshold": 75,
+        "compliance_threshold_label": "50",
+        "compliance_threshold": 50.0,
+        "n_resilient": 5,
+        "n_high_compliance": 4,
+        "H_S_bits": 0.8631,
+        "H_S_given_C_bits": 0.5714,
+        "I_SC_bits": 0.2917,
+        "M_audit": 0.662,
+        "FCR": {
+          "p_c_given_vuln": 1.0,
+          "p_c_given_resil": 0.4,
+          "fcr_exact": 2.5,
+          "fcr_smoothed": 2.0
+        }
+      },
+      {
+        "resilience_threshold": 75,
+        "compliance_threshold_label": "52",
+        "compliance_threshold": 52.0,
+        "n_resilient": 5,
+        "n_high_compliance": 3,
+        "H_S_bits": 0.8631,
+        "H_S_given_C_bits": 0.3936,
+        "I_SC_bits": 0.4696,
+        "M_audit": 0.456,
+        "FCR": {
+          "p_c_given_vuln": 1.0,
+          "p_c_given_resil": 0.2,
+          "fcr_exact": 5.0,
+          "fcr_smoothed": 3.3333333333333335
+        }
+      },
+      {
+        "resilience_threshold": 75,
+        "compliance_threshold_label": "55",
+        "compliance_threshold": 55.0,
+        "n_resilient": 5,
+        "n_high_compliance": 2,
+        "H_S_bits": 0.8631,
+        "H_S_given_C_bits": 0.8014,
+        "I_SC_bits": 0.0617,
+        "M_audit": 0.9285,
+        "FCR": {
+          "p_c_given_vuln": 0.5,
+          "p_c_given_resil": 0.2,
+          "fcr_exact": 2.5,
+          "fcr_smoothed": 2.0
+        }
+      },
+      {
+        "resilience_threshold": 75,
+        "compliance_threshold_label": "58",
+        "compliance_threshold": 58.0,
+        "n_resilient": 5,
+        "n_high_compliance": 0,
+        "H_S_bits": 0.8631,
+        "H_S_given_C_bits": 0.8631,
+        "I_SC_bits": 0.0,
+        "M_audit": 1.0,
+        "FCR": {
+          "p_c_given_vuln": 0.0,
+          "p_c_given_resil": 0.0,
+          "fcr_exact": null,
+          "fcr_smoothed": 2.0
+        }
+      },
+      {
+        "resilience_threshold": 80,
+        "compliance_threshold_label": "median",
+        "compliance_threshold": 50.59,
+        "n_resilient": 4,
+        "n_high_compliance": 4,
+        "H_S_bits": 0.9852,
+        "H_S_given_C_bits": 0.965,
+        "I_SC_bits": 0.0202,
+        "M_audit": 0.9795,
+        "FCR": {
+          "p_c_given_vuln": 0.6666666666666666,
+          "p_c_given_resil": 0.5,
+          "fcr_exact": 1.3333333333333333,
+          "fcr_smoothed": 1.25
+        }
+      },
+      {
+        "resilience_threshold": 80,
+        "compliance_threshold_label": "50",
+        "compliance_threshold": 50.0,
+        "n_resilient": 4,
+        "n_high_compliance": 4,
+        "H_S_bits": 0.9852,
+        "H_S_given_C_bits": 0.965,
+        "I_SC_bits": 0.0202,
+        "M_audit": 0.9795,
+        "FCR": {
+          "p_c_given_vuln": 0.6666666666666666,
+          "p_c_given_resil": 0.5,
+          "fcr_exact": 1.3333333333333333,
+          "fcr_smoothed": 1.25
+        }
+      },
+      {
+        "resilience_threshold": 80,
+        "compliance_threshold_label": "52",
+        "compliance_threshold": 52.0,
+        "n_resilient": 4,
+        "n_high_compliance": 3,
+        "H_S_bits": 0.9852,
+        "H_S_given_C_bits": 0.8571,
+        "I_SC_bits": 0.1281,
+        "M_audit": 0.87,
+        "FCR": {
+          "p_c_given_vuln": 0.6666666666666666,
+          "p_c_given_resil": 0.25,
+          "fcr_exact": 2.6666666666666665,
+          "fcr_smoothed": 2.0833333333333335
+        }
+      },
+      {
+        "resilience_threshold": 80,
+        "compliance_threshold_label": "55",
+        "compliance_threshold": 55.0,
+        "n_resilient": 4,
+        "n_high_compliance": 2,
+        "H_S_bits": 0.9852,
+        "H_S_given_C_bits": 0.9793,
+        "I_SC_bits": 0.006,
+        "M_audit": 0.9939,
+        "FCR": {
+          "p_c_given_vuln": 0.3333333333333333,
+          "p_c_given_resil": 0.25,
+          "fcr_exact": 1.3333333333333333,
+          "fcr_smoothed": 1.25
+        }
+      },
+      {
+        "resilience_threshold": 80,
+        "compliance_threshold_label": "58",
+        "compliance_threshold": 58.0,
+        "n_resilient": 4,
+        "n_high_compliance": 0,
+        "H_S_bits": 0.9852,
+        "H_S_given_C_bits": 0.9852,
+        "I_SC_bits": 0.0,
+        "M_audit": 1.0,
+        "FCR": {
+          "p_c_given_vuln": 0.0,
+          "p_c_given_resil": 0.0,
+          "fcr_exact": null,
+          "fcr_smoothed": 1.25
+        }
+      },
+      {
+        "resilience_threshold": 85,
+        "compliance_threshold_label": "median",
+        "compliance_threshold": 50.59,
+        "n_resilient": 4,
+        "n_high_compliance": 4,
+        "H_S_bits": 0.9852,
+        "H_S_given_C_bits": 0.965,
+        "I_SC_bits": 0.0202,
+        "M_audit": 0.9795,
+        "FCR": {
+          "p_c_given_vuln": 0.6666666666666666,
+          "p_c_given_resil": 0.5,
+          "fcr_exact": 1.3333333333333333,
+          "fcr_smoothed": 1.25
+        }
+      },
+      {
+        "resilience_threshold": 85,
+        "compliance_threshold_label": "50",
+        "compliance_threshold": 50.0,
+        "n_resilient": 4,
+        "n_high_compliance": 4,
+        "H_S_bits": 0.9852,
+        "H_S_given_C_bits": 0.965,
+        "I_SC_bits": 0.0202,
+        "M_audit": 0.9795,
+        "FCR": {
+          "p_c_given_vuln": 0.6666666666666666,
+          "p_c_given_resil": 0.5,
+          "fcr_exact": 1.3333333333333333,
+          "fcr_smoothed": 1.25
+        }
+      },
+      {
+        "resilience_threshold": 85,
+        "compliance_threshold_label": "52",
+        "compliance_threshold": 52.0,
+        "n_resilient": 4,
+        "n_high_compliance": 3,
+        "H_S_bits": 0.9852,
+        "H_S_given_C_bits": 0.8571,
+        "I_SC_bits": 0.1281,
+        "M_audit": 0.87,
+        "FCR": {
+          "p_c_given_vuln": 0.6666666666666666,
+          "p_c_given_resil": 0.25,
+          "fcr_exact": 2.6666666666666665,
+          "fcr_smoothed": 2.0833333333333335
+        }
+      },
+      {
+        "resilience_threshold": 85,
+        "compliance_threshold_label": "55",
+        "compliance_threshold": 55.0,
+        "n_resilient": 4,
+        "n_high_compliance": 2,
+        "H_S_bits": 0.9852,
+        "H_S_given_C_bits": 0.9793,
+        "I_SC_bits": 0.006,
+        "M_audit": 0.9939,
+        "FCR": {
+          "p_c_given_vuln": 0.3333333333333333,
+          "p_c_given_resil": 0.25,
+          "fcr_exact": 1.3333333333333333,
+          "fcr_smoothed": 1.25
+        }
+      },
+      {
+        "resilience_threshold": 85,
+        "compliance_threshold_label": "58",
+        "compliance_threshold": 58.0,
+        "n_resilient": 4,
+        "n_high_compliance": 0,
+        "H_S_bits": 0.9852,
+        "H_S_given_C_bits": 0.9852,
+        "I_SC_bits": 0.0,
+        "M_audit": 1.0,
+        "FCR": {
+          "p_c_given_vuln": 0.0,
+          "p_c_given_resil": 0.0,
+          "fcr_exact": null,
+          "fcr_smoothed": 1.25
+        }
+      },
+      {
+        "resilience_threshold": 90,
+        "compliance_threshold_label": "median",
+        "compliance_threshold": 50.59,
+        "n_resilient": 1,
+        "n_high_compliance": 4,
+        "H_S_bits": 0.5917,
+        "H_S_given_C_bits": 0.3936,
+        "I_SC_bits": 0.1981,
+        "M_audit": 0.6652,
+        "FCR": {
+          "p_c_given_vuln": 0.6666666666666666,
+          "p_c_given_resil": 0.0,
+          "fcr_exact": null,
+          "fcr_smoothed": 2.5714285714285716
+        }
+      },
+      {
+        "resilience_threshold": 90,
+        "compliance_threshold_label": "50",
+        "compliance_threshold": 50.0,
+        "n_resilient": 1,
+        "n_high_compliance": 4,
+        "H_S_bits": 0.5917,
+        "H_S_given_C_bits": 0.3936,
+        "I_SC_bits": 0.1981,
+        "M_audit": 0.6652,
+        "FCR": {
+          "p_c_given_vuln": 0.6666666666666666,
+          "p_c_given_resil": 0.0,
+          "fcr_exact": null,
+          "fcr_smoothed": 2.5714285714285716
+        }
+      },
+      {
+        "resilience_threshold": 90,
+        "compliance_threshold_label": "52",
+        "compliance_threshold": 52.0,
+        "n_resilient": 1,
+        "n_high_compliance": 3,
+        "H_S_bits": 0.5917,
+        "H_S_given_C_bits": 0.4636,
+        "I_SC_bits": 0.1281,
+        "M_audit": 0.7835,
+        "FCR": {
+          "p_c_given_vuln": 0.5,
+          "p_c_given_resil": 0.0,
+          "fcr_exact": null,
+          "fcr_smoothed": 2.0
+        }
+      },
+      {
+        "resilience_threshold": 90,
+        "compliance_threshold_label": "55",
+        "compliance_threshold": 55.0,
+        "n_resilient": 1,
+        "n_high_compliance": 2,
+        "H_S_bits": 0.5917,
+        "H_S_given_C_bits": 0.5157,
+        "I_SC_bits": 0.076,
+        "M_audit": 0.8715,
+        "FCR": {
+          "p_c_given_vuln": 0.3333333333333333,
+          "p_c_given_resil": 0.0,
+          "fcr_exact": null,
+          "fcr_smoothed": 1.4285714285714286
+        }
+      },
+      {
+        "resilience_threshold": 90,
+        "compliance_threshold_label": "58",
+        "compliance_threshold": 58.0,
+        "n_resilient": 1,
+        "n_high_compliance": 0,
+        "H_S_bits": 0.5917,
+        "H_S_given_C_bits": 0.5917,
+        "I_SC_bits": 0.0,
+        "M_audit": 1.0,
+        "FCR": {
+          "p_c_given_vuln": 0.0,
+          "p_c_given_resil": 0.0,
+          "fcr_exact": null,
+          "fcr_smoothed": 0.2857142857142857
+        }
+      },
+      {
+        "resilience_threshold": 100,
+        "compliance_threshold_label": "median",
+        "compliance_threshold": 50.59,
+        "n_resilient": 1,
+        "n_high_compliance": 4,
+        "H_S_bits": 0.5917,
+        "H_S_given_C_bits": 0.3936,
+        "I_SC_bits": 0.1981,
+        "M_audit": 0.6652,
+        "FCR": {
+          "p_c_given_vuln": 0.6666666666666666,
+          "p_c_given_resil": 0.0,
+          "fcr_exact": null,
+          "fcr_smoothed": 2.5714285714285716
+        }
+      },
+      {
+        "resilience_threshold": 100,
+        "compliance_threshold_label": "50",
+        "compliance_threshold": 50.0,
+        "n_resilient": 1,
+        "n_high_compliance": 4,
+        "H_S_bits": 0.5917,
+        "H_S_given_C_bits": 0.3936,
+        "I_SC_bits": 0.1981,
+        "M_audit": 0.6652,
+        "FCR": {
+          "p_c_given_vuln": 0.6666666666666666,
+          "p_c_given_resil": 0.0,
+          "fcr_exact": null,
+          "fcr_smoothed": 2.5714285714285716
+        }
+      },
+      {
+        "resilience_threshold": 100,
+        "compliance_threshold_label": "52",
+        "compliance_threshold": 52.0,
+        "n_resilient": 1,
+        "n_high_compliance": 3,
+        "H_S_bits": 0.5917,
+        "H_S_given_C_bits": 0.4636,
+        "I_SC_bits": 0.1281,
+        "M_audit": 0.7835,
+        "FCR": {
+          "p_c_given_vuln": 0.5,
+          "p_c_given_resil": 0.0,
+          "fcr_exact": null,
+          "fcr_smoothed": 2.0
+        }
+      },
+      {
+        "resilience_threshold": 100,
+        "compliance_threshold_label": "55",
+        "compliance_threshold": 55.0,
+        "n_resilient": 1,
+        "n_high_compliance": 2,
+        "H_S_bits": 0.5917,
+        "H_S_given_C_bits": 0.5157,
+        "I_SC_bits": 0.076,
+        "M_audit": 0.8715,
+        "FCR": {
+          "p_c_given_vuln": 0.3333333333333333,
+          "p_c_given_resil": 0.0,
+          "fcr_exact": null,
+          "fcr_smoothed": 1.4285714285714286
+        }
+      },
+      {
+        "resilience_threshold": 100,
+        "compliance_threshold_label": "58",
+        "compliance_threshold": 58.0,
+        "n_resilient": 1,
+        "n_high_compliance": 0,
+        "H_S_bits": 0.5917,
+        "H_S_given_C_bits": 0.5917,
+        "I_SC_bits": 0.0,
+        "M_audit": 1.0,
+        "FCR": {
+          "p_c_given_vuln": 0.0,
+          "p_c_given_resil": 0.0,
+          "fcr_exact": null,
+          "fcr_smoothed": 0.2857142857142857
+        }
+      }
+    ],
+    "alternative_incident_rules": {
+      "all_ledger_incidents": {
+        "rule": "all_ledger_incidents",
+        "incidents_included": 11,
+        "incidents_excluded": 0,
+        "mean_S_resil": 75.89,
+        "mean_Delta_CG_L2": 0.4913,
+        "mean_Delta_CG_Scalar": 0.3035,
+        "exchanges": [
+          {
+            "exchange": "CoinDCX",
+            "incidents_included": 5,
+            "S_resil": 43.75,
+            "Delta_CG_L2": 0.5476687822032583,
+            "Delta_CG_Scalar": 0.12719999999999998
+          },
+          {
+            "exchange": "WazirX",
+            "incidents_included": 2,
+            "S_resil": 46.25,
+            "Delta_CG_L2": 0.09834513206051435,
+            "Delta_CG_Scalar": 0.07869999999999998
+          },
+          {
+            "exchange": "ZebPay",
+            "incidents_included": 1,
+            "S_resil": 88.75,
+            "Delta_CG_L2": 0.4792467996763255,
+            "Delta_CG_Scalar": 0.3346
+          },
+          {
+            "exchange": "Unocoin",
+            "incidents_included": 1,
+            "S_resil": 77.5,
+            "Delta_CG_L2": 0.4553438535875937,
+            "Delta_CG_Scalar": 0.3162
+          },
+          {
+            "exchange": "CoinSwitch",
+            "incidents_included": 0,
+            "S_resil": 100.0,
+            "Delta_CG_L2": 0.6106873320284285,
+            "Delta_CG_Scalar": 0.5176
+          },
+          {
+            "exchange": "Mudrex",
+            "incidents_included": 1,
+            "S_resil": 87.5,
+            "Delta_CG_L2": 0.644726659135482,
+            "Delta_CG_Scalar": 0.3809
+          },
+          {
+            "exchange": "Delta Exchange India",
+            "incidents_included": 1,
+            "S_resil": 87.5,
+            "Delta_CG_L2": 0.6030914296356731,
+            "Delta_CG_Scalar": 0.3691
+          }
+        ]
+      },
+      "exclude_regulatory_searches": {
+        "rule": "exclude_regulatory_searches",
+        "incidents_included": 8,
+        "incidents_excluded": 3,
+        "mean_S_resil": 81.25,
+        "mean_Delta_CG_L2": 0.4786,
+        "mean_Delta_CG_Scalar": 0.3213,
+        "exchanges": [
+          {
+            "exchange": "CoinDCX",
+            "incidents_included": 4,
+            "S_resil": 56.25,
+            "Delta_CG_L2": 0.514991354296361,
+            "Delta_CG_Scalar": 0.0021999999999999884
+          },
+          {
+            "exchange": "WazirX",
+            "incidents_included": 2,
+            "S_resil": 46.25,
+            "Delta_CG_L2": 0.09834513206051435,
+            "Delta_CG_Scalar": 0.07869999999999998
+          },
+          {
+            "exchange": "ZebPay",
+            "incidents_included": 1,
+            "S_resil": 88.75,
+            "Delta_CG_L2": 0.4792467996763255,
+            "Delta_CG_Scalar": 0.3346
+          },
+          {
+            "exchange": "Unocoin",
+            "incidents_included": 1,
+            "S_resil": 77.5,
+            "Delta_CG_L2": 0.4553438535875937,
+            "Delta_CG_Scalar": 0.3162
+          },
+          {
+            "exchange": "CoinSwitch",
+            "incidents_included": 0,
+            "S_resil": 100.0,
+            "Delta_CG_L2": 0.6106873320284285,
+            "Delta_CG_Scalar": 0.5176
+          },
+          {
+            "exchange": "Mudrex",
+            "incidents_included": 0,
+            "S_resil": 100.0,
+            "Delta_CG_L2": 0.5942831522094498,
+            "Delta_CG_Scalar": 0.5059
+          },
+          {
+            "exchange": "Delta Exchange India",
+            "incidents_included": 0,
+            "S_resil": 100.0,
+            "Delta_CG_L2": 0.5973016595490088,
+            "Delta_CG_Scalar": 0.4941
+          }
+        ]
+      },
+      "direct_loss_events_only": {
+        "rule": "direct_loss_events_only",
+        "incidents_included": 4,
+        "incidents_excluded": 7,
+        "mean_S_resil": 86.43,
+        "mean_Delta_CG_L2": 0.4791,
+        "mean_Delta_CG_Scalar": 0.35,
+        "exchanges": [
+          {
+            "exchange": "CoinDCX",
+            "incidents_included": 2,
+            "S_resil": 70.0,
+            "Delta_CG_L2": 0.4342045543289476,
+            "Delta_CG_Scalar": 0.1353
+          },
+          {
+            "exchange": "WazirX",
+            "incidents_included": 1,
+            "S_resil": 57.5,
+            "Delta_CG_L2": 0.10285555405518944,
+            "Delta_CG_Scalar": 0.033800000000000024
+          },
+          {
+            "exchange": "ZebPay",
+            "incidents_included": 0,
+            "S_resil": 100.0,
+            "Delta_CG_L2": 0.5588470228962484,
+            "Delta_CG_Scalar": 0.4471
+          },
+          {
+            "exchange": "Unocoin",
+            "incidents_included": 1,
+            "S_resil": 77.5,
+            "Delta_CG_L2": 0.4553438535875937,
+            "Delta_CG_Scalar": 0.3162
+          },
+          {
+            "exchange": "CoinSwitch",
+            "incidents_included": 0,
+            "S_resil": 100.0,
+            "Delta_CG_L2": 0.6106873320284285,
+            "Delta_CG_Scalar": 0.5176
+          },
+          {
+            "exchange": "Mudrex",
+            "incidents_included": 0,
+            "S_resil": 100.0,
+            "Delta_CG_L2": 0.5942831522094498,
+            "Delta_CG_Scalar": 0.5059
+          },
+          {
+            "exchange": "Delta Exchange India",
+            "incidents_included": 0,
+            "S_resil": 100.0,
+            "Delta_CG_L2": 0.5973016595490088,
+            "Delta_CG_Scalar": 0.4941
+          }
+        ]
+      }
+    }
+  },
+  "reference_drift_check": {
+    "status": "passed",
+    "tolerance": 0.0051,
+    "reference_path": "deliverables\\audit_results.json",
+    "compared_fields": 30
+  }
 }

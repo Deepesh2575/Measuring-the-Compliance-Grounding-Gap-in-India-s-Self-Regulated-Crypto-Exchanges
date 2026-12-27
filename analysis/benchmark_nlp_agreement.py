@@ -11,21 +11,22 @@ reliability; see InterRater_20_Sample in the Excel workbook for human coding).
 
 from __future__ import annotations
 
-import glob
-import os
+import logging
 import sys
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, ROOT)
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
 
 from app.scanners.tc_analyzer import analyze_policy_text
 
-DOCS_DIR = os.path.join(ROOT, "data", "layer1_docs")
-DATA_DIR = os.path.join(ROOT, "data")
-DELIV_DIR = os.path.join(ROOT, "deliverables")
+DOCS_DIR = ROOT / "data" / "layer1_docs"
+DATA_DIR = ROOT / "data"
+DELIV_DIR = ROOT / "deliverables"
+logger = logging.getLogger(__name__)
 
 PREFIX_MAP = {
     "CoinDCX": "coindcx_*.txt",
@@ -45,6 +46,7 @@ SAMPLE_20 = {
 
 
 def cohens_kappa(y1: np.ndarray, y2: np.ndarray) -> float:
+    """Compute Cohen's kappa for the existing NLP-versus-human benchmark."""
     n = len(y1)
     if n == 0:
         return 0.0
@@ -57,9 +59,10 @@ def cohens_kappa(y1: np.ndarray, y2: np.ndarray) -> float:
     return (po - pe) / (1.0 - pe)
 
 
-def main():
-    df_crit = pd.read_csv(os.path.join(DATA_DIR, "ordekian_85_criteria.csv"))
-    df_scores = pd.read_csv(os.path.join(DATA_DIR, "layer1_exchange_scores.csv"))
+def main() -> None:
+    """Write the automated-versus-human NLP agreement summary."""
+    df_crit = pd.read_csv(DATA_DIR / "ordekian_85_criteria.csv")
+    df_scores = pd.read_csv(DATA_DIR / "layer1_exchange_scores.csv")
     criteria = [
         {
             "id": r["criterion_id"],
@@ -78,8 +81,10 @@ def main():
     s20_h, s20_a = [], []
 
     for ex, pat in PREFIX_MAP.items():
-        files = sorted(glob.glob(os.path.join(DOCS_DIR, pat)))
-        blob = "\n".join(open(f, encoding="utf-8", errors="ignore").read() for f in files)
+        files = sorted(DOCS_DIR.glob(pat))
+        blob = "\n".join(
+            path.read_text(encoding="utf-8", errors="ignore") for path in files
+        )
         nlp_res = analyze_policy_text(blob, criteria)
         pred_map = {item["criterion_id"]: int(item["aligned"]) for item in nlp_res["criteria_results"]}
 
@@ -117,11 +122,13 @@ def main():
     })
 
     out_df = pd.DataFrame(summary_rows)
-    out_path = os.path.join(DELIV_DIR, "nlp_vs_human_agreement.csv")
+    DELIV_DIR.mkdir(parents=True, exist_ok=True)
+    out_path = DELIV_DIR / "nlp_vs_human_agreement.csv"
     out_df.to_csv(out_path, index=False, encoding="utf-8-sig")
-    print(out_df.to_string(index=False))
-    print("Saved:", out_path)
+    logger.info("NLP agreement summary:\n%s", out_df.to_string(index=False))
+    logger.info("Saved NLP agreement to %s", out_path)
 
 
 if __name__ == "__main__":
+    logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
     main()

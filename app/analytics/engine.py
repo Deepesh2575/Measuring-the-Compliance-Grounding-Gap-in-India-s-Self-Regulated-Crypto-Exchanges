@@ -18,7 +18,7 @@ import numpy as np
 from sklearn.metrics import roc_auc_score, roc_curve
 from sqlalchemy.orm import Session
 
-from app.config import PILLARS, SAFE_HARBOR_REVOKING_BCMS
+from app.config import APP_ENV, PILLARS, SAFE_HARBOR_REVOKING_BCMS
 from app.models.db_models import (
     CBOMScan,
     Exchange,
@@ -111,20 +111,22 @@ def evaluate_exchange_metrics(db: Session, exchange: Exchange) -> Dict[str, Any]
     resil = compute_exchange_resilience(incidents)
 
     # Layer 2A: Latest CBOM scan
-    latest_cbom = (
-        db.query(CBOMScan)
-        .filter(CBOMScan.exchange_id == exchange.id)
-        .order_by(CBOMScan.scanned_at.desc(), CBOMScan.id.desc())
-        .first()
-    )
+    cbom_query = db.query(CBOMScan).filter(CBOMScan.exchange_id == exchange.id)
+    if APP_ENV == "production":
+        cbom_query = cbom_query.filter(CBOMScan.scan_mode == "live")
+    latest_cbom = cbom_query.order_by(
+        CBOMScan.scanned_at.desc(), CBOMScan.id.desc()
+    ).first()
 
     # Tier 2: Latest ZKP attestation
-    latest_zkp = (
-        db.query(ZKPAttestation)
-        .filter(ZKPAttestation.exchange_id == exchange.id)
-        .order_by(ZKPAttestation.created_at.desc(), ZKPAttestation.id.desc())
-        .first()
-    )
+    latest_zkp = None
+    if APP_ENV != "production":
+        latest_zkp = (
+            db.query(ZKPAttestation)
+            .filter(ZKPAttestation.exchange_id == exchange.id)
+            .order_by(ZKPAttestation.created_at.desc(), ZKPAttestation.id.desc())
+            .first()
+        )
 
     zkp_delta = float(latest_zkp.grounded_score_delta) if latest_zkp else 0.0
     s_resil_base = resil["S_resil"]
@@ -228,6 +230,7 @@ def compute_portfolio_analytics(db: Session) -> Dict[str, Any]:
 
     # Grounded detector: combines BCMS primary gap burden + CBOM crypto vulnerability
     grounded_risk_scores = []
+    has_complete_cbom = all(r["tech_crypto_score"] is not None for r in rows)
     for ex, r in zip(exchanges, rows):
         inc_ids = [
             i.id
@@ -242,7 +245,12 @@ def compute_portfolio_analytics(db: Session) -> Dict[str, Any]:
             if inc_ids
             else 0
         )
-        cbom_penalty = (100.0 - (r["tech_crypto_score"] or 70.0)) / 100.0
+        cbom_score = r["tech_crypto_score"]
+        if cbom_score is None and APP_ENV != "production":
+            cbom_score = 70.0
+        cbom_penalty = (
+            (100.0 - cbom_score) / 100.0 if cbom_score is not None else 0.0
+        )
         grounded_risk = min(1.0, (p_gaps / 12.0) * 0.75 + cbom_penalty * 0.25)
         grounded_risk_scores.append(round(grounded_risk, 4))
 
@@ -254,15 +262,32 @@ def compute_portfolio_analytics(db: Session) -> Dict[str, Any]:
     }
     if len(np.unique(y_vuln)) == 2:
         paper_auc = float(roc_auc_score(y_vuln, paper_risk_score))
-        grounded_auc = float(roc_auc_score(y_vuln, grounded_risk_scores))
         p_fpr, p_tpr, _ = roc_curve(y_vuln, paper_risk_score)
-        g_fpr, g_tpr, _ = roc_curve(y_vuln, grounded_risk_scores)
-        roc_data = {
-            "paper_auc": round(paper_auc, 4),
-            "grounded_auc": round(grounded_auc, 4),
-            "paper_curve": [{"fpr": round(float(x), 4), "tpr": round(float(y), 4)} for x, y in zip(p_fpr, p_tpr)],
-            "grounded_curve": [{"fpr": round(float(x), 4), "tpr": round(float(y), 4)} for x, y in zip(g_fpr, g_tpr)],
-        }
+        paper_curve = [
+            {"fpr": round(float(x), 4), "tpr": round(float(y), 4)}
+            for x, y in zip(p_fpr, p_tpr)
+        ]
+        if APP_ENV == "production" and not has_complete_cbom:
+            roc_data = {
+                "paper_auc": round(paper_auc, 4),
+                "grounded_auc": None,
+                "paper_curve": paper_curve,
+                "grounded_curve": [],
+                "grounded_auc_status": "unavailable: live CBOM data is incomplete",
+            }
+        else:
+            grounded_auc = float(roc_auc_score(y_vuln, grounded_risk_scores))
+            g_fpr, g_tpr, _ = roc_curve(y_vuln, grounded_risk_scores)
+            roc_data = {
+                "paper_auc": round(paper_auc, 4),
+                "grounded_auc": round(grounded_auc, 4),
+                "paper_curve": paper_curve,
+                "grounded_curve": [
+                    {"fpr": round(float(x), 4), "tpr": round(float(y), 4)}
+                    for x, y in zip(g_fpr, g_tpr)
+                ],
+                "grounded_auc_status": "available",
+            }
 
     return {
         "sample_size_exchanges": len(rows),

@@ -3,10 +3,12 @@
 from __future__ import annotations
 
 import json
+import logging
 from typing import Any, Dict, List, Optional
 
 from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile
 from sqlalchemy.orm import Session
+import requests
 
 from app.config import DATA_DIR
 from app.database import get_db
@@ -15,6 +17,7 @@ from app.models.schemas import TCAnalyzeRequest
 from app.scanners.tc_analyzer import analyze_policy_text, fetch_policy_text_from_url
 
 router = APIRouter(prefix="/api/layer1", tags=["layer1"])
+logger = logging.getLogger(__name__)
 
 
 @router.get("/criteria")
@@ -68,8 +71,11 @@ def analyze_tc(req: TCAnalyzeRequest, db: Session = Depends(get_db)) -> Dict[str
         try:
             raw_text = fetch_policy_text_from_url(req.url)
             source_label = req.url
-        except Exception as exc:
-            raise HTTPException(status_code=400, detail=f"Failed to fetch URL: {exc}") from exc
+        except ValueError as exc:
+            raise HTTPException(status_code=422, detail=str(exc)) from exc
+        except requests.RequestException as exc:
+            logger.warning("Policy URL fetch failed for %s: %s", req.url, exc)
+            raise HTTPException(status_code=502, detail="Failed to fetch public policy URL.") from exc
 
     if not raw_text:
         raise HTTPException(status_code=400, detail="Provide either 'text' or 'url'.")
@@ -94,14 +100,16 @@ def analyze_tc(req: TCAnalyzeRequest, db: Session = Depends(get_db)) -> Dict[str
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
 
+    exchange_id: Optional[int] = None
+    if req.exchange_slug:
+        exchange = db.query(Exchange).filter(Exchange.slug == req.exchange_slug).first()
+        if not exchange:
+            raise HTTPException(status_code=404, detail=f"Exchange '{req.exchange_slug}' not found")
+        exchange_id = exchange.id
+
     if req.persist:
-        ex_id: Optional[int] = None
-        if req.exchange_slug:
-            ex = db.query(Exchange).filter(Exchange.slug == req.exchange_slug).first()
-            if ex:
-                ex_id = ex.id
         run = PolicyAnalysisRun(
-            exchange_id=ex_id,
+            exchange_id=exchange_id,
             source_label=source_label,
             s_comp=analysis["s_comp"],
             p1_score=analysis["pillar_scores"]["P1"],
@@ -127,6 +135,8 @@ async def analyze_tc_upload(
     db: Session = Depends(get_db),
 ) -> Dict[str, Any]:
     raw_bytes = await file.read()
+    if len(raw_bytes) > 1_000_000:
+        raise HTTPException(status_code=413, detail="Uploaded policy exceeds the 1 MB limit.")
     text = raw_bytes.decode("utf-8", errors="ignore")
     req = TCAnalyzeRequest(
         exchange_slug=exchange_slug,

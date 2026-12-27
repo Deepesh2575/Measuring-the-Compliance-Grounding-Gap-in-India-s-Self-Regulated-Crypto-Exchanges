@@ -9,16 +9,18 @@ and Incident Management & Disclosure.
 
 from __future__ import annotations
 
-import os
+import logging
 import re
+from pathlib import Path
 from typing import Dict, List, Tuple
 
 import pandas as pd
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DOCS_DIR = os.path.join(ROOT, "data", "layer1_docs")
-DATA_DIR = os.path.join(ROOT, "data")
-DELIV_DIR = os.path.join(ROOT, "deliverables")
+ROOT = Path(__file__).resolve().parents[1]
+DOCS_DIR = ROOT / "data" / "layer1_docs"
+DATA_DIR = ROOT / "data"
+DELIV_DIR = ROOT / "deliverables"
+logger = logging.getLogger(__name__)
 
 EXCHANGE_DOCS: Dict[str, List[str]] = {
     "CoinDCX": [
@@ -82,13 +84,13 @@ EVIDENCE_PATTERNS: Dict[str, Tuple[str, str]] = {
 
 
 def find_first_evidence(files: List[str], pattern: str) -> Tuple[str, int, str]:
+    """Find the first matching source line or multiline excerpt in archived files."""
     rx = re.compile(pattern, re.IGNORECASE | re.DOTALL)
     for fname in files:
-        fpath = os.path.join(DOCS_DIR, fname)
-        if not os.path.exists(fpath):
+        fpath = DOCS_DIR / fname
+        if not fpath.exists():
             continue
-        with open(fpath, "r", encoding="utf-8", errors="ignore") as f:
-            lines = f.readlines()
+        lines = fpath.read_text(encoding="utf-8", errors="ignore").splitlines(keepends=True)
         for idx, line in enumerate(lines, start=1):
             if rx.search(line):
                 snippet = re.sub(r"\s+", " ", line).strip()[:240]
@@ -105,8 +107,9 @@ def find_first_evidence(files: List[str], pattern: str) -> Tuple[str, int, str]:
     return "", 0, ""
 
 
-def main():
-    df_scores = pd.read_csv(os.path.join(DATA_DIR, "layer1_exchange_scores.csv"))
+def main() -> None:
+    """Write the quote and line-number evidence audit."""
+    df_scores = pd.read_csv(DATA_DIR / "layer1_exchange_scores.csv")
     rows = []
     for _, srow in df_scores.iterrows():
         cid = srow["criterion_id"]
@@ -140,10 +143,12 @@ def main():
                 "verbatim_quote": quote or "(no matching clause in archived primary documents)",
             })
 
-    out_path = os.path.join(DELIV_DIR, "layer1_evidence_audit.csv")
+    DELIV_DIR.mkdir(parents=True, exist_ok=True)
+    out_path = DELIV_DIR / "layer1_evidence_audit.csv"
     pd.DataFrame(rows).to_csv(out_path, index=False, encoding="utf-8-sig")
-    print(f"Saved {len(rows)} evidence audit rows to {out_path}")
+    logger.info("Saved %d evidence audit rows to %s", len(rows), out_path)
 
 
 if __name__ == "__main__":
+    logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
     main()

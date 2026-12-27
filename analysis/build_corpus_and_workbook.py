@@ -11,17 +11,19 @@ Generates:
   - deliverables/India_Crypto_Compliance_Audit_Workbook.xlsx
 """
 
-import os
+import logging
+from pathlib import Path
+
 import pandas as pd
 from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
 from openpyxl.utils import get_column_letter
+from openpyxl.worksheet.worksheet import Worksheet
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DATA_DIR = os.path.join(ROOT, "data")
-DELIV_DIR = os.path.join(ROOT, "deliverables")
-os.makedirs(DATA_DIR, exist_ok=True)
-os.makedirs(DELIV_DIR, exist_ok=True)
+ROOT = Path(__file__).resolve().parents[1]
+DATA_DIR = ROOT / "data"
+DELIV_DIR = ROOT / "deliverables"
+logger = logging.getLogger(__name__)
 
 EXCHANGES = [
     "CoinDCX",
@@ -636,17 +638,21 @@ INTER_RATER_SAMPLE_20 = [
 
 
 def symbol_for(req_type: str, score: int) -> str:
+    """Return the benchmark display symbol for one binary criterion score."""
     if req_type == "Statutory_53":
         return "✓" if score == 1 else "✗"
     return "(✓)" if score == 1 else "(✗)"
 
 
-def build_csvs():
+def build_csvs() -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame, pd.DataFrame, pd.DataFrame]:
+    """Build the research source CSVs from the definitions in this module."""
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    DELIV_DIR.mkdir(parents=True, exist_ok=True)
     df_crit = pd.DataFrame(CRITERIA_85, columns=[
         "criterion_id", "pillar", "sub_category", "criterion_name",
         "mica_dora_ref", "requirement_type", "polarity", "indian_regulatory_mapping"
     ])
-    df_crit.to_csv(os.path.join(DATA_DIR, "ordekian_85_criteria.csv"), index=False, encoding="utf-8-sig")
+    df_crit.to_csv(DATA_DIR / "ordekian_85_criteria.csv", index=False, encoding="utf-8-sig")
 
     rows = []
     for _, c in df_crit.iterrows():
@@ -665,11 +671,11 @@ def build_csvs():
             row[f"{ex}_symbol"] = symbol_for(c["requirement_type"], val)
         rows.append(row)
     df_l1 = pd.DataFrame(rows)
-    df_l1.to_csv(os.path.join(DATA_DIR, "layer1_exchange_scores.csv"), index=False, encoding="utf-8-sig")
+    df_l1.to_csv(DATA_DIR / "layer1_exchange_scores.csv", index=False, encoding="utf-8-sig")
 
     traceability_rows = [INCIDENT_TRACEABILITY[incident["incident_id"]] for incident in INCIDENTS]
     df_l2 = pd.concat([pd.DataFrame(INCIDENTS), pd.DataFrame(traceability_rows)], axis=1)
-    df_l2.to_csv(os.path.join(DATA_DIR, "layer2_incidents_2024_2026.csv"), index=False, encoding="utf-8-sig")
+    df_l2.to_csv(DATA_DIR / "layer2_incidents_2024_2026.csv", index=False, encoding="utf-8-sig")
 
     bcms_rows = []
     for ctrl_id, domain, desc, mapping in BCMS_25:
@@ -683,17 +689,24 @@ def build_csvs():
             r[inc_id] = mapping[inc_id]
         bcms_rows.append(r)
     df_bcms = pd.DataFrame(bcms_rows)
-    df_bcms.to_csv(os.path.join(DATA_DIR, "bcms_25_controls_mapping.csv"), index=False, encoding="utf-8-sig")
+    df_bcms.to_csv(DATA_DIR / "bcms_25_controls_mapping.csv", index=False, encoding="utf-8-sig")
 
     df_manifest = pd.DataFrame(SOURCE_MANIFEST, columns=[
         "exchange", "document_type", "archived_path", "source_url", "capture_date", "status"
     ])
-    df_manifest.to_csv(os.path.join(DATA_DIR, "layer1_source_manifest.csv"), index=False, encoding="utf-8-sig")
+    df_manifest.to_csv(DATA_DIR / "layer1_source_manifest.csv", index=False, encoding="utf-8-sig")
 
     return df_crit, df_l1, df_l2, df_bcms, df_manifest
 
 
-def build_workbook(df_crit, df_l1, df_l2, df_bcms, df_manifest):
+def build_workbook(
+    df_crit: pd.DataFrame,
+    df_l1: pd.DataFrame,
+    df_l2: pd.DataFrame,
+    df_bcms: pd.DataFrame,
+    df_manifest: pd.DataFrame,
+) -> Path:
+    """Build and save the formula-linked research coding workbook."""
     wb = Workbook()
     header_fill = PatternFill("solid", fgColor="1F3864")
     header_font = Font(bold=True, color="FFFFFF", size=10)
@@ -703,7 +716,9 @@ def build_workbook(df_crit, df_l1, df_l2, df_bcms, df_manifest):
     thin = Side(border_style="thin", color="BFBFBF")
     border = Border(left=thin, right=thin, top=thin, bottom=thin)
 
-    def style_sheet(ws, col_widths=None):
+    def style_sheet(
+        ws: Worksheet, col_widths: dict[int, int] | None = None
+    ) -> None:
         ws.freeze_panes = "A2"
         for cell in ws[1]:
             cell.fill = header_fill
@@ -828,12 +843,14 @@ def build_workbook(df_crit, df_l1, df_l2, df_bcms, df_manifest):
         ws7.append([row["criterion_id"], row["pillar"], row["criterion_name"], row["polarity"]] + c1_vals + c2_blanks + [agree_formula])
     style_sheet(ws7, {1: 12, 2: 26, 3: 36, 4: 10, **{5+i: 13 for i in range(14)}, 19: 20})
 
-    out_xlsx = os.path.join(DELIV_DIR, "India_Crypto_Compliance_Audit_Workbook.xlsx")
+    out_xlsx = DELIV_DIR / "India_Crypto_Compliance_Audit_Workbook.xlsx"
     wb.save(out_xlsx)
-    print("Saved workbook:", out_xlsx)
+    logger.info("Saved workbook to %s", out_xlsx)
+    return out_xlsx
 
 
 if __name__ == "__main__":
+    logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
     df_crit, df_l1, df_l2, df_bcms, df_manifest = build_csvs()
     build_workbook(df_crit, df_l1, df_l2, df_bcms, df_manifest)
-    print("CSV files generated successfully in data/")
+    logger.info("CSV files generated successfully in %s", DATA_DIR)

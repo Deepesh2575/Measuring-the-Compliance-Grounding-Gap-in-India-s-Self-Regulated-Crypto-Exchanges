@@ -9,6 +9,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
 from app.analytics.engine import evaluate_exchange_metrics
+from app.config import APP_ENV
 from app.database import get_db
 from app.models.db_models import (
     CBOMScan,
@@ -103,12 +104,12 @@ def get_exchange_detail(slug: str, db: Session = Depends(get_db)) -> Dict[str, A
         })
 
     # Layer 2A latest CBOM
-    latest_cbom = (
-        db.query(CBOMScan)
-        .filter(CBOMScan.exchange_id == ex.id)
-        .order_by(CBOMScan.scanned_at.desc(), CBOMScan.id.desc())
-        .first()
-    )
+    cbom_query = db.query(CBOMScan).filter(CBOMScan.exchange_id == ex.id)
+    if APP_ENV == "production":
+        cbom_query = cbom_query.filter(CBOMScan.scan_mode == "live")
+    latest_cbom = cbom_query.order_by(
+        CBOMScan.scanned_at.desc(), CBOMScan.id.desc()
+    ).first()
     cbom_data = None
     if latest_cbom:
         cbom_data = {
@@ -132,12 +133,14 @@ def get_exchange_detail(slug: str, db: Session = Depends(get_db)) -> Dict[str, A
         }
 
     # Tier 2 latest ZKP attestation
-    latest_zkp = (
-        db.query(ZKPAttestation)
-        .filter(ZKPAttestation.exchange_id == ex.id)
-        .order_by(ZKPAttestation.created_at.desc(), ZKPAttestation.id.desc())
-        .first()
-    )
+    latest_zkp = None
+    if APP_ENV != "production":
+        latest_zkp = (
+            db.query(ZKPAttestation)
+            .filter(ZKPAttestation.exchange_id == ex.id)
+            .order_by(ZKPAttestation.created_at.desc(), ZKPAttestation.id.desc())
+            .first()
+        )
     zkp_data = None
     if latest_zkp:
         zkp_data = {

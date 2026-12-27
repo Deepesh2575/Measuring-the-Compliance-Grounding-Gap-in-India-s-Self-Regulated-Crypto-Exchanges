@@ -1,5 +1,6 @@
 """Configuration constants, paths, domain mappings, and cryptographic sunset rules."""
 
+import os
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -7,7 +8,16 @@ DATA_DIR = BASE_DIR / "data"
 DELIVERABLES_DIR = BASE_DIR / "deliverables"
 FRONTEND_DIR = BASE_DIR / "frontend"
 DB_PATH = BASE_DIR / "cryptoguard.db"
-DATABASE_URL = f"sqlite:///{DB_PATH.as_posix()}"
+DATABASE_URL = os.getenv("DATABASE_URL", f"sqlite:///{DB_PATH.as_posix()}")
+APP_ENV = os.getenv("APP_ENV", "development").casefold()
+CORS_ALLOWED_ORIGINS = [
+    origin.strip()
+    for origin in os.getenv(
+        "CORS_ALLOWED_ORIGINS",
+        "http://localhost:8000,http://127.0.0.1:8000",
+    ).split(",")
+    if origin.strip()
+]
 
 EXCHANGE_META = [
     {

@@ -7,11 +7,12 @@ from __future__ import annotations
 
 import csv
 import json
+import logging
 from typing import Dict
 
 from sqlalchemy.orm import Session
 
-from app.config import DATA_DIR, EXCHANGE_META
+from app.config import APP_ENV, DATA_DIR, EXCHANGE_META
 from app.database import Base, SessionLocal, engine
 from app.models.db_models import (
     BCMSControl,
@@ -29,6 +30,8 @@ from app.zkp.internal_agent import (
     run_mock_internal_agent,
     verify_zkp_attestation,
 )
+
+logger = logging.getLogger(__name__)
 
 # Verified multi-source URLs for the 11 2024-2026 Indian exchange incidents
 INCIDENT_SOURCE_URLS: Dict[str, list[str]] = {
@@ -81,7 +84,7 @@ INCIDENT_SOURCE_URLS: Dict[str, list[str]] = {
 }
 
 
-def seed_database(db: Session, force: bool = False) -> Dict[str, int]:
+def seed_database(db: Session, force: bool = False) -> Dict[str, int | str]:
     """Populate SQLite with the empirical benchmark dataset if empty (or forced)."""
     if not force and db.query(Exchange).count() > 0:
         return {"status": "already_seeded", "exchanges": db.query(Exchange).count()}
@@ -194,67 +197,78 @@ def seed_database(db: Session, force: bool = False) -> Dict[str, int]:
                         )
                     )
 
-    # 6. Live CycloneDX 1.6 CBOM Scans (falls back to offline snapshot only if network is unavailable)
-    cbom_by_ex_id: Dict[int, dict] = {}
-    for ex_obj in ex_by_name.values():
-        res = scan_endpoint_cbom(ex_obj.api_host, allow_simulated_fallback=True, timeout=4.0)
-        cbom_by_ex_id[ex_obj.id] = res
-        db.add(
-            CBOMScan(
-                exchange_id=ex_obj.id,
-                hostname=res["hostname"],
-                scan_mode=res["scan_mode"],
-                tls_version=res["tls_version"],
-                cipher_suite=res["cipher_suite"],
-                key_exchange=res["key_exchange"],
-                cert_algorithm=res["cert_algorithm"],
-                cert_key_bits=res["cert_key_bits"],
-                quantum_vulnerable=res["quantum_vulnerable"],
-                tls_deprecated=res["tls_deprecated"],
-                sunset_status=res["sunset_status"],
-                safe_harbor_revoked=res["safe_harbor_revoked"],
-                hsts_enabled=res["hsts_enabled"],
-                csp_enabled=res["csp_enabled"],
-                tech_crypto_score=res["tech_crypto_score"],
-                cbom_json=json.dumps(res["cbom"]),
+    if APP_ENV != "production":
+        cbom_by_ex_id: Dict[int, dict] = {}
+        for ex_obj in ex_by_name.values():
+            res = scan_endpoint_cbom(
+                ex_obj.api_host, allow_simulated_fallback=True, timeout=4.0
             )
-        )
+            cbom_by_ex_id[ex_obj.id] = res
+            db.add(
+                CBOMScan(
+                    exchange_id=ex_obj.id,
+                    hostname=res["hostname"],
+                    scan_mode=res["scan_mode"],
+                    tls_version=res["tls_version"],
+                    cipher_suite=res["cipher_suite"],
+                    key_exchange=res["key_exchange"],
+                    cert_algorithm=res["cert_algorithm"],
+                    cert_key_bits=res["cert_key_bits"],
+                    quantum_vulnerable=res["quantum_vulnerable"],
+                    tls_deprecated=res["tls_deprecated"],
+                    sunset_status=res["sunset_status"],
+                    safe_harbor_revoked=res["safe_harbor_revoked"],
+                    hsts_enabled=res["hsts_enabled"],
+                    csp_enabled=res["csp_enabled"],
+                    tech_crypto_score=res["tech_crypto_score"],
+                    cbom_json=json.dumps(res["cbom"]),
+                )
+            )
 
-    # 7. Grounded Tier-2 ZKP Attestations (derived from live TLS CBOM + verified Layer 2 incidents)
-    db.flush()
-    bcms_primary_by_inc: Dict[int, set[str]] = {}
-    for m in db.query(IncidentBCMSMap).filter(IncidentBCMSMap.relevance == "P").all():
-        bcms_primary_by_inc.setdefault(m.incident_id, set()).add(m.bcms_id)
+        db.flush()
+        bcms_primary_by_inc: Dict[int, set[str]] = {}
+        for mapping in db.query(IncidentBCMSMap).filter(
+            IncidentBCMSMap.relevance == "P"
+        ).all():
+            bcms_primary_by_inc.setdefault(mapping.incident_id, set()).add(
+                mapping.bcms_id
+            )
 
-    for ex_obj in ex_by_name.values():
-        ex_incidents = db.query(Incident).filter(Incident.exchange_id == ex_obj.id).all()
-        grounded = derive_grounded_telemetry_inputs(
-            exchange_slug=ex_obj.slug,
-            live_cbom_res=cbom_by_ex_id[ex_obj.id],
-            incidents=ex_incidents,
-            bcms_primary_by_inc=bcms_primary_by_inc,
-        )
-        bundle = run_mock_internal_agent(**grounded)
-        ver = verify_zkp_attestation(
-            agent_id=bundle["agent_id"],
-            internal_cbom=bundle["internal_cbom"],
-            internal_cbom_signature=bundle["internal_cbom_signature"],
-            commitments=bundle["commitments"],
-            proofs=bundle["proofs"],
-        )
-        db.add(
-            ZKPAttestation(
-                exchange_id=ex_obj.id,
+        for ex_obj in ex_by_name.values():
+            ex_incidents = db.query(Incident).filter(
+                Incident.exchange_id == ex_obj.id
+            ).all()
+            grounded = derive_grounded_telemetry_inputs(
+                exchange_slug=ex_obj.slug,
+                live_cbom_res=cbom_by_ex_id[ex_obj.id],
+                incidents=ex_incidents,
+                bcms_primary_by_inc=bcms_primary_by_inc,
+            )
+            bundle = run_mock_internal_agent(**grounded)
+            ver = verify_zkp_attestation(
                 agent_id=bundle["agent_id"],
-                scenario_label=grounded["scenario_label"],
-                verified=ver["verified"],
-                all_constraints_passed=ver["all_constraints_passed"],
+                internal_cbom=bundle["internal_cbom"],
                 internal_cbom_signature=bundle["internal_cbom_signature"],
-                commitment_bundle_json=json.dumps(bundle["commitments"]),
-                proof_bundle_json=json.dumps(bundle["proofs"]),
-                constraint_results_json=json.dumps(ver["checks"]),
-                grounded_score_delta=ver["grounded_score_delta"],
+                commitments=bundle["commitments"],
+                proofs=bundle["proofs"],
             )
+            db.add(
+                ZKPAttestation(
+                    exchange_id=ex_obj.id,
+                    agent_id=bundle["agent_id"],
+                    scenario_label=grounded["scenario_label"],
+                    verified=ver["verified"],
+                    all_constraints_passed=ver["all_constraints_passed"],
+                    internal_cbom_signature=bundle["internal_cbom_signature"],
+                    commitment_bundle_json=json.dumps(bundle["commitments"]),
+                    proof_bundle_json=json.dumps(bundle["proofs"]),
+                    constraint_results_json=json.dumps(ver["checks"]),
+                    grounded_score_delta=ver["grounded_score_delta"],
+                )
+            )
+    else:
+        logger.info(
+            "Production seed loaded CSV research data only; synthetic CBOM/ZKP baselines are disabled."
         )
 
     db.commit()
@@ -267,12 +281,14 @@ def seed_database(db: Session, force: bool = False) -> Dict[str, int]:
     }
 
 
-def main():
+def main() -> None:
+    """Create the schema and seed the database without replacing existing records."""
+    logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
     Base.metadata.create_all(bind=engine)
     db = SessionLocal()
     try:
-        res = seed_database(db, force=True)
-        print("CryptoGuard Audit seed complete:", res)
+        res = seed_database(db, force=False)
+        logger.info("CryptoGuard Audit seed complete: %s", res)
     finally:
         db.close()
 
