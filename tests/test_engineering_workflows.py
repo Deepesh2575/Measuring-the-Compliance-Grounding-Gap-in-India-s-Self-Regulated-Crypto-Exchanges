@@ -265,3 +265,57 @@ def test_simulated_inter_rater_report_is_explicitly_labelled(tmp_path: Path) -> 
     assert report["assessable_pairs"] == 60
     assert 0.0 <= report["percent_agreement"] <= 100.0
     assert report["cohens_kappa"] is not None
+
+
+def test_paper_numbers_match_audit_results_json() -> None:
+    results = json.loads(
+        Path("deliverables/audit_results.json").read_text(encoding="utf-8")
+    )
+    tex = Path("paper/main.tex").read_text(encoding="utf-8")
+    pillars = pd.read_csv("deliverables/pillar_summary.csv")
+    exchanges = pd.read_csv("deliverables/exchange_summary.csv")
+
+    expected_tokens = [
+        f"{results['total_verified_loss_usd'] / 1e6:.2f}",
+        f"{results['mean_S_comp']:.2f}",
+        f"{results['sd_S_comp']:.2f}",
+        f"{results['mean_S_resil']:.2f}",
+        f"{results['mean_Delta_CG_L2']:.4f}",
+        f"{results['ci95_Delta_CG_L2'][0]:.4f}",
+        f"{results['ci95_Delta_CG_L2'][1]:.4f}",
+        f"{results['mean_Delta_CG_Scalar']:.4f}",
+        f"{results['ci95_Delta_CG_Scalar'][0]:.4f}",
+        f"{results['ci95_Delta_CG_Scalar'][1]:.4f}",
+        f"{results['H_S_bits']:.4f}",
+        f"{results['H_S_given_C_bits']:.4f}",
+        f"{results['I_SC_bits']:.4f}",
+        f"{results['M_audit']:.4f}",
+        f"{results['ci95_M_audit'][0]:.4f}",
+        f"{results['ci95_M_audit'][1]:.4f}",
+        f"{results['FCR']['fcr_exact']:.2f}",
+        f"{results['FCR']['fcr_smoothed']:.2f}",
+        f"{results['ci95_FCR_smoothed'][0]:.4f}",
+        f"{results['ci95_FCR_smoothed'][1]:.4f}",
+        f"{results['pearson_r']:.4f}",
+        f"{results['pearson_p']:.4f}",
+        f"{results['ci95_pearson_r'][0]:.4f}",
+        f"{results['ci95_pearson_r'][1]:.4f}",
+        f"{results['spearman_rho']:.4f}",
+        f"{results['spearman_p']:.4f}",
+        f"{results['sensitivity']['threshold_55_compliance']['M_audit']:.4f}",
+        f"{results['sensitivity']['strict_zero_incident_resilience']['M_audit']:.4f}",
+        f"{results['sensitivity']['three_state_discretization']['M_audit']:.4f}",
+    ]
+    for token in expected_tokens:
+        assert token in tex, f"Missing/drifted value {token!r} in paper/main.tex"
+
+    for _, row in pillars.iterrows():
+        for col in ("Mean_S_comp", "SD_S_comp", "Mean_S_resil", "SD_S_resil", "Mean_Abs_Gap"):
+            assert f"{row[col]:.2f}" in tex
+
+    for _, row in exchanges.iterrows():
+        assert str(int(row["Aligned_85"])) in tex
+        assert f"{row['S_comp']:.2f}" in tex
+        assert f"{row['S_comp_Statutory53']:.2f}" in tex
+        assert f"{row['S_resil']:.2f}" in tex
+        assert f"{row['Delta_CG_L2']:.4f}" in tex

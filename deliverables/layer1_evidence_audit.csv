@@ -45,7 +45,7 @@ ORD-11,Bug Bounty Program,CoinDCX,1,✓,coindcx_security.txt,146,Bug Bounty
 ORD-11,Bug Bounty Program,WazirX,1,✓,wazirx_bug_bounty.txt,16,Do you have a Bug Bounty program?
 ORD-11,Bug Bounty Program,ZebPay,1,✓,zebpay_legal.txt,893,Bug Bounty Program
 ORD-11,Bug Bounty Program,Unocoin,0,✗,unverifiable – Cloudflare blocked (HTTP 403),,"Live site gated by Cloudflare anti-bot challenge; Dec 6, 2026 ex-ante baseline retained."
-ORD-11,Bug Bounty Program,CoinSwitch,1,✓,(not found in archived text),,(no matching clause in archived primary documents)
+ORD-11,Bug Bounty Program,CoinSwitch,1,✓,coinswitch_bug_bounty.txt,69,Bug Bounty
 ORD-11,Bug Bounty Program,Mudrex,0,✗,(not found in archived text),,(no matching clause in archived primary documents)
 ORD-11,Bug Bounty Program,Delta Exchange India,1,✓,delta_terms.txt,970,Bug Bounty
 ORD-12,24/7 Monitoring / Anomaly Detection,CoinDCX,1,✓,coindcx_security.txt,154,24/7 monitoring

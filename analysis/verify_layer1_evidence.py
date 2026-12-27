@@ -45,6 +45,7 @@ EXCHANGE_DOCS: Dict[str, List[str]] = {
         "coinswitch_privacy.txt",
         "coinswitch_aml_policy.txt",
         "coinswitch_trading_policy.txt",
+        "coinswitch_bug_bounty.txt",
     ],
     "Mudrex": [
         "mudrex_terms.txt",

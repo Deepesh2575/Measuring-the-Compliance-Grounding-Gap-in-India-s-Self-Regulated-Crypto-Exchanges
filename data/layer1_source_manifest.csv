@@ -15,6 +15,7 @@ CoinSwitch,Privacy Policy,data/layer1_docs/coinswitch_privacy.txt,https://coinsw
 CoinSwitch,KYC-AML Policy,data/layer1_docs/coinswitch_aml_policy.txt,https://coinswitch.co/aml-policy,2026-12-20 (rendered SPA),Complete rendered text
 CoinSwitch,Trading Policy,data/layer1_docs/coinswitch_trading_policy.txt,https://coinswitch.co/trading-policy,2026-12-20 (rendered SPA),Complete rendered text
 CoinSwitch,Security Page,data/layer1_docs/coinswitch_security.txt,https://coinswitch.co/security,2026-12-06,HTTP 404 (no dedicated security page)
+CoinSwitch,Bug Bounty / Vulnerability Disclosure,data/layer1_docs/coinswitch_bug_bounty.txt,https://coinswitch.co/bug-bounty,2026-12-27,Complete text (official bug bounty / security disclosure)
 Mudrex,Terms & Conditions,data/layer1_docs/mudrex_terms.txt,https://mudrex.com/terms,2026-12-06,Complete text
 Mudrex,Security Page,data/layer1_docs/mudrex_security.txt,https://mudrex.com/security,2026-12-20,Complete text
 Delta Exchange India,Terms of Use,data/layer1_docs/delta_terms.txt,https://www.delta.exchange/terms-of-use,2026-12-06,Complete text

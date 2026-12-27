@@ -1,0 +1,397 @@
+Take a Quiz to Test How Well You Can Spot a Scam
+Start Now
+Trade
+Products
+Service
+HNIs & Institutional Investors
+Experience Personalized Crypto Services
+API Trading
+Automated Crypto Trading With APIs
+Invest
+SmartInvest
+Multiply Crypto Profits in The Smart Way
+Systematic Investment Plan
+Buy Crypto Monthly Using SIP
+Crypto Deposit
+Quick Crypto Deposits to Your Account
+Crypto Staking & Earn
+Maximize Your Crypto Earnings Through Staking
+Initiative
+CoinSwitch Cares
+Recovery Program for WazirX Users
+Markets
+Spot
+Futures
+Options
+US Market Perps
+Web3
+More
+Tools
+Crypto Heatmap
+Visualize Price Moves & Market Trends in One View
+Crypto Bubble
+Visualise Crypto Market Volatility with Bubble Charts
+Bitcoin Dominance
+Track Bitcoin's Share of the Total Crypto Market
+Crypto Market Cap
+Track the Total Crypto Market Cap Over Time
+Altcoin Season Index
+Monitor Altcoin Performance & Market Shifts
+Crypto Fear and Greed Index
+Track Market Sentiment & Investor Confidence
+Calculator
+Quickly calculate crypto values and returns
+Crypto Compare
+Compare cryptos across prices and metrics
+Price Predictions
+Explore potential future crypto price trends
+Currency Converter
+Convert values between crypto and fiat currencies
+Promotion
+Announcement
+Stay updated with the latest news and updates
+Explore
+Leagues
+Compete and earn rewards in crypto trading contests
+SafeSwitch Quiz
+Check how well you can identify online scams
+Free Website Scam Checker
+Verify suspicious links and websites in seconds
+Company
+About Us
+Careers
+Press
+Ventures
+Blog
+Login
+Sign Up
+Sign Up
+Bug Bounty
+Welcome Bounty Hunters!
+CoinSwitch is committed to a collaborative program that encourages security professionals to work together in safeguarding our systems and customer's personal information from malicious activities. Our focus is on establishing robust security policies throughout our organization, prioritizing the safety and security of our customer‘s personal information above all else.
+Should you come across a potential security vulnerability, we strongly encourage you to promptly report it to us. We treat all reports with utmost seriousness and will thoroughly investigate and address any valid findings.
+In line with our commitment to customer protection, CoinSwitch adheres to a policy of not publicly disclosing, discussing, or confirming security matters until a thorough investigation, diagnosis, and resolution of any identified issues have been undertaken.
+Vulnerability Disclosure Guidelines
+1. DOs
+Read and abide by the program policy.
+Exercise caution when testing to avoid negative impact to customers and the services they depend on.
+Perform testing using only accounts that are your own personal accounts or an account that you have the explicit permission from the account holder to utilize.
+Stop when unsure. If you think you may cause, or have caused, damage while testing a vulnerability, report your initial finding and request authorization to continue testing.
+2. DONTs
+Do not violate the privacy of other users, destroy data or disrupt our services.
+Do not Brute force credentials or guess credentials to gain access to systems.
+Do not participate in denial of service attacks.
+Do not upload shells or create a backdoor of any kind.
+Do not engage in any form of social engineering attacks.
+Do not publicly disclose vulnerability reports that are not resolved and approved for disclosure by CoinSwitch.
+Do not engage or target any CoinSwitch employee, customer or vendor during your testing.
+Legal Considerations
+We value your involvement, but it's crucial to adhere to and show respect for all relevant laws and regulations. Security researchers who engage responsibly and in good faith within the bug bounty program will not face legal consequences. However, any unauthorized actions or attempts to exploit vulnerabilities outside the specified scope will be addressed in accordance with the law.
+How to submit a Good Quality Report
+Good quality reports lead to quicker resolution and more accurate reward.
+Include detailed and easy to follow reproduction steps along with screenshots or videos to support your finding.
+Clearly describe the real world impact, that your finding could have on CoinSwitch assets or CoinSwitch customers.
+Video proof-of-concepts (PoCs) will only be considered with a completed report. Stand alone video proof-of-concepts will automatically be closed.
+A vulnerability must be reproducible for us to be considered in-scope.
+How to report an Issue
+Submit your report to our security team via
+Google Form
+Rewards
+The CoinSwitch Bug Bounty team retains the authority to determine all bounty amounts.
+The decision regarding bounty payouts and the corresponding amounts, if any, rests solely with us. We are under no obligation to provide a payout for any submission.
+Bounty amounts are generally assessed based on the criticality & impact of the findings.
+Reports submitted through methods that violate policy rules will not qualify for a reward.
+For eligibility, the report must pertain to a reward-eligible asset, as defined in the scope section of our policy.
+It is important to recognize that there may be submissions for which we accept the risk, employ other compensating controls, or handle in a manner different from expectations.
+Please note that previous bounty amounts do not serve as precedents for future bounty amounts.
+The severity and business impact of the reported vulnerability will be assessed to determine eligibility for rewards. Only vulnerabilities evaluated as having a high business impact by the CoinSwitch security team will be rewarded, subject to the sole discretion of CoinSwitch.
+Target In-Scope
+Coinswitch.co
+CoinSwitch Android App
+CoinSwitch iOS App
+Exclusions or Out-of-Scope Issues
+Expand this
+Special thanks to all those who have helped CoinSwitch:
+Follow us on
+Request an AI Summary
+FIU
+REGISTERED
+ISO/IEC
+27001:2022
+FIU
+REGISTERED
+ISO/IEC
+27001:2022
+We are available on
+most familiar channels
+Email Us
+support@coinswitch.co
+Raise a Ticket
+Click here
+Products
+Futures Trading
+Spot Trading
+Options Trading
+Web3 Coins
+HNIs & Institutional Investors
+API Trading
+Systematic Investment Plan
+Crypto Deposit
+SmartInvest
+CoinSwitch Cares
+Crypto Staking & Earn
+Trade with Tradingview
+Policies
+T&C
+AML Policy
+Privacy Policy
+Trading Policy
+Cookie Policy
+Company
+About Us
+Ventures
+Careers
+Press
+List your crypto
+Products
+Futures Trading
+Spot Trading
+Options Trading
+Web3 Coins
+HNIs & Institutional Investors
+API Trading
+Systematic Investment Plan
+Crypto Deposit
+SmartInvest
+CoinSwitch Cares
+Crypto Staking & Earn
+Trade with Tradingview
+Policies
+T&C
+AML Policy
+Privacy Policy
+Trading Policy
+Cookie Policy
+Company
+About Us
+Ventures
+Careers
+Press
+List your crypto
+Coins
+US Markets
+Conversions
+Buy
+Price
+Futures Conversion
+Price Prediction
+Crypto Compare
+Currency Converter
+Bitcoin
+Tether
+Ethereum
+Mog Coin
+Sushi
+Dogecoin
+Ondo
+Shiba Inu
+Ripple
+Sui
+Zilliqa
+Memecoin
+Vechain
+Ethena
+Gas
+Waves
+Tron
+Optimism
+Bio Protocol
+Solana
+USD Coin
+Perpetual Protocol
+Algorand
+Ethereum Name Service
+Enso
+Arbitrum
+Akash Network
+Basic Attention Token
+Bitcoin Cash
+Bittensor
+Coins
+Bitcoin
+Tether
+Ethereum
+Mog Coin
+Sushi
+Dogecoin
+Ondo
+Shiba Inu
+Ripple
+Sui
+Zilliqa
+Memecoin
+Vechain
+Ethena
+Gas
+Waves
+Tron
+Optimism
+Bio Protocol
+Solana
+USD Coin
+Perpetual Protocol
+Algorand
+Ethereum Name Service
+Enso
+Arbitrum
+Akash Network
+Basic Attention Token
+Bitcoin Cash
+Bittensor
+US Markets
+Conversions
+Buy
+Price
+Futures Conversion
+Price Prediction
+Crypto Compare
+Currency Converter
+Explore Calculators
+Crypto Calculators
+Crypto SIP Calculator
+Crypto Return
+Crypto Tax
+Crypto Futures
+Mutual Fund Related
+Mutual Fund
+SIP
+Lumpsum
+SWP
+Step Up SIP
+ELSS
+XIRR
+EMI Calculators
+EMI
+Home Loan EMI
+Car Loan EMI
+Credit Card EMI
+Credit Card EMI with GST
+Personal Loan EMI
+Education Loan EMI
+Loan Against Property EMI
+Home Loan Eligibility
+Interest Calculators
+Compound Interest
+Simple Interest
+Flat Interest
+Reverse Interest Rate
+Employment
+In-Hand Salary
+Salary Hike
+Work Experience
+PPF
+Gratuity
+Retirement
+EPF
+HRA
+Deposit Schemes
+FD
+RD
+Post Office FD
+Post Office RD
+Post Office MIS
+Post Office Savings Account
+Tax Calculators
+GST
+Income Tax
+TDS
+Government Investment Schemes
+Sukanya Samriddhu Yojana
+NPS
+Atal Pension Yojana
+SCSS
+KVP
+Post Office PPF
+Miscellaneous Tools
+Inflation
+CAGR
+NSC 2024
+Discount
+Stock Average
+ROI
+MTF
+Gold Rate
+Silver Rate
+Crypto Calculators
+Crypto SIP Calculator
+Crypto Return
+Crypto Tax
+Crypto Futures
+Mutual Fund Related
+Mutual Fund
+SIP
+Lumpsum
+SWP
+Step Up SIP
+ELSS
+XIRR
+EMI Calculators
+EMI
+Home Loan EMI
+Car Loan EMI
+Credit Card EMI
+Credit Card EMI with GST
+Personal Loan EMI
+Education Loan EMI
+Loan Against Property EMI
+Home Loan Eligibility
+Interest Calculators
+Compound Interest
+Simple Interest
+Flat Interest
+Reverse Interest Rate
+Employment
+In-Hand Salary
+Salary Hike
+Work Experience
+PPF
+Gratuity
+Retirement
+EPF
+HRA
+Deposit Schemes
+FD
+RD
+Post Office FD
+Post Office RD
+Post Office MIS
+Post Office Savings Account
+Tax Calculators
+GST
+Income Tax
+TDS
+Government Investment Schemes
+Sukanya Samriddhu Yojana
+NPS
+Atal Pension Yojana
+SCSS
+KVP
+Post Office PPF
+Miscellaneous Tools
+Inflation
+CAGR
+NSC 2024
+Discount
+Stock Average
+ROI
+MTF
+Gold Rate
+Silver Rate
+© 2018–2026 Operated by Bitcipher Labs LLP. All rights reserved.
+•
+Terms & Conditions
+•
+Privacy Policy
+•
+Trading Policy
+Download App Now
