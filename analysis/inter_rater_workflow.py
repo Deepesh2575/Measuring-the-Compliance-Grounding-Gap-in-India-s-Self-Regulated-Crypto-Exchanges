@@ -71,7 +71,8 @@ def _sample_criteria(criteria: pd.DataFrame, count: int, seed: int) -> pd.DataFr
 
 def _document_inventory(manifest: pd.DataFrame, exchange: str) -> str:
     """Return archived document paths or an explicit missing-archive statement."""
-    rows = manifest.loc[manifest["exchange"] == exchange, "archived_path"]
+    ex_rows = manifest.loc[manifest["exchange"] == exchange]
+    rows = ex_rows["archived_path"]
     paths: list[str] = []
     for value in rows.dropna():
         paths.extend(
@@ -79,7 +80,12 @@ def _document_inventory(manifest: pd.DataFrame, exchange: str) -> str:
             for path in str(value).split(";")
             if path.strip() and path.strip() != "(none archived locally)"
         )
-    return "; ".join(dict.fromkeys(paths)) if paths else "No local document listed in source manifest"
+    if paths:
+        return "; ".join(dict.fromkeys(paths))
+    statuses = [str(s).strip() for s in ex_rows.get("status", pd.Series(dtype=str)).dropna()]
+    if any("unverifiable" in s.lower() or "cloudflare" in s.lower() for s in statuses):
+        return "unverifiable – Cloudflare blocked (no local document archived)"
+    return "No local document listed in source manifest"
 
 
 def create_template(
@@ -156,6 +162,7 @@ def score_template(
     template_path: Path,
     key_path: Path,
     report_path: Path = DELIVERABLES_DIR / "inter_rater_report.json",
+    simulated: bool = False,
 ) -> dict[str, Any]:
     """Calculate pre-adjudication agreement using completed coder ratings."""
     template = pd.read_csv(template_path, dtype=str, keep_default_na=False, encoding="utf-8-sig")
@@ -186,9 +193,22 @@ def score_template(
     second_aligned = states.loc[assessable.index].map(CODING_STATE_TO_ALIGNED).to_numpy(dtype=int)
     primary_aligned = assessable["primary_aligned"].to_numpy(dtype=int)
     matches = int(np.sum(primary_aligned == second_aligned))
+    is_simulated = simulated or ("simulated" in template_path.name.lower())
     report: dict[str, Any] = {
         "method": "Cohen's unweighted kappa on binary aligned/not-aligned labels",
         "pre_adjudication": True,
+        "simulated_for_testing": is_simulated,
+        "data_origin": (
+            "simulated_for_workflow_testing"
+            if is_simulated
+            else "independent_human_second_coder"
+        ),
+        "human_validation_status": "prospective" if is_simulated else "completed",
+        "note": (
+            "Computed from simulated second-coder responses for workflow testing only; human second-coder validation remains prospective."
+            if is_simulated
+            else "Computed from independent pre-adjudication second-coder ratings."
+        ),
         "total_sampled_pairs": int(len(template)),
         "assessable_pairs": int(len(assessable)),
         "unassessable_or_blank_pairs": missing_count,
@@ -231,6 +251,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     score_parser.add_argument("--template", type=Path, required=True)
     score_parser.add_argument("--key", type=Path, required=True)
     score_parser.add_argument("--report", type=Path, default=DELIVERABLES_DIR / "inter_rater_report.json")
+    score_parser.add_argument(
+        "--simulated",
+        action="store_true",
+        help="Explicitly mark the resulting report as a simulated workflow-testing run.",
+    )
     args = parser.parse_args(argv)
 
     if args.command == "sample":
@@ -242,7 +267,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             key_path=args.key,
         )
     else:
-        score_template(args.template, args.key, args.report)
+        score_template(args.template, args.key, args.report, simulated=args.simulated)
     return 0
 
 

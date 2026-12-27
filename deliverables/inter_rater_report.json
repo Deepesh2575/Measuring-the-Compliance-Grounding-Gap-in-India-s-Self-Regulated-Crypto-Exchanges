@@ -1,0 +1,22 @@
+{
+  "method": "Cohen's unweighted kappa on binary aligned/not-aligned labels",
+  "pre_adjudication": true,
+  "simulated_for_testing": true,
+  "data_origin": "simulated_for_workflow_testing",
+  "human_validation_status": "prospective",
+  "note": "Computed from simulated second-coder responses for workflow testing only; human second-coder validation remains prospective.",
+  "total_sampled_pairs": 80,
+  "assessable_pairs": 60,
+  "unassessable_or_blank_pairs": 20,
+  "exact_matches": 57,
+  "percent_agreement": 95.0,
+  "cohens_kappa": 0.9,
+  "kappa_status": "defined",
+  "coding_state_counts": {
+    "\u2713": 23,
+    "(\u2713)": 7,
+    "(\u00d7)": 11,
+    "\u00d7": 19,
+    "unassessable": 20
+  }
+}

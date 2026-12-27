@@ -249,6 +249,38 @@ def alternative_incident_rules(
     return output
 
 
+def _collect_archive_flags(
+    source_manifest: pd.DataFrame, scores: pd.DataFrame
+) -> dict[str, dict[str, Any]]:
+    """Flag exchanges whose public archive is blocked/unverifiable without altering scores."""
+    flags: dict[str, dict[str, Any]] = {}
+    for exchange, group in source_manifest.groupby("exchange", sort=False):
+        statuses = [str(s).strip() for s in group["status"].dropna()]
+        archived = [
+            str(p).strip()
+            for p in group.get("archived_path", pd.Series(dtype=str)).dropna()
+            if str(p).strip() and str(p).strip() != "(none archived locally)"
+        ]
+        if any("unverifiable" in s.lower() or "cloudflare" in s.lower() for s in statuses) or not archived:
+            matrix_flag = None
+            col = f"{exchange}_archive_status"
+            if col in scores.columns:
+                vals = scores[col].dropna().astype(str).unique().tolist()
+                matrix_flag = vals[0] if vals else None
+            flags[str(exchange)] = {
+                "status": matrix_flag or "unverifiable – Cloudflare blocked",
+                "manifest_statuses": statuses,
+                "local_archived_files": len(archived),
+                "handling": "flagged_unverifiable_baseline_ex_ante_retained",
+            }
+            logger.warning(
+                "Archive flag for %s: %s (baseline ex-ante scores retained; no local archive)",
+                exchange,
+                flags[str(exchange)]["status"],
+            )
+    return flags
+
+
 def _collect_drift(
     reference: Any, actual: Any, tolerance: float, path: str = ""
 ) -> list[str]:
@@ -303,8 +335,11 @@ def run_audit(
         logger.error(message)
         raise RuntimeError(message)
 
+    archive_flags = _collect_archive_flags(inputs["source_manifest"], inputs["scores"])
+
     results.update(
         {
+            "archive_status_flags": archive_flags,
             "robustness": {
                 "seed": seed,
                 "bootstrap_resamples": BOOTSTRAP_RESAMPLES,

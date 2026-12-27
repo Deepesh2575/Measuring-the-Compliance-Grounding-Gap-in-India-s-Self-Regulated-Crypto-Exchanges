@@ -42,7 +42,7 @@ flowchart LR
 
 ## Repository map
 
-- `data/` — criterion definitions, exchange scores, incident register, BCMS mappings, document source manifest, archived text/PDFs, and an intentionally empty OSV-compatible advisory snapshot.
+- `data/` — criterion definitions, exchange scores, incident register, BCMS mappings, document source manifest, archived text/PDFs, and a minimal curated OSV-compatible offline advisory snapshot.
 - `analysis/` — source-document fetcher, evidence extractor, corpus/workbook builder, NLP agreement benchmark, and second-coder workflow.
 - `audit/` — single reproducible pipeline entry point and paths/configuration.
 - `app/` — FastAPI service, CSV-backed seed data, analytics, policy analyzer, TLS/dependency CBOM scanners, incident tracking, and educational signature/ZKP simulation.
@@ -84,7 +84,7 @@ Open `http://127.0.0.1:8000/docs`. The API includes:
 | `POST /api/layer2/scan-dependencies` | CycloneDX 1.6 BOM for a supplied requirements/pyproject/npm manifest |
 | `POST /api/zkp/simulate` | Explicitly pedagogical key/signature and proof simulation; never evidence of actual custody controls |
 
-The dependency scanner checks the local snapshot in `data/osv_advisories.json` by default. That snapshot currently contains no advisory records: `empty_local_snapshot_no_offline_vulnerability_conclusion` means **unknown**, not “no vulnerabilities.” Set `use_osv: true` to opt in to an online OSV query. Exact resolved package versions are needed for meaningful matching; unpinned constraints are reported as unresolved.
+The dependency scanner checks the local snapshot in `data/osv_advisories.json` by default. That snapshot holds a minimal curated subset of five verified historical PyPI advisories (`"complete": false`), so `local_snapshot_checked` matches only the records present and does **not** establish that arbitrary dependencies are vulnerability-free. Set `use_osv: true` to opt in to an online OSV query. Exact resolved package versions are needed for meaningful matching; unpinned constraints are reported as unresolved.
 
 ### Production mode
 
@@ -98,7 +98,7 @@ Run the primary pipeline from the repository root:
 .\.venv\Scripts\python.exe -m audit.run --seed 42
 ```
 
-The runner validates input schemas and sample counts, recomputes the reported scores and figures, performs the 10,000-resample bootstrap with seed 42, enumerates all 5,040 exact exchange permutations, runs seven leave-one-out analyses, evaluates the 35-cell threshold grid, and calculates two explicitly named alternative incident-inclusion sensitivities. Before writing `deliverables/audit_results.json`, it compares every shared value with the checked-in reference and fails on absolute drift greater than `0.0051` (default). The original paper scoring logic and primary thresholds are unchanged. Only seed 42 reproduces the checked-in bootstrap reference.
+The runner validates input schemas and sample counts, flags Unocoin's `unverifiable – Cloudflare blocked` archive cleanly in `deliverables/audit_results.json` without altering baseline scores, recomputes the reported scores and four figures, performs the 10,000-resample bootstrap with seed 42, enumerates all 5,040 exact exchange permutations, runs seven leave-one-out analyses, evaluates the 35-cell threshold grid, and calculates two explicitly named alternative incident-inclusion sensitivities. Before writing `deliverables/audit_results.json`, it compares every shared value with the checked-in reference and fails on absolute drift greater than `0.0051` (default). The original paper scoring logic and primary thresholds are unchanged. Only seed 42 reproduces the checked-in bootstrap reference. Automated CI in `.github/workflows/ci.yml` installs `requirements.txt`, runs `pytest`, executes `python -m audit.run --seed 42`, and verifies `deliverables/audit_results.json` and all four figures.
 
 ### Tables and figures
 
@@ -148,42 +148,46 @@ The corpus/workbook builder rewrites the rubric, score matrix, incident register
 .\.venv\Scripts\python.exe analysis\fetch_current_documents.py
 ```
 
-This is the sole required online archive operation. It does not modify the frozen research documents, coding matrix, or scores. It never fills gaps with generated text. A `gap` or `not_usable` status means a coder must locate/review a suitable public document manually; it is not evidence of absence. `usable_candidate` is a mechanical reviewability flag (successful status, ≥1,000 extracted characters, multiple document-specific terms, and no homepage-like title), not an assurance that a source is complete or authoritative.
+This is the sole required online archive operation. It does not modify the frozen research documents, coding matrix, or scores. It never fills gaps with generated text. The repository includes a completed capture run under `data/layer1_docs/current_fetches/` and `data/layer1_docs/current_fetches/fetch_manifest.csv` (22 records: 14 `usable_candidate`, 5 `not_usable`, and 3 `gap` entries for Unocoin after its homepage returned HTTP 403). A `gap` or `not_usable` status means a coder must locate/review a suitable public document manually; it is not evidence of absence. `usable_candidate` is a mechanical reviewability flag (successful status, ≥1,000 extracted characters, multiple document-specific terms, and no homepage-like title), not an assurance that a source is complete or authoritative.
 
 ### Double-code a blinded sample
 
-Generate a deterministic, approximately pillar-stratified template for 20 criteria across all seven exchanges:
+Generate a deterministic, approximately pillar-stratified template for 20 criteria across 4 exchanges (or all 7):
 
 ```powershell
-.\.venv\Scripts\python.exe analysis\inter_rater_workflow.py sample --criteria-count 20 --exchange-count 7 --seed 42
+.\.venv\Scripts\python.exe analysis\inter_rater_workflow.py sample --criteria-count 20 --exchange-count 4 --seed 42
 ```
 
-Share only `deliverables/inter_rater_template.csv` with the second coder. Keep `deliverables/inter_rater_pairing_key.csv` private; it contains the first-coder labels required for comparison. The second coder independently fills `second_coder_state` with one of `✓`, `(✓)`, `(×)`, `×`, or `unassessable`, plus evidence location and quote/reason. Do not show first-coder states before the second coder submits their ratings.
+The repository includes the blinded 20-criterion × 4-exchange template in `deliverables/inter_rater_template.csv` (80 pairs, with Unocoin flagged `unverifiable – Cloudflare blocked`) and the pairing key in `deliverables/inter_rater_pairing_key.csv`. Share only `deliverables/inter_rater_template.csv` with the second coder; do not show first-coder states before submission. The second coder independently fills `second_coder_state` with one of `✓`, `(✓)`, `(×)`, `×`, or `unassessable`, plus evidence location and quote/reason.
 
-Score the completed file before discussion/adjudication:
+Score a completed file before discussion/adjudication (or verify the pipeline against the clearly labelled simulated response file `deliverables/inter_rater_simulated_responses.csv`):
 
 ```powershell
 .\.venv\Scripts\python.exe analysis\inter_rater_workflow.py score `
-  --template deliverables\inter_rater_template.csv `
-  --key deliverables\inter_rater_pairing_key.csv
+  --template deliverables\inter_rater_simulated_responses.csv `
+  --key deliverables\inter_rater_pairing_key.csv `
+  --report deliverables\inter_rater_report.json `
+  --simulated
 ```
 
-The report `deliverables/inter_rater_report.json` includes assessable/unassessable counts, exact binary percent agreement, unweighted Cohen's kappa, and an explicit undefined-kappa status when expected agreement is 1.0. It reports pre-adjudication reliability; it does not treat consensus coding as independent agreement. No second-coder ratings are included or inferred in this repository.
+The generated `deliverables/inter_rater_report.json` includes assessable/unassessable counts, exact binary percent agreement, unweighted Cohen's kappa, and an explicit undefined-kappa status when expected agreement is 1.0. Because `deliverables/inter_rater_simulated_responses.csv` is synthetic test data (`"simulated_for_testing": true`, `"human_validation_status": "prospective"`), its agreement figures verify the workflow only and must **not** be reported as human inter-rater reliability; independent human second-coder validation remains prospective.
 
 ## Data provenance
 
 - Layer-1 definitions, scores, archived document text/PDFs, URLs, and capture dates are in `data/` and the source manifest. Some public pages may be stale, blocked, incomplete, or unavailable; presence in the archive does not establish complete criterion coverage.
 - The incident ledger contains 11 curated events and expert-assigned pillar deductions. Its `sources_verified` field often names publishers rather than storing stable direct URLs; transaction hashes, addresses, block references, and source capture dates remain missing for many entries. A ledger row is not an independently verified forensic finding.
 - The checked-in `deliverables/audit_results.json` is the reproducibility reference for the existing published headline values. The run validates those values before replacing the file with the extended robustness results.
-- The fetcher stores new captures separately under `data/layer1_docs/current_fetches/`; re-captured text must be reviewed and coded explicitly before it can affect the frozen score matrix.
-- The local OSV snapshot is empty by design until sourced advisory records are added. An empty file does not imply components are secure.
+- The fetcher stores new captures separately under `data/layer1_docs/current_fetches/` alongside `fetch_manifest.csv`; re-captured text must be reviewed and coded explicitly before it can affect the frozen score matrix.
+- Unocoin is permanently marked `unverifiable – Cloudflare blocked` in `data/layer1_source_manifest.csv` and `data/layer1_exchange_scores.csv` (`Unocoin_archive_status`) after persistent HTTP 403 Cloudflare anti-bot challenges; `python -m audit.run` flags this cleanly while preserving its December 6, 2026 *ex ante* baseline scores.
+- The local OSV snapshot (`data/osv_advisories.json`) holds a minimal curated subset of five historical PyPI advisories (`"complete": false`). It enables deterministic offline testing and basic matching, not exhaustive vulnerability coverage.
 
 ## Limitations
 
 - **Small, selected sample:** seven exchanges and 11 public incidents cannot support broad population estimates; incident visibility and reporting are not uniform.
 - **Exploratory/non-causal:** correlations, gap scores, and thresholds are descriptive and do not establish predictive validity, causation, or the absence of future risk.
-- **Single-coder baseline:** the current score matrix has no independent second-coder ratings. The inter-rater workflow is prospective; agreement statistics must only be reported after a second coder completes the blinded template.
-- **Incomplete evidence archive:** Unocoin's prior capture was blocked by an anti-bot response; the CoinSwitch security URL returned 404; some archived terms/privacy/security text may be incomplete or stale. The fetcher does not repair those gaps.
+- **Single-coder baseline (prospective human reliability):** the primary score matrix has no independent human second-coder ratings. The repository includes a blinded 20-criterion × 4-exchange template (`deliverables/inter_rater_template.csv`) and a clearly labelled simulated test run (`deliverables/inter_rater_simulated_responses.csv` -> `deliverables/inter_rater_report.json`), but human inter-rater reliability remains prospective until an independent coder completes the blinded template.
+- **Incomplete evidence archive:** Unocoin is permanently marked `unverifiable – Cloudflare blocked` (live site returns HTTP 403 anti-bot challenge; baseline December 6, 2026 *ex ante* coding retained without local documents); the CoinSwitch security URL returned 404; some archived terms/privacy/security text may be incomplete or stale.
+- **Partial offline advisory snapshot:** `data/osv_advisories.json` contains a minimal curated subset of five OSV records (`"complete": false`), not a full vulnerability database; offline dependency scans cannot certify packages as vulnerability-free.
 - **Subjective deductions and mappings:** incident deductions and BCMS associations are expert judgments applied to recorded event descriptions. A zero deduction or missing control mapping is not proof that a control existed or that no failure occurred.
 - **Source provenance gaps:** several incident rows lack direct source URLs, capture dates, and transaction-level artifacts. The register records reported values, not independent on-chain verification.
 - **Benchmark transferability:** the 85-criterion benchmark was adapted from a European MiCA/DORA context to Indian law and voluntary guidance. Its scores should not be read as a legal-compliance determination.

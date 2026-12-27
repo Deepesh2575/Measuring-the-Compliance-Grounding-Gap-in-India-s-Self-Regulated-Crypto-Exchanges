@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip check
+
+      - name: Run pytest
+        run: pytest -q
+
+      - name: Run reproducible audit pipeline
+        run: python -m audit.run --seed 42
+
+      - name: Verify audit_results.json output and drift status
+        run: |
+          python -c "
+          import json
+          from pathlib import Path
+          p = Path('deliverables/audit_results.json')
+          assert p.exists(), 'deliverables/audit_results.json was not produced'
+          data = json.loads(p.read_text(encoding='utf-8'))
+          drift = data.get('reference_drift_check', {})
+          assert drift.get('status') == 'passed', f'Unexpected drift check status: {drift}'
+          assert float(drift.get('tolerance', 1.0)) <= 0.0051, f'Tolerance too wide: {drift}'
+          for fig in (
+              'fig1_compliance_vs_resilience',
+              'fig2_four_pillar_heatmap',
+              'fig3_bcms_incident_matrix',
+              'fig4_bootstrap_masking_sensitivity',
+          ):
+              assert Path(f'figures/{fig}.png').exists(), f'Missing figures/{fig}.png'
+              assert Path(f'figures/{fig}.pdf').exists(), f'Missing figures/{fig}.pdf'
+          print('CI verification passed:', drift)
+          "

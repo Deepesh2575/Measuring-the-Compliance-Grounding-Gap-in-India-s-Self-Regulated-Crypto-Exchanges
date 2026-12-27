@@ -616,7 +616,7 @@ SOURCE_MANIFEST = [
     ("WazirX", "Bug Bounty Support Article", "data/layer1_docs/wazirx_bug_bounty.txt", "https://support.wazirx.com/hc/en-us/articles/360002288734-Do-you-have-a-Bug-Bounty-program", "2026-12-20", "Complete rendered text"),
     ("ZebPay", "Legal & Privacy Policy", "data/layer1_docs/zebpay_legal.txt", "https://zebpay.com/legal-privacy", "2026-12-06", "Complete text"),
     ("ZebPay", "Security Page", "data/layer1_docs/zebpay_security.txt", "https://zebpay.com/in/features/security", "2026-12-06", "Complete text"),
-    ("Unocoin", "Live Website Capture", "(none archived locally)", "https://www.unocoin.com/", "2026-12-06 baseline (re-check blocked 2026-12-20)", "HTTP 403 Cloudflare anti-bot challenge; baseline ex-ante coding retained (ORD-30 set to 0)"),
+    ("Unocoin", "Live Website Capture", "(none archived locally)", "https://www.unocoin.com/", "2026-12-06 baseline (re-check blocked 2026-12-20)", "unverifiable – Cloudflare blocked (HTTP 403 anti-bot challenge; baseline ex-ante coding retained; ORD-30 set to 0)"),
     ("CoinSwitch", "Terms of Use", "data/layer1_docs/coinswitch_terms.txt", "https://coinswitch.co/terms-of-use", "2026-12-20 (rendered SPA)", "Complete rendered text"),
     ("CoinSwitch", "Privacy Policy", "data/layer1_docs/coinswitch_privacy.txt", "https://coinswitch.co/bc/privacy-policy", "2026-12-06", "Complete text"),
     ("CoinSwitch", "KYC-AML Policy", "data/layer1_docs/coinswitch_aml_policy.txt", "https://coinswitch.co/aml-policy", "2026-12-20 (rendered SPA)", "Complete rendered text"),
@@ -669,6 +669,7 @@ def build_csvs() -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame, pd.DataFrame
             val = CODING_MATRIX[ex][cid]
             row[ex] = val
             row[f"{ex}_symbol"] = symbol_for(c["requirement_type"], val)
+        row["Unocoin_archive_status"] = "unverifiable – Cloudflare blocked"
         rows.append(row)
     df_l1 = pd.DataFrame(rows)
     df_l1.to_csv(DATA_DIR / "layer1_exchange_scores.csv", index=False, encoding="utf-8-sig")

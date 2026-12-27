@@ -126,9 +126,9 @@ def main() -> None:
                     "exchange": ex,
                     "coded_value": coded,
                     "symbol": sym,
-                    "source_file": "(blocked: HTTP 403 Cloudflare)",
+                    "source_file": "unverifiable – Cloudflare blocked (HTTP 403)",
                     "line_number": "",
-                    "verbatim_quote": "Live site gated by anti-bot challenge; Dec 6, 2026 ex-ante baseline retained.",
+                    "verbatim_quote": "Live site gated by Cloudflare anti-bot challenge; Dec 6, 2026 ex-ante baseline retained.",
                 })
                 continue
             fname, line_no, quote = find_first_evidence(files, pat)

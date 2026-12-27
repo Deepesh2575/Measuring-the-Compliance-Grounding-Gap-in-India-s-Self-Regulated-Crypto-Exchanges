@@ -1075,12 +1075,13 @@ def scan_dependency_file(
                 or (
                     bool(snapshot["advisories"])
                     and snapshot.get("snapshot_date") is not None
+                    and snapshot.get("complete") is not False
                 )
             )
         ),
         "note": (
             "An empty or incomplete advisory snapshot cannot establish that dependencies are vulnerability-free."
-            if not snapshot["advisories"]
+            if not snapshot["advisories"] or snapshot.get("complete") is False
             else "Matches are limited to the advisory records present in this snapshot."
         ),
     }

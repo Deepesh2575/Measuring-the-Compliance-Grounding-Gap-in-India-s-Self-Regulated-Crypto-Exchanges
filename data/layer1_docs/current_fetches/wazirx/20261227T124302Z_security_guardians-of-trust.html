@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WazirX — Guardians of Trust</title>
+  <link rel="icon" type="image/webp" href="/wlp/assets/logo-favicon.webp">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=IBM+Plex+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/wlp/shared.css">
+</head>
+<body>
+
+<div id="site-header"><nav class="bg-[#0d1117] border-b border-white/[0.08] fixed top-0 left-0 right-0 w-full z-50 px-4 md:px-10 py-3 flex items-center">
+  <a href="/" class="flex items-center no-underline" aria-label="WazirX home">
+    <img src="/wlp/assets/logo.png" alt="WazirX" class="h-9 w-auto block">
+  </a>
+</nav>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     HERO
+══════════════════════════════════════ -->
+<section class="hero-bg relative flex flex-col items-center justify-center min-h-[400px] md:min-h-[520px] px-4 md:px-6 py-10 md:py-12">
+
+  <div class="relative z-10 text-center w-full flex flex-col items-center">
+
+    <!-- Hero illustration -->
+    <div class="w-full max-w-[1100px] mx-auto">
+      <img
+        src="/wlp/assets/hero-illustration.webp"
+        alt="Guardians of Trust — Guardian Knight holding Bitcoin shield"
+        class="w-full block"
+      />
+    </div>
+
+    <!-- Subtitle -->
+    <p class="text-white/85 text-[15px] md:text-[17.5px] font-bold leading-[1.65] mt-[26px] max-w-[520px] text-center">
+      From strong asset protection to scam-proof strategies, <br/>
+      we have got your back — so you can trade with peace of mind.
+    </p>
+
+    <!-- CTAs -->
+    <div class="flex gap-3 mt-[26px] flex-wrap justify-center">
+      <a href="#security-partnerships" class="btn-yellow">See How WazirX Protects Crypto</a>
+      <a href="#think-before-you-click" class="btn-white">Learn How to Protect Yourself</a>
+    </div>
+
+    <!-- Quote -->
+    <p class="text-white/55 italic font-bold text-[15.5px] mt-8">
+      "When you know your guard never sleeps, you sleep better."
+    </p>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════
+     SECURITY PARTNERSHIPS
+══════════════════════════════════════ -->
+<section id="security-partnerships" class="bg-white px-4 md:px-8 py-10">
+  <div class="max-w-[1040px] mx-auto pb-[50px] text-center">
+
+    <!-- Icon -->
+    <div class="mb-[14px] flex justify-center">
+      <img src="/wlp/assets/guardians-at-work-icon.webp" alt="Guardians at Work" class="w-[100px] object-contain block">
+    </div>
+
+    <!-- Badge -->
+    <div class="mb-[22px]">
+      <span class="inline-block bg-[#edf0f5] text-[#4a5568] py-[5px] px-[18px] rounded-full text-[14.5px] font-semibold border border-black/[0.06]">Guardians at Work</span>
+    </div>
+
+    <h2 class="text-[clamp(22px,3.2vw,36px)] font-bold text-[#0d1117] tracking-tight mb-[10px]">
+      Inside WazirX's Security Partnerships
+    </h2>
+    <p class="text-[#636e7e] text-[16.5px] leading-[1.75] max-w-[600px] mx-auto mb-9">
+      Behind every login is a fortress. We have teamed up with the best in the business to keep assets safe, secure, and always under control.
+    </p>
+
+    <!-- News cards -->
+    <div class="relative sm:px-10 lg:px-10" id="partnerships-carousel">
+
+      <!-- Prev button -->
+      <button id="carousel-prev" aria-label="Previous" class="absolute left-0 top-1/2 -translate-y-1/2 lg:-translate-x-4 z-10 w-10 h-10 rounded-full bg-white border border-[#dde3ec] shadow-md hidden sm:flex items-center justify-center hover:bg-[#f0f4ff] transition-colors disabled:opacity-30 disabled:cursor-not-allowed" disabled>
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M11 14L6 9l5-5" stroke="#0d1117" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+
+      <!-- Slide track viewport -->
+      <div class="overflow-hidden px-4 py-6 -m-4">
+        <div id="carousel-track" class="flex gap-[30px] transition-transform duration-500 ease-in-out text-left">
+
+          <!-- Card 1: BitGo partnership -->
+          <div class="news-card carousel-card flex-none">
+            <img src="/wlp/assets/bitgo-partnership.webp" alt="WazirX Partners With BitGo" class="w-full h-[194px] object-cover block"/>
+            <div class="px-5 pt-[18px] pb-6">
+              <h3 class="font-bold text-[17px] text-[#0d1117] mb-[7px]">WazirX Partners With BitGo To Enhance Security</h3>
+              <p class="text-[#636e7e] text-[14.5px] leading-[1.68] mb-5">WazirX has partnered with BitGo to strengthen asset security - a key step toward delivering our promise to come back stronger.</p>
+              <a href="https://wazirx.com/blog/wazirx-partners-with-bitgo-to-enhance-security-and-fortify-users-trust/" target="_blank" rel="noopener noreferrer" class="read-more">Read More&gt;&gt;</a>
+            </div>
+          </div>
+
+          <!-- Card 2: Bharat Web3 -->
+          <div class="news-card carousel-card flex-none">
+            <img src="/wlp/assets/news-istart-web3-workshop.webp" alt="iStart Web3 Workshop with Bharat Web3 Association" class="w-full h-[194px] object-cover block"/>
+            <div class="px-5 pt-[18px] pb-6">
+              <h3 class="font-bold text-[17px] text-[#0d1117] mb-[7px]">iStart Web3 Workshop with Bharat Web3 Association</h3>
+              <p class="text-[#636e7e] text-[14.5px] leading-[1.68] mb-5">WazirX participated in a Web3 awareness workshop with BWA and Rajasthan's iStart, covering fundamentals, trends, and Web3 startup insights.</p>
+              <a href="https://www.linkedin.com/posts/wazirx_istart-web3-workshop-in-jaipur-activity-7113395400526467072-yFxy?utm_source=share&utm_medium=member_desktop&rcm=ACoAACeGfqABV3dSQaHs1CvyM1VN8O8XPJe783E" target="_blank" rel="noopener noreferrer" class="read-more">Read More&gt;&gt;</a>
+            </div>
+          </div>
+
+          <!-- Card 3: Biometric 2FA -->
+          <div class="news-card carousel-card flex-none">
+            <img src="/wlp/assets/news-biometric-2fa.webp" alt="WazirX Introduces Biometric 2FA Verification" class="w-full h-[194px] object-cover block"/>
+            <div class="px-5 pt-[18px] pb-6">
+              <h3 class="font-bold text-[17px] text-[#0d1117] mb-[7px]">WazirX Introduces Biometric 2FA Verification</h3>
+              <p class="text-[#636e7e] text-[14.5px] leading-[1.68] mb-5">Biometric 2FA on WazirX adds an extra layer of security - using unique biometric data that makes unauthorized access significantly harder.</p>
+              <a href="https://wazirx.com/blog/level-up-the-security-with-biometric-2fa-verification-on-wazirx/" target="_blank" rel="noopener noreferrer" class="read-more">Read More&gt;&gt;</a>
+            </div>
+          </div>
+
+          <!-- Card 4: Haryana Web3 -->
+          <div class="news-card carousel-card flex-none">
+            <img src="/wlp/assets/news-web3-haryana.webp" alt="Pioneering Web3 Innovation in Haryana" class="w-full h-[194px] object-cover block"/>
+            <div class="px-5 pt-[18px] pb-6">
+              <h3 class="font-bold text-[17px] text-[#0d1117] mb-[7px]">Pioneering Web3 Innovation in Haryana</h3>
+              <p class="text-[#636e7e] text-[14.5px] leading-[1.68] mb-5">WazirX played a key role in shaping Haryana's Emerging Technology Policy, advancing Web3 and blockchain in India's digital journey.</p>
+              <a href="https://www.linkedin.com/posts/wazirx_wazirx-bwa-activity-7142416370851364865-CveO?utm_source=share&utm_medium=member_desktop&rcm=ACoAACeGfqABV3dSQaHs1CvyM1VN8O8XPJe783E" target="_blank" rel="noopener noreferrer" class="read-more">Read More&gt;&gt;</a>
+            </div>
+          </div>
+
+          <!-- Card 5: Assam Police -->
+          <div class="news-card carousel-card flex-none">
+            <img src="/wlp/assets/news-assam-police-training.webp" alt="Crypto Investigation Training, Assam Police" class="w-full h-[194px] object-cover block"/>
+            <div class="px-5 pt-[18px] pb-6">
+              <h3 class="font-bold text-[17px] text-[#0d1117] mb-[7px]">Crypto Investigation Training, Assam Police Headquarters</h3>
+              <p class="text-[#636e7e] text-[14.5px] leading-[1.68] mb-5">WazirX conducted a crypto investigation training at Assam Police HQ, covering blockchain tracking and real-world case studies for practical insights.</p>
+              <a href="https://www.linkedin.com/posts/wazirx_crypto-investigation-training-assam-police-activity-7140586996904751106-dVGD?utm_source=share&utm_medium=member_desktop&rcm=ACoAACeGfqABV3dSQaHs1CvyM1VN8O8XPJe783E" target="_blank" rel="noopener noreferrer" class="read-more">Read More&gt;&gt;</a>
+            </div>
+          </div>
+
+          <!-- Card 6: RBI & BIS Training -->
+          <div class="news-card carousel-card flex-none">
+            <img src="/wlp/assets/news-rbi-bis-training.webp" alt="Digital Asset Training with RBI and BIS" class="w-full h-[194px] object-cover block"/>
+            <div class="px-5 pt-[18px] pb-6">
+              <h3 class="font-bold text-[17px] text-[#0d1117] mb-[7px]">Digital Asset Training with RBI &amp; BIS Financial Stability Institute</h3>
+              <p class="text-[#636e7e] text-[14.5px] leading-[1.68] mb-5">WazirX contributed to an RBI and BIS training, covering digital asset evolution, global trends, and India's crypto landscape.</p>
+              <a href="https://www.linkedin.com/posts/wazirx_digital-assets-training-session-activity-7127182376065003520-_Daq?utm_source=share&utm_medium=member_desktop&rcm=ACoAACeGfqABV3dSQaHs1CvyM1VN8O8XPJe783E" target="_blank" rel="noopener noreferrer" class="read-more">Read More&gt;&gt;</a>
+            </div>
+          </div>
+
+          <!-- Card 7: Lucknow Police -->
+          <div class="news-card carousel-card flex-none">
+            <img src="/wlp/assets/news-lucknow-police-training.webp" alt="Crypto Training, Lucknow Police Headquarters" class="w-full h-[194px] object-cover block"/>
+            <div class="px-5 pt-[18px] pb-6">
+              <h3 class="font-bold text-[17px] text-[#0d1117] mb-[7px]">Crypto Training Session, Lucknow Police Headquarters</h3>
+              <p class="text-[#636e7e] text-[14.5px] leading-[1.68] mb-5">WazirX conducted a comprehensive crypto training at Lucknow Police HQ, covering blockchain tracking and key concepts for law enforcement.</p>
+              <a href="https://www.linkedin.com/posts/wazirx_training-session-at-lucknow-police-headquarters-activity-7104327249855705088-k28N?utm_source=share&utm_medium=member_desktop&rcm=ACoAACeGfqABV3dSQaHs1CvyM1VN8O8XPJe783E" target="_blank" rel="noopener noreferrer" class="read-more">Read More&gt;&gt;</a>
+            </div>
+          </div>
+
+          <!-- Card 8: NIA Delhi -->
+          <div class="news-card carousel-card flex-none">
+            <img src="/wlp/assets/news-nia-delhi-training.webp" alt="Training Session at NIA Delhi" class="w-full h-[194px] object-cover block"/>
+            <div class="px-5 pt-[18px] pb-6">
+              <h3 class="font-bold text-[17px] text-[#0d1117] mb-[7px]">Training Session at the National Investigation Agency (NIA), Delhi</h3>
+              <p class="text-[#636e7e] text-[14.5px] leading-[1.68] mb-5">WazirX conducted a training session at the National Investigation Agency (NIA), Delhi, on crypto investigations.</p>
+              <a href="https://www.linkedin.com/posts/wazirx_training-session-at-nia-delhi-activity-7082956845094453248-Xn4u?utm_source=share&utm_medium=member_desktop&rcm=ACoAACeGfqABV3dSQaHs1CvyM1VN8O8XPJe783E" target="_blank" rel="noopener noreferrer" class="read-more">Read More&gt;&gt;</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Next button -->
+      <button id="carousel-next" aria-label="Next" class="absolute right-0 top-1/2 -translate-y-1/2 lg:translate-x-4 z-10 w-10 h-10 rounded-full bg-white border border-[#dde3ec] shadow-md hidden sm:flex items-center justify-center hover:bg-[#f0f4ff] transition-colors disabled:opacity-30 disabled:cursor-not-allowed">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M7 4l5 5-5 5" stroke="#0d1117" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+
+      <!-- Dot indicators -->
+      <div id="carousel-dots" class="flex justify-center gap-2 mt-7"></div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════
+     PARTNER CARDS: BITGO + FIREBLOCKS
+══════════════════════════════════════ -->
+<section class="bg-[#f2f5fb] px-4 md:px-8 py-12 md:py-20">
+  <div class="max-w-[1040px] mx-auto">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-[30px]">
+
+      <!-- BitGo card -->
+      <div class="partner-card">
+        <img src="/wlp/assets/bitgo-partnership.webp" alt="WazirX × BitGo Partnership" class="w-full h-[215px] object-cover block">
+        <div class="p-6 bg-white">
+          <h3 class="font-bold text-[19px] text-[#0d1117] mb-[11px]">BitGo</h3>
+          <p class="text-[#636e7e] text-[15px] leading-[1.78] mb-6">
+            WazirX has partnered with BitGo to strengthen asset security - a key step toward delivering our promise to come back stronger.
+          </p>
+          <a href="https://wazirx.com/blog/zettai-selects-bitgo-to-enhance-fund-security-and-rebuild-user-trust/" target="_blank" rel="noopener noreferrer" class="btn-yellow">Read More</a>
+        </div>
+      </div>
+
+      <!-- Fireblocks card -->
+      <div class="partner-card">
+        <img src="/wlp/assets/fireblocks-partnership.webp" alt="WazirX × Fireblocks Partnership" class="w-full h-[215px] object-cover block">
+        <div class="p-6 bg-white">
+          <h3 class="font-bold text-[19px] text-[#0d1117] mb-[11px]">Fireblocks</h3>
+          <p class="text-[#636e7e] text-[15px] leading-[1.78] mb-6">
+            In January 2026, WazirX announced the integration of Fireblocks to further strengthen platform asset security.
+          </p>
+          <a href="https://wazirx.com/blog/wazirx-integrates-fireblocks-to-enhance-digital-asset-custody/" target="_blank" rel="noopener noreferrer" class="btn-yellow">Read More</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════
+     THINK BEFORE YOU CLICK — Heading
+══════════════════════════════════════ -->
+<section id="think-before-you-click" class="[background:radial-gradient(ellipse_80%_60%_at_50%_100%,#c8d4f5_0%,#dce4f7_40%,#eef1fb_100%)] px-4 md:px-8 pt-12 md:pt-[72px] pb-8 md:pb-[44px]">
+  <div class="max-w-[880px] mx-auto mb-[50px] text-center">
+
+    <!-- Icon -->
+    <div class="mx-auto mb-[18px] flex justify-center">
+      <img src="/wlp/assets/think-before-click-icon.webp" alt="Think Before You Click" class="w-[72px] h-[72px] object-contain block">
+    </div>
+
+    <h2 class="text-[clamp(20px,3vw,32px)] font-bold text-[#0d1117] tracking-[-0.02em] mb-[15px]">
+      Bacche Bacche Ko Pata Hai
+    </h2>
+    <p class="text-[#636e7e] text-[15px] md:text-[16.5px] leading-[1.78] mx-auto">
+      The scams are real, and the tricks are clever, but with the right investing approach and awareness, they're easier to spot and avoid.
+    </p>
+  </div>
+
+
+<!-- ══════════════════════════════════════
+     THINK BEFORE YOU CLICK — Videos
+══════════════════════════════════════ -->
+  <div class="max-w-[960px] mx-auto">
+
+    <!-- Row 1: latest video (Video 6), full-width -->
+    <div class="mb-[14px]">
+      <button type="button" data-video-id="jajfTessaZs" class="video-thumb w-full rounded-xl overflow-hidden block border-0 p-0 cursor-pointer relative transition-[transform,box-shadow] duration-[180ms] hover:-translate-y-[3px] hover:shadow-[0_10px_28px_rgba(0,0,0,0.22)]">
+        <div class="aspect-video relative bg-[#0d1117]">
+          <img src="https://img.youtube.com/vi/jajfTessaZs/maxresdefault.jpg" alt="Think Before You Click — Video 6" class="w-full h-full object-cover block">
+          <div class="absolute inset-0 bg-black/[0.28]"></div>
+          <div class="absolute inset-0 flex items-center justify-center">
+            <div class="w-[72px] h-[72px] bg-white/[0.95] rounded-full flex items-center justify-center shadow-[0_6px_28px_rgba(0,0,0,0.35)] transition-[transform,background] duration-150 hover:scale-110 hover:bg-white">
+              <svg width="26" height="30" viewBox="0 0 26 30" fill="none"><path d="M3 2L23 15L3 28V2Z" fill="#0d1117"/></svg>
+            </div>
+          </div>
+        </div>
+      </button>
+    </div>
+
+    <!-- Row 2: videos 5, 1-4 -->
+    <div class="grid grid-cols-1 sm:grid-cols-5 gap-[14px] mb-12">
+
+      <!-- Video 5 -->
+      <button type="button" data-video-id="15E5gutVIFA" class="video-thumb rounded-xl overflow-hidden block border-0 p-0 cursor-pointer relative transition-[transform,box-shadow] duration-[180ms] hover:-translate-y-[3px] hover:shadow-[0_10px_28px_rgba(0,0,0,0.22)]">
+        <div class="aspect-video relative bg-[#0d1117]">
+          <img src="https://img.youtube.com/vi/15E5gutVIFA/maxresdefault.jpg" alt="Think Before You Click — Video 5" class="w-full h-full object-cover block">
+          <div class="absolute inset-0 bg-black/[0.28]"></div>
+          <div class="absolute inset-0 flex items-center justify-center">
+            <div class="w-[56px] h-[56px] bg-white/[0.95] rounded-full flex items-center justify-center shadow-[0_4px_20px_rgba(0,0,0,0.32)] transition-[transform,background] duration-150 hover:scale-110 hover:bg-white">
+              <svg width="20" height="24" viewBox="0 0 26 30" fill="none"><path d="M3 2L23 15L3 28V2Z" fill="#0d1117"/></svg>
+            </div>
+          </div>
+        </div>
+      </button>
+
+      <!-- Video 1 -->
+      <button type="button" data-video-id="-GcG9HLCTcw" class="video-thumb rounded-xl overflow-hidden block border-0 p-0 cursor-pointer relative transition-[transform,box-shadow] duration-[180ms] hover:-translate-y-[3px] hover:shadow-[0_10px_28px_rgba(0,0,0,0.22)]">
+        <div class="aspect-video relative bg-[#0d1117]">
+          <img src="https://img.youtube.com/vi/-GcG9HLCTcw/maxresdefault.jpg" alt="Think Before You Click — Video 1" class="w-full h-full object-cover block">
+          <div class="absolute inset-0 bg-black/[0.28]"></div>
+          <div class="absolute inset-0 flex items-center justify-center">
+            <div class="w-[56px] h-[56px] bg-white/[0.95] rounded-full flex items-center justify-center shadow-[0_4px_20px_rgba(0,0,0,0.32)] transition-[transform,background] duration-150 hover:scale-110 hover:bg-white">
+              <svg width="20" height="24" viewBox="0 0 26 30" fill="none"><path d="M3 2L23 15L3 28V2Z" fill="#0d1117"/></svg>
+            </div>
+          </div>
+        </div>
+      </button>
+
+      <!-- Video 2 -->
+      <button type="button" data-video-id="Gxd9YmDQJ-w" class="video-thumb rounded-xl overflow-hidden block border-0 p-0 cursor-pointer relative transition-[transform,box-shadow] duration-[180ms] hover:-translate-y-[3px] hover:shadow-[0_10px_28px_rgba(0,0,0,0.22)]">
+        <div class="aspect-video relative bg-[#0d1117]">
+          <img src="https://img.youtube.com/vi/Gxd9YmDQJ-w/maxresdefault.jpg" alt="Think Before You Click — Video 2" class="w-full h-full object-cover block">
+          <div class="absolute inset-0 bg-black/[0.28]"></div>
+          <div class="absolute inset-0 flex items-center justify-center">
+            <div class="w-[56px] h-[56px] bg-white/[0.95] rounded-full flex items-center justify-center shadow-[0_4px_20px_rgba(0,0,0,0.32)] transition-[transform,background] duration-150 hover:scale-110 hover:bg-white">
+              <svg width="20" height="24" viewBox="0 0 26 30" fill="none"><path d="M3 2L23 15L3 28V2Z" fill="#0d1117"/></svg>
+            </div>
+          </div>
+        </div>
+      </button>
+
+      <!-- Video 3 -->
+      <button type="button" data-video-id="OLE2lG1z-WU" class="video-thumb rounded-xl overflow-hidden block border-0 p-0 cursor-pointer relative transition-[transform,box-shadow] duration-[180ms] hover:-translate-y-[3px] hover:shadow-[0_10px_28px_rgba(0,0,0,0.22)]">
+        <div class="aspect-video relative bg-[#0d1117]">
+          <img src="https://img.youtube.com/vi/OLE2lG1z-WU/maxresdefault.jpg" alt="Think Before You Click — Video 3" class="w-full h-full object-cover block">
+          <div class="absolute inset-0 bg-black/[0.28]"></div>
+          <div class="absolute inset-0 flex items-center justify-center">
+            <div class="w-[56px] h-[56px] bg-white/[0.95] rounded-full flex items-center justify-center shadow-[0_4px_20px_rgba(0,0,0,0.32)] transition-[transform,background] duration-150 hover:scale-110 hover:bg-white">
+              <svg width="20" height="24" viewBox="0 0 26 30" fill="none"><path d="M3 2L23 15L3 28V2Z" fill="#0d1117"/></svg>
+            </div>
+          </div>
+        </div>
+      </button>
+
+      <!-- Video 4 -->
+      <button type="button" data-video-id="W5UcyT4zYng" class="video-thumb rounded-xl overflow-hidden block border-0 p-0 cursor-pointer relative transition-[transform,box-shadow] duration-[180ms] hover:-translate-y-[3px] hover:shadow-[0_10px_28px_rgba(0,0,0,0.22)]">
+        <div class="aspect-video relative bg-[#0d1117]">
+          <img src="https://img.youtube.com/vi/W5UcyT4zYng/maxresdefault.jpg" alt="Think Before You Click — Video 4" class="w-full h-full object-cover block">
+          <div class="absolute inset-0 bg-black/[0.28]"></div>
+          <div class="absolute inset-0 flex items-center justify-center">
+            <div class="w-[56px] h-[56px] bg-white/[0.95] rounded-full flex items-center justify-center shadow-[0_4px_20px_rgba(0,0,0,0.32)] transition-[transform,background] duration-150 hover:scale-110 hover:bg-white">
+              <svg width="20" height="24" viewBox="0 0 26 30" fill="none"><path d="M3 2L23 15L3 28V2Z" fill="#0d1117"/></svg>
+            </div>
+          </div>
+        </div>
+      </button>
+    </div>
+
+    <!-- Awareness quote -->
+    <p class="italic text-[19px] font-medium text-[#2a3a5a] text-center tracking-[0.01em]">
+      "Awareness is your best armor"
+    </p>
+
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════
+     KNOWLEDGE SECTION
+══════════════════════════════════════ -->
+<section class="bg-[#f2f5fb] px-4 md:px-8 pt-12 md:pt-[72px] pb-12 md:pb-16">
+  <div class="max-w-[1040px] mx-auto text-center">
+
+    <!-- Icon -->
+    <div class="mx-auto mb-[18px] flex justify-center">
+      <img src="/wlp/assets/knowledge-icon.webp" alt="Knowledge" class="w-[72px] h-[72px] object-contain block">
+    </div>
+
+    <h2 class="text-[clamp(20px,3vw,32px)] font-bold text-[#0d1117] tracking-[-0.025em] mb-9">
+      Awareness is Your First Line of Defense
+    </h2>
+
+    <!-- Blog cards -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[14px] mb-10">
+      <div class="rounded-xl border border-[#dde3ec] overflow-hidden bg-white flex flex-col">
+        <img src="/wlp/assets/knowledge-crypto-impersonation-scams.webp" alt="Crypto Impersonation Scams Explained: How to Spot and Avoid Them" class="w-full aspect-video object-cover block">
+        <div class="px-4 pt-[14px] pb-5 bg-white text-left flex flex-col flex-1">
+          <h3 class="text-[#0d1117] font-semibold text-[15.5px] leading-[1.5] mb-[8px]">Crypto Impersonation Scams Explained: How to Spot and Avoid Them</h3>
+          <p class="text-[#636e7e] text-[13.5px] leading-[1.65] mb-5 flex-1">Learn how crypto impersonation scams work, their common warning signs, and how to identify fake support accounts, websites, and investment offers.</p>
+          <a href="https://wazirx.com/blog/crypto-impersonation-scams-explained/" target="_blank" rel="noopener noreferrer" class="btn-blue !py-[9px] !px-5 !text-[14.5px] !rounded-[6px] self-start">Read More</a>
+        </div>
+      </div>
+      <div class="rounded-xl border border-[#dde3ec] overflow-hidden bg-white flex flex-col">
+        <img src="/wlp/assets/knowledge-crypto-influencer-scams.webp" alt="Crypto Influencer Scams: When Online Hype Becomes a Financial Trap" class="w-full aspect-video object-cover block">
+        <div class="px-4 pt-[14px] pb-5 bg-white text-left flex flex-col flex-1">
+          <h3 class="text-[#0d1117] font-semibold text-[15.5px] leading-[1.5] mb-[8px]">Crypto Influencer Scams: When Online Hype Becomes a Financial Trap</h3>
+          <p class="text-[#636e7e] text-[13.5px] leading-[1.65] mb-5 flex-1">Learn how crypto influencer scams work, from undisclosed paid promotions to pump-and-dump schemes, and how to evaluate influencer recommendations safely.</p>
+          <a href="https://wazirx.com/blog/crypto-influencer-scams-explained/" target="_blank" rel="noopener noreferrer" class="btn-blue !py-[9px] !px-5 !text-[14.5px] !rounded-[6px] self-start">Read More</a>
+        </div>
+      </div>
+      <div class="rounded-xl border border-[#dde3ec] overflow-hidden bg-white flex flex-col">
+        <img src="/wlp/assets/knowledge-crypto-giveaway-scams.webp" alt="Crypto Giveaway Scams Explained: Why Free Crypto Can Cost You" class="w-full aspect-video object-cover block">
+        <div class="px-4 pt-[14px] pb-5 bg-white text-left flex flex-col flex-1">
+          <h3 class="text-[#0d1117] font-semibold text-[15.5px] leading-[1.5] mb-[8px]">Crypto Giveaway Scams Explained: Why Free Crypto Can Cost You</h3>
+          <p class="text-[#636e7e] text-[13.5px] leading-[1.65] mb-5 flex-1">Learn how crypto giveaway scams work, common tactics used by fraudsters, warning signs, and ways to protect your funds from fake crypto rewards.</p>
+          <a href="https://wazirx.com/blog/crypto-giveaway-scams-explained/" target="_blank" rel="noopener noreferrer" class="btn-blue !py-[9px] !px-5 !text-[14.5px] !rounded-[6px] self-start">Read More</a>
+        </div>
+      </div>
+      <div class="rounded-xl border border-[#dde3ec] overflow-hidden bg-white flex flex-col">
+        <img src="/wlp/assets/knowledge-portfolio-diversification.webp" alt="The Importance of Portfolio Diversification in Crypto" class="w-full aspect-video object-cover block">
+        <div class="px-4 pt-[14px] pb-5 bg-white text-left flex flex-col flex-1">
+          <h3 class="text-[#0d1117] font-semibold text-[15.5px] leading-[1.5] mb-[8px]">The Importance of Portfolio Diversification in Crypto</h3>
+          <p class="text-[#636e7e] text-[13.5px] leading-[1.65] mb-5 flex-1">Learn how crypto portfolio diversification can protect your investments and help you navigate Web3 more confidently.</p>
+          <a href="https://wazirx.com/blog/crypto-portfolio-diversification-guide/" target="_blank" rel="noopener noreferrer" class="btn-blue !py-[9px] !px-5 !text-[14.5px] !rounded-[6px] self-start">Read More</a>
+        </div>
+      </div>
+      <div class="rounded-xl border border-[#dde3ec] overflow-hidden bg-white flex flex-col">
+        <img src="/wlp/assets/knowledge-crypto-loan-investment.webp" alt="Thinking of Taking a Loan to Invest in Crypto? Read This First" class="w-full aspect-video object-cover block">
+        <div class="px-4 pt-[14px] pb-5 bg-white text-left flex flex-col flex-1">
+          <h3 class="text-[#0d1117] font-semibold text-[15.5px] leading-[1.5] mb-[8px]">Thinking of Taking a Loan to Invest in Crypto? Read This First</h3>
+          <p class="text-[#636e7e] text-[13.5px] leading-[1.65] mb-5 flex-1">Understand the risks, avoid scams, and learn how to make safer, more responsible decisions before borrowing to invest.</p>
+          <a href="https://wazirx.com/blog/crypto-loan-investment-risks-guide/" target="_blank" rel="noopener noreferrer" class="btn-blue !py-[9px] !px-5 !text-[14.5px] !rounded-[6px] self-start">Read More</a>
+        </div>
+      </div>
+      <div class="rounded-xl border border-[#dde3ec] overflow-hidden bg-white flex flex-col">
+        <img src="/wlp/assets/knowledge-crypto-ponzi-schemes.webp" alt="Crypto Ponzi Schemes Explained: Red Flags You Should Never Ignore" class="w-full aspect-video object-cover block">
+        <div class="px-4 pt-[14px] pb-5 bg-white text-left flex flex-col flex-1">
+          <h3 class="text-[#0d1117] font-semibold text-[15.5px] leading-[1.5] mb-[8px]">Crypto Ponzi Schemes Explained: Red Flags You Should Never Ignore</h3>
+          <p class="text-[#636e7e] text-[13.5px] leading-[1.65] mb-5 flex-1">Learn how crypto Ponzi schemes work, spot key red flags, and protect your investments from scams that promise high returns.</p>
+          <a href="https://wazirx.com/blog/crypto-ponzi-schemes-explained/" target="_blank" rel="noopener noreferrer" class="btn-blue !py-[9px] !px-5 !text-[14.5px] !rounded-[6px] self-start">Read More</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<div id="site-footer"><footer class="bg-[#0d1117] border-t border-white/[0.07]">
+
+  <!-- Logo + Stats row -->
+  <div class="max-w-[1280px] mx-auto px-4 md:px-8 pt-8 pb-6 flex items-center justify-between flex-wrap gap-[18px]">
+
+    <!-- Logo -->
+    <a href="https://wazirx.com" class="flex items-center no-underline" aria-label="WazirX home">
+      <svg width="102px" height="23px" viewBox="0 0 102 23" aria-label="WazirX"><g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"><g fill="#3067F0"><g transform="translate(0.000000, 0.884615)"><polygon points="32.4659579 7.27630012 36.1829866 7.27630012 37.9774143 14.355762 39.9642595 7.27630012 42.9763345 7.27630012 44.9630223 14.355762 46.75745 7.27630012 50.4746362 7.27630012 46.75745 18.7264668 43.4890282 18.7264668 41.4061316 11.2469456 39.4194438 18.6957628 36.0869353 18.6957628"></polygon><path d="M57.2358777,15.8639327 C55.5724578,15.8639327 54.2238027,14.5686177 54.2238027,12.9706492 C54.2238027,11.3726807 55.5724578,10.0772145 57.2358777,10.0772145 C58.8992977,10.0772145 60.2479527,11.3726807 60.2479527,12.9706492 C60.2479527,14.5686177 58.8992977,15.8639327 57.2358777,15.8639327 L57.2358777,15.8639327 Z M60.2479527,7.24549026 L60.2479527,8.47939723 C59.6303899,7.44105801 58.6070497,6.87613492 56.9795309,6.87613492 C53.4046896,6.87613492 50.6347899,9.53664285 50.6347899,12.9706492 C50.6347899,16.4045043 53.2763588,19.188282 56.8513575,19.188282 C58.5675269,19.188282 59.6210997,18.5970412 60.2479527,17.536468 L60.2479527,18.6956569 L63.7728788,18.6956569 L63.7728788,7.24549026 L60.2479527,7.24549026 Z"></path><polygon points="65.4390858 7.24550538 74.2832082 7.24550538 74.2832082 9.95411118 69.6688082 16.1101847 74.2832082 16.1101847 74.2832082 18.695672 65.4390858 18.695672 65.4390858 16.3564216 70.5019353 9.83099273 65.4390858 9.83099273"></polygon><polygon points="75.8853285 18.6957023 79.4743413 18.6957023 79.4743413 7.24553563 75.8853285 7.24553563"></polygon><path d="M85.3703809,8.41414748 L85.3703809,7.24542975 L82.0378723,7.24542975 L82.0378723,18.6957477 L85.6267277,18.6957477 L85.6267277,12.262582 C85.6267277,10.1388645 88.3826133,10.3235421 88.3826133,10.3235421 L88.3826133,6.87607442 C86.6414075,6.87607442 85.7582078,7.81277286 85.3703809,8.41414748"></path><polygon points="88.8311415 7.24550538 93.125108 7.24550538 95.0475516 10.2619073 96.9703102 7.24550538 101.264119 7.24550538 97.1625703 12.601309 101.712884 18.5109944 101.712884 18.695672 97.4189171 18.695672 95.0475516 15.1867964 92.6765011 18.695672 88.3825346 18.695672 88.3825346 18.5109944 92.8687612 12.601309"></polygon><path d="M79.2180102,4.72150163 C79.2180102,3.90550161 78.529275,3.24408028 77.6797719,3.24408028 C76.8304263,3.24408028 76.1418485,3.90550161 76.1418485,4.72150163 C76.1418485,5.53750164 76.8304263,6.19892297 77.6797719,6.19892297 C78.529275,6.19892297 79.2180102,5.53750164 79.2180102,4.72150163"></path><g><polygon points="1.07062759 22.1149501 25.4030729 22.1149501 25.4030729 19.3582389 1.07062759 19.3582389"></polygon><polygon points="6.00200318 8.47464284 0 4.47199823 1.10336575 16.4177469"></polygon><polygon points="8.56502076 17.8879929 25.4276919 17.8879929 26.6359168 4.77829948"></polygon><polygon points="18.9793074 8.22764916 5.77710379 17.7961025 2.14125519 17.7961025 8.84981143 6.90459342 13.1319175 0"></polygon></g></g></g></g></svg>
+    </a>
+
+    <!-- Stats -->
+    <div class="footer-stats">
+      <div class="flex items-center gap-2">
+        <img src="/wlp/assets/icon-star.svg" alt="" width="24" height="24" class="shrink-0">
+        <div>
+          <div class="text-white font-bold text-[14.5px] leading-[1.2]">F.I.U.</div>
+          <div class="text-[#7a8da8] text-[13px]">Registered</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <img src="/wlp/assets/icon-database.svg" alt="" width="24" height="24" class="shrink-0">
+        <div>
+          <div class="text-white font-bold text-[14.5px] leading-[1.2]">300+</div>
+          <div class="text-[#7a8da8] text-[13px]">Crypto Assets</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <img src="/wlp/assets/icon-check.svg" alt="" width="24" height="24" class="shrink-0">
+        <div>
+          <div class="text-white font-bold text-[14.5px] leading-[1.2]">1.5 Crore+</div>
+          <div class="text-[#7a8da8] text-[13px]">Registered Users</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <img src="/wlp/assets/icon-lock.svg" alt="" width="24" height="24" class="shrink-0">
+        <div>
+          <div class="text-white font-bold text-[14.5px] leading-[1.2]">Institutional Grade</div>
+          <div class="text-[#7a8da8] text-[13px]">Custody By BitGo</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Divider -->
+  <div class="border-t border-white/[0.07]"></div>
+
+  <!-- Link columns -->
+  <div class="max-w-[1280px] mx-auto footer-links-grid">
+
+    <!-- Company -->
+    <div>
+      <h4 class="text-white font-bold text-[14.5px] mb-[10px]">Company</h4>
+      <a href="https://wazirx.com/blog/about/" target="_blank" rel="noopener noreferrer" class="footer-link">About Us</a>
+      <a href="https://wazirx.com/partnerships" target="_blank" rel="noopener noreferrer" class="footer-link">Our Partnerships</a>
+      <a href="https://careers.wazirx.com/" target="_blank" rel="noopener noreferrer" class="footer-link">Careers</a>
+      <a href="https://wazirx.com/guardians-of-trust" target="_blank" rel="noopener noreferrer" class="footer-link">Security</a>
+      <a href="https://docs.google.com/forms/d/1rJ9rlm7tTR-i1LQLiI5GsA7O0iXbMkVSvl-KrcQxkfE/edit" target="_blank" rel="noopener noreferrer" class="footer-link">Contact Support</a>
+    </div>
+
+    <!-- Services -->
+    <div>
+      <h4 class="text-white font-bold text-[14.5px] mb-[10px]">Services</h4>
+      <a href="https://wazirx.com/exchange/btcinr" target="_blank" rel="noopener noreferrer" class="footer-link">Buy Crypto</a>
+      <a href="https://wazirx.com/futures/btcinr" target="_blank" rel="noopener noreferrer" class="footer-link">Trade Crypto Futures</a>
+      <a href="https://wazirx.com/referral" target="_blank" rel="noopener noreferrer" class="footer-link">Referral Program</a>
+      <a href="https://wazirx.com/crypto-api-trading" target="_self" class="footer-link">API Trading</a>
+      <a href="https://support.wazirx.com/hc/en-us/articles/900000502263" target="_blank" rel="noopener noreferrer" class="footer-link">Corporate Account</a>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSdupIeaD3pF5jBAEBU6U91yH40y3bTe3RuPmfkrlq1HdXAJWg/viewform" target="_blank" rel="noopener noreferrer" class="footer-link">List Your Coin</a>
+      <a href="https://taxlyst.wazirx.com/" target="_blank" rel="noopener noreferrer" class="footer-link">Free Tax Report</a>
+      <a href="https://wazirx.com/partnerships" target="_blank" rel="noopener noreferrer" class="footer-link">Partner with WazirX</a>
+    </div>
+
+    <!-- Resources -->
+    <div>
+      <h4 class="text-white font-bold text-[14.5px] mb-[10px]">Resources</h4>
+      <a href="https://wazirx.com/blog/" target="_blank" rel="noopener noreferrer" class="footer-link">Blog</a>
+      <a href="https://wazirx.com/fees" target="_blank" rel="noopener noreferrer" class="footer-link">Fees</a>
+      <a href="https://wazirx.com/blog/faqs/what-is-bitcoin-and-how-does-it-work/" target="_blank" rel="noopener noreferrer" class="footer-link">What Is Bitcoin?</a>
+      <a href="https://wazirx.com/blog/what-is-cryptocurrency/" target="_blank" rel="noopener noreferrer" class="footer-link">What Is Cryptocurrency?</a>
+      <a href="https://wazirx.com/blog/spot-trading-crypto/" target="_blank" rel="noopener noreferrer" class="footer-link">What Is Crypto Spot Trading?</a>
+      <a href="https://wazirx.com/blog/crypto-futures-explained/" target="_blank" rel="noopener noreferrer" class="footer-link">What Is Crypto Futures Trading?</a>
+      <a href="https://docs.wazirx.com/#public-rest-api-for-wazirx" target="_blank" rel="noopener noreferrer" class="footer-link">API Documentation</a>
+      <a href="https://support.wazirx.com/hc/en-us/sections/360000016573-Announcements" target="_blank" rel="noopener noreferrer" class="footer-link">Announcements</a>
+    </div>
+
+    <!-- Buy Crypto -->
+    <div>
+      <h4 class="text-white font-bold text-[14.5px] mb-[10px]">Buy Crypto</h4>
+      <a href="https://wazirx.com/exchange/btcinr" target="_blank" rel="noopener noreferrer" class="footer-link">Buy Bitcoin</a>
+      <a href="https://wazirx.com/exchange/ethinr" target="_blank" rel="noopener noreferrer" class="footer-link">Buy Ethereum</a>
+      <a href="https://wazirx.com/exchange/usdtinr" target="_blank" rel="noopener noreferrer" class="footer-link">Buy Tether</a>
+      <a href="https://wazirx.com/exchange/xrpinr" target="_blank" rel="noopener noreferrer" class="footer-link">Buy XRP</a>
+    </div>
+
+    <!-- Futures -->
+    <div>
+      <h4 class="text-white font-bold text-[14.5px] mb-[10px]">Futures</h4>
+      <a href="https://wazirx.com/futures/btcinr" target="_blank" rel="noopener noreferrer" class="footer-link">Trade Bitcoin Futures</a>
+      <a href="https://wazirx.com/futures/ethinr" target="_blank" rel="noopener noreferrer" class="footer-link">Trade Ethereum Futures</a>
+      <a href="https://wazirx.com/futures/xrpinr" target="_blank" rel="noopener noreferrer" class="footer-link">Trade XRP Futures</a>
+      <a href="https://wazirx.com/futures/adainr" target="_blank" rel="noopener noreferrer" class="footer-link">Trade Cardano Futures</a>
+      <a href="https://wazirx.com/blog/category/crypto-futures/" target="_blank" rel="noopener noreferrer" class="footer-link">Futures Trading Guides</a>
+    </div>
+
+    <!-- Legal -->
+    <div>
+      <h4 class="text-white font-bold text-[14.5px] mb-[10px]">Legal</h4>
+      <a href="https://s3.ap-south-1.amazonaws.com/wrx-assets/WazirXUserAgreement.pdf" target="_blank" rel="noopener noreferrer" class="footer-link">Terms of Use</a>
+      <a href="https://s3.ap-south-1.amazonaws.com/wrx-assets/privacy-policy/privacy-policy-v1.pdf" target="_blank" rel="noopener noreferrer" class="footer-link">Privacy Policy</a>
+      <a href="https://s3.ap-south-1.amazonaws.com/wrx-assets/AML-Policy-Statement.pdf" target="_blank" rel="noopener noreferrer" class="footer-link">AML &amp; CFT Policy Statement</a>
+      <a href="https://s3.ap-south-1.amazonaws.com/wrx-assets/KYC-Terms-PMLA.pdf" target="_blank" rel="noopener noreferrer" class="footer-link">KYC &amp; PMLA Policy</a>
+      <a href="https://s3.ap-south-1.amazonaws.com/wrx-assets/WazirXFuturesServicesTnC.pdf" target="_blank" rel="noopener noreferrer" class="footer-link">Terms &amp; Conditions for Futures Services</a>
+      <a href="https://s3.ap-south-1.amazonaws.com/wrx-assets/WazirXAIPolicy.pdf" target="_blank" rel="noopener noreferrer" class="footer-link">AI Policy</a>
+    </div>
+
+    <!-- Support -->
+    <div>
+      <h4 class="text-white font-bold text-[14.5px] mb-[10px]">Support</h4>
+      <a href="https://support.wazirx.com/hc/en-us" target="_blank" rel="noopener noreferrer" class="footer-link">Help Center</a>
+      <a href="https://support.wazirx.com/hc/en-us/requests/new" target="_blank" rel="noopener noreferrer" class="footer-link">Contact Support</a>
+      <a href="https://wazirx.com/fees" target="_blank" rel="noopener noreferrer" class="footer-link">Fees</a>
+      <a href="https://support.wazirx.com/hc/en-us/articles/360001621054" target="_blank" rel="noopener noreferrer" class="footer-link">Security</a>
+      <a href="https://support.wazirx.com/hc/en-us/articles/4417398247066" target="_blank" rel="noopener noreferrer" class="footer-link">Law Enforcement Requests</a>
+    </div>
+
+    <!-- Follow Us -->
+    <div>
+      <h4 class="text-white font-bold text-[14.5px] mb-[10px]">Follow Us</h4>
+      <div class="flex flex-col gap-[5px]">
+        <a href="https://x.com/WazirXIndia?utm_source=wazirxmainwebsite&utm_medium=referral&utm_campaign=twitter-wxweb-link-footer" target="_blank" rel="noopener noreferrer" class="social-btn">
+          <div class="social-icon"><svg viewBox="0 0 21 19" width="14" height="14" fill="white"><path d="M16.6429 0.463867H19.6951L13.0284 8.13455L20.8999 18.5362H14.7152L9.89589 12.2309L4.35372 18.5362H1.30151L8.4501 10.3434L0.899902 0.463867H7.24528L11.6228 6.247L16.6429 0.463867ZM15.5585 16.6888H17.2453L6.32159 2.19077H4.4742L15.5585 16.6888Z"/></svg></div>
+          X
+        </a>
+        <a href="https://t.me/wazirx?utm_source=wazirxmainwebsite&utm_medium=referral&utm_campaign=telegram-wxweb-link-footer" target="_blank" rel="noopener noreferrer" class="social-btn">
+          <div class="social-icon"><svg viewBox="0 0 43 43" width="14" height="14" fill="white"><path d="M17.387 33.156l0.498-7.52 13.653-12.302c0.604-0.551-0.124-0.818-0.924-0.338l-16.853 10.649-7.289-2.311c-1.564-0.444-1.582-1.529 0.356-2.311l28.391-10.951c1.298-0.587 2.542 0.32 2.044 2.311l-4.836 22.773c-0.338 1.618-1.316 2.009-2.667 1.262l-7.36-5.44-3.538 3.431c-0.409 0.409-0.747 0.747-1.476 0.747z"/></svg></div>
+          Telegram
+        </a>
+        <a href="https://www.youtube.com/wazirx?utm_source=wazirxmainwebsite&utm_medium=referral&utm_campaign=youtube-wxweb-link-footer" target="_blank" rel="noopener noreferrer" class="social-btn">
+          <div class="social-icon"><svg viewBox="0 0 24 24" width="14" height="14" fill="white"><path d="M10,15L15.19,12L10,9V15M21.56,7.17C21.69,7.64 21.78,8.27 21.84,9.07C21.91,9.87 21.94,10.56 21.94,11.16L22,12C22,14.19 21.84,15.8 21.56,16.83C21.31,17.73 20.73,18.31 19.83,18.56C19.36,18.69 18.5,18.78 17.18,18.84C15.88,18.91 14.69,18.94 13.59,18.94L12,19C7.81,19 5.2,18.84 4.17,18.56C3.27,18.31 2.69,17.73 2.44,16.83C2.31,16.36 2.22,15.73 2.16,14.93C2.09,14.13 2.06,13.44 2.06,12.84L2,12C2,9.81 2.16,8.2 2.44,7.17C2.69,6.27 3.27,5.69 4.17,5.44C4.64,5.31 5.5,5.22 6.82,5.16C8.12,5.09 9.31,5.06 10.41,5.06L12,5C16.19,5 18.8,5.16 19.83,5.44C20.73,5.69 21.31,6.27 21.56,7.17Z"/></svg></div>
+          YouTube
+        </a>
+        <a href="https://instagram.com/wazirx?utm_source=wazirxmainwebsite&utm_medium=referral&utm_campaign=instagram-wxweb-link-footer" target="_blank" rel="noopener noreferrer" class="social-btn">
+          <div class="social-icon"><svg viewBox="0 0 24 24" width="14" height="14" fill="white"><path d="M18.3072 4.41379C17.5298 4.41379 16.9028 5.04075 16.9028 5.81818C16.9028 6.59561 17.5298 7.22257 18.3072 7.22257C19.0846 7.22257 19.7116 6.59561 19.7116 5.81818C19.7116 5.04075 19.0846 4.41379 18.3072 4.41379ZM12.0376 6.21944C8.77743 6.21944 6.11912 8.87774 6.11912 12.1379C6.11912 15.3981 8.77743 18.0564 12.0376 18.0564C15.2978 18.0564 17.9561 15.3981 17.9561 12.1379C17.9561 8.87774 15.2978 6.21944 12.0376 6.21944ZM12.0376 15.9498C9.93103 15.9498 8.25078 14.2445 8.25078 12.163C8.25078 10.0564 9.95611 8.37618 12.0376 8.37618C14.1442 8.37618 15.8245 10.0815 15.8245 12.163C15.8245 14.2445 14.1191 15.9498 12.0376 15.9498ZM24 7.22257C24 3.23511 20.7649 0 16.7774 0H7.22257C3.23511 0 0 3.23511 0 7.22257V16.7774C0 20.7649 3.23511 24 7.22257 24H16.7524C20.7398 24 23.9749 20.7649 23.9749 16.7774V7.22257H24ZM21.7179 16.7524C21.7179 19.4859 19.4859 21.7179 16.7524 21.7179H7.22257C4.48903 21.7179 2.25705 19.4859 2.25705 16.7524V7.22257C2.25705 4.46395 4.46395 2.25705 7.22257 2.25705H16.7524C19.4859 2.25705 21.7179 4.48903 21.7179 7.22257V16.7524Z"/></svg></div>
+          Instagram
+        </a>
+        <a href="https://www.linkedin.com/company/wazirx?utm_source=wazirxmainwebsite&utm_medium=referral&utm_campaign=linekdin-wxweb-link-footer" target="_blank" rel="noopener noreferrer" class="social-btn">
+          <div class="social-icon"><svg viewBox="0 0 24 24" width="14" height="14" fill="white"><path d="M24 14.5854V22.606C24 22.803 23.8193 22.9719 23.6085 22.9719H19.1819C18.9711 22.9719 18.7905 22.803 18.7905 22.606V15.1482C18.7905 13.1782 18.0376 11.8274 16.1405 11.8274C14.6951 11.8274 13.8519 12.728 13.4605 13.6004C13.3099 13.9099 13.2798 14.3602 13.2798 14.7824V22.606C13.2798 22.803 13.0991 22.9719 12.8883 22.9719H8.49185C8.28105 22.9719 8.10038 22.803 8.10038 22.606C8.10038 20.6079 8.1606 10.955 8.10038 8.70356C8.10038 8.50657 8.28105 8.33771 8.49185 8.33771H12.9184C13.1292 8.33771 13.3099 8.50657 13.3099 8.70356V10.4203C13.3099 10.4484 13.2798 10.4484 13.2798 10.4765H13.3099V10.4203C14.0025 9.43527 15.2371 8 18.0075 8C21.4404 8 24 10.1107 24 14.5854ZM0.391468 23H4.81807C5.02886 23 5.20954 22.8311 5.20954 22.6341V8.70356C5.20954 8.50657 5.02886 8.33771 4.81807 8.33771H0.391468C0.180677 8.33771 0 8.50657 0 8.70356V22.6341C0.0301129 22.8311 0.180677 23 0.391468 23Z"/><path d="M2.76238 6.54145C4.28799 6.54145 5.52475 5.30096 5.52475 3.77073C5.52475 2.2405 4.28799 1 2.76238 1C1.23676 1 0 2.2405 0 3.77073C0 5.30096 1.23676 6.54145 2.76238 6.54145Z"/></svg></div>
+          LinkedIn
+        </a>
+        <a href="https://facebook.com/wazirx?utm_source=wazirxmainwebsite&utm_medium=referral&utm_campaign=facebook-wxweb-link-footer" target="_blank" rel="noopener noreferrer" class="social-btn">
+          <div class="social-icon"><svg viewBox="0 0 43 43" width="14" height="14" fill="white"><path d="M30.222 3.556v7.111h-3.556c-1.227 0-1.778 1.44-1.778 2.667v4.444h5.333v7.111h-5.333v14.222h-7.111v-14.222h-5.333v-7.111h5.333v-7.111c0-3.929 3.182-7.111 7.111-7.111h5.333z"/></svg></div>
+          Facebook
+        </a>
+        <a href="https://coinmarketcap.com/exchanges/wazirx/?utm_source=wazirxmainwebsite&utm_medium=referral&utm_campaign=coinmarketcap-wxweb-link-footer" target="_blank" rel="noopener noreferrer" class="social-btn">
+          <div class="social-icon"><svg viewBox="0 0 24 24" width="14" height="14" fill="white"><path fill-rule="evenodd" clip-rule="evenodd" d="M20.8689 14.3415C20.444 14.606 19.9438 14.6388 19.5635 14.4275C19.0805 14.1588 18.8149 13.5296 18.8149 12.6544V10.0361C18.8149 8.77171 18.3075 7.872 17.459 7.62907C16.0212 7.21639 14.9399 8.94966 14.5335 9.60058L11.9976 13.6513V8.70029C11.9691 7.56117 11.5936 6.8798 10.8806 6.67434C10.4089 6.53854 9.70303 6.59298 9.01739 7.62673L3.33614 16.6144C2.57556 15.1919 2.17907 13.6079 2.18112 12C2.18112 6.58595 6.58495 2.18166 11.9976 2.18166C17.4103 2.18166 21.8136 6.58595 21.8136 12C21.8136 12.0094 21.8159 12.0176 21.8165 12.0263C21.8165 12.0357 21.8147 12.0439 21.8153 12.0533C21.8664 13.1017 21.5218 13.9352 20.8689 14.3415ZM23.9947 12.0006V11.9731L23.9941 11.9461C23.9638 5.35259 18.5945 0 11.997 0C5.38239 0 0 5.38302 0 12C0 18.6164 5.38239 24 11.9976 24C15.0331 24 17.9302 22.8632 20.1541 20.7998C20.5961 20.39 20.6223 19.6999 20.2123 19.2585C20.1158 19.1537 19.9991 19.0689 19.8689 19.0091C19.7387 18.9493 19.5977 18.9157 19.4542 18.9102C19.3107 18.9048 19.1675 18.9276 19.033 18.9773C18.8985 19.0271 18.7755 19.1028 18.6711 19.2C16.8685 20.8817 14.4802 21.8188 11.9976 21.8183C9.09938 21.8183 6.49166 20.5545 4.69318 18.5502L9.81652 10.4453V14.1817C9.81652 15.9764 10.523 16.5565 11.1153 16.7262C11.7083 16.896 12.6144 16.7801 13.5656 15.2581L16.3836 10.7573C16.4739 10.6121 16.5571 10.4868 16.6332 10.3785V12.6544C16.6332 14.3321 17.3153 15.6738 18.5042 16.3346C19.576 16.9305 20.9235 16.8767 22.0215 16.1941C23.3524 15.3659 24.0695 13.8398 23.9947 12.0006Z"/></svg></div>
+          CoinMarketCap
+        </a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Copyright -->
+  <div class="border-t border-white/[0.07] px-4 md:px-8 py-[14px] text-center">
+    <p class="text-[#7a8da8] text-[14px]">© 2026 WazirX, All rights reserved.</p>
+    <p class="text-[#7a8da8] text-[13px] mt-1">HD-024, WeWork Enam Sambhav, C-20, G Block Road, Bandra Kurla Complex, Bandra East, Mumbai, Maharashtra, 400051</p>
+  </div>
+
+</footer>
+</div>
+
+<!-- ══════════════════════════════════════
+     VIDEO MODAL
+══════════════════════════════════════ -->
+<div id="video-modal" class="hidden fixed inset-0 z-[1000] bg-black/[0.88] items-center justify-center p-4">
+  <div class="relative w-full max-w-[860px]">
+    <!-- Close button -->
+    <button id="video-modal-close" class="absolute top-[-40px] right-0 bg-transparent border-0 text-white text-[28px] cursor-pointer leading-none py-1 px-2" aria-label="Close video">&times;</button>
+    <!-- iframe container -->
+    <div class="relative pb-[56.25%] h-0 overflow-hidden rounded-xl bg-black">
+      <iframe id="video-modal-iframe"
+        src=""
+        title="WazirX — Guardians of Trust video player"
+        allow="autoplay; encrypted-media"
+        allowfullscreen
+        sandbox="allow-scripts allow-same-origin allow-presentation"
+        referrerpolicy="strict-origin-when-cross-origin"
+        class="absolute inset-0 w-full h-full border-0"
+      >
+      </iframe>
+    </div>
+  </div>
+</div>
+
+<script>
+  const modal = document.getElementById('video-modal');
+  const iframe = document.getElementById('video-modal-iframe');
+  const closeBtn = document.getElementById('video-modal-close');
+
+  document.querySelectorAll('.video-thumb').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      const videoId = btn.getAttribute('data-video-id');
+      const safeVideoId = /^[A-Za-z0-9_-]{11}$/.test(videoId) ? videoId : null;
+      if (!safeVideoId) {
+        return;
+      }
+      iframe.src = 'https://www.youtube.com/embed/' + safeVideoId + '?autoplay=1&rel=0';
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    });
+  });
+
+  function closeModal() {
+    modal.classList.remove('flex');
+    modal.classList.add('hidden');
+    iframe.src = '';
+    document.body.style.overflow = '';
+  }
+
+  closeBtn.addEventListener('click', closeModal);
+  modal.addEventListener('click', function(e) {
+    if (e.target === modal) closeModal();
+  });
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closeModal();
+  });
+</script>
+
+<script>
+(function () {
+  const track = document.getElementById('carousel-track');
+  const prevBtn = document.getElementById('carousel-prev');
+  const nextBtn = document.getElementById('carousel-next');
+  const dotsContainer = document.getElementById('carousel-dots');
+  const cards = track.querySelectorAll('.news-card');
+  const total = cards.length;
+  let current = 0;
+
+  function getVisible() {
+    if (window.innerWidth >= 1024) return 3;
+    if (window.innerWidth >= 640) return 2;
+    return 1;
+  }
+
+  function getCardWidth() {
+    return cards[0].getBoundingClientRect().width + 30;
+  }
+
+  function buildDots(dotCount) {
+    dotsContainer.innerHTML = '';
+    for (let i = 0; i < dotCount; i++) {
+      const dot = document.createElement('button');
+      dot.setAttribute('aria-label', 'Go to slide ' + (i + 1));
+      dot.className = 'w-2 h-2 rounded-full transition-colors ' + (i === 0 ? 'bg-[#3861fb]' : 'bg-[#d1d9e6]');
+      dot.addEventListener('click', () => goTo(i));
+      dotsContainer.appendChild(dot);
+    }
+  }
+
+  function goTo(index) {
+    const maxIndex = total - getVisible();
+    current = Math.max(0, Math.min(index, maxIndex));
+    track.style.transform = 'translateX(-' + (current * getCardWidth()) + 'px)';
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current === maxIndex;
+    prevBtn.style.display = current === 0 ? 'none' : '';
+    nextBtn.style.display = current === maxIndex ? 'none' : '';
+    dotsContainer.querySelectorAll('button').forEach((d, i) => {
+      d.className = 'w-2 h-2 rounded-full transition-colors ' + (i === current ? 'bg-[#3861fb]' : 'bg-[#d1d9e6]');
+    });
+  }
+
+  function init() {
+    const visible = getVisible();
+    buildDots(total - visible + 1);
+    goTo(Math.min(current, total - visible));
+  }
+
+  prevBtn.addEventListener('click', () => goTo(current - 1));
+  nextBtn.addEventListener('click', () => goTo(current + 1));
+
+  let resizeTimer;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(init, 100);
+  });
+
+  init();
+})();
+</script>
+
+</body>
+</html>

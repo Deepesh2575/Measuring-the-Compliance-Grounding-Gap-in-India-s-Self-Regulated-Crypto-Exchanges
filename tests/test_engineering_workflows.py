@@ -27,7 +27,7 @@ from app.models.schemas import IncidentCreateRequest
 from app.routers.layer2 import router as layer2_router
 from app.seed import seed_database
 from app.zkp.legacy_key_demo import run_legacy_key_verification_demo
-from audit.run import exact_permutation_test, threshold_grid
+from audit.run import _collect_archive_flags, exact_permutation_test, threshold_grid
 
 
 def test_dependency_cbom_matches_local_advisory_snapshot(tmp_path: Path) -> None:
@@ -227,3 +227,41 @@ def test_robustness_helpers_run_exactly_5040_permutations_and_35_cells() -> None
     assert permutation["permutations"] == 5040
     assert 0 <= permutation["two_sided_p"] <= 1
     assert len(threshold_grid(compliance, resilience)) == 35
+
+
+def test_unocoin_marked_unverifiable_cloudflare_blocked_and_flagged() -> None:
+    manifest = pd.read_csv("data/layer1_source_manifest.csv", encoding="utf-8-sig")
+    scores = pd.read_csv("data/layer1_exchange_scores.csv", encoding="utf-8-sig")
+
+    unocoin_status = manifest.loc[manifest["exchange"] == "Unocoin", "status"].iloc[0]
+    assert "unverifiable" in unocoin_status.lower()
+    assert "cloudflare blocked" in unocoin_status.lower()
+    assert "Unocoin_archive_status" in scores.columns
+    assert set(scores["Unocoin_archive_status"]) == {"unverifiable – Cloudflare blocked"}
+
+    flags = _collect_archive_flags(manifest, scores)
+    assert "Unocoin" in flags
+    assert flags["Unocoin"]["handling"] == "flagged_unverifiable_baseline_ex_ante_retained"
+
+
+def test_default_osv_snapshot_is_populated_and_marks_partial_coverage() -> None:
+    result = scan_dependency_file("requirements.txt", "requests==2.31.0\n")
+    assert result["vulnerability_count"] >= 1
+    assert result["advisory_coverage"]["advisories_in_snapshot"] >= 5
+    assert result["advisory_coverage"]["status"] == "local_snapshot_checked"
+    assert result["advisory_coverage"]["complete"] is False
+
+
+def test_simulated_inter_rater_report_is_explicitly_labelled(tmp_path: Path) -> None:
+    report = score_template(
+        Path("deliverables/inter_rater_simulated_responses.csv"),
+        Path("deliverables/inter_rater_pairing_key.csv"),
+        tmp_path / "sim_report.json",
+        simulated=True,
+    )
+    assert report["simulated_for_testing"] is True
+    assert report["human_validation_status"] == "prospective"
+    assert report["total_sampled_pairs"] == 80
+    assert report["assessable_pairs"] == 60
+    assert 0.0 <= report["percent_agreement"] <= 100.0
+    assert report["cohens_kappa"] is not None

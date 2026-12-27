@@ -140,6 +140,16 @@
       "total_implicated": 4
     }
   ],
+  "archive_status_flags": {
+    "Unocoin": {
+      "status": "unverifiable \u2013 Cloudflare blocked",
+      "manifest_statuses": [
+        "unverifiable \u2013 Cloudflare blocked (HTTP 403 anti-bot challenge; baseline ex-ante coding retained; ORD-30 set to 0)"
+      ],
+      "local_archived_files": 0,
+      "handling": "flagged_unverifiable_baseline_ex_ante_retained"
+    }
+  },
   "robustness": {
     "seed": 42,
     "bootstrap_resamples": 10000,
@@ -1030,6 +1040,6 @@
     "status": "passed",
     "tolerance": 0.0051,
     "reference_path": "deliverables\\audit_results.json",
-    "compared_fields": 30
+    "compared_fields": 31
   }
 }
