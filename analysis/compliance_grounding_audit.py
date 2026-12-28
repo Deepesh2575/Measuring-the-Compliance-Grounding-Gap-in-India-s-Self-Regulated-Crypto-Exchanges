@@ -120,6 +120,27 @@ def main(seed: int = 42, write_results: bool = True) -> dict[str, Any]:
     df_l1 = pd.read_csv(DATA_DIR / "layer1_exchange_scores.csv")
     df_l2 = pd.read_csv(DATA_DIR / "layer2_incidents_2024_2026.csv")
     df_bcms = pd.read_csv(DATA_DIR / "bcms_25_controls_mapping.csv")
+    manifest_path = DATA_DIR / "layer1_source_manifest.csv"
+    df_manifest = (
+        pd.read_csv(manifest_path, encoding="utf-8-sig")
+        if manifest_path.exists()
+        else pd.DataFrame(columns=["exchange", "archived_path", "status"])
+    )
+
+    archive_status_by_ex: dict[str, str] = {}
+    for ex in EXCHANGES:
+        col = f"{ex}_archive_status"
+        if col in df_l1.columns:
+            vals = df_l1[col].dropna().astype(str).unique().tolist()
+            if vals:
+                archive_status_by_ex[ex] = vals[0]
+                continue
+        ex_rows_m = df_manifest.loc[df_manifest["exchange"] == ex]
+        statuses = [str(s).strip() for s in ex_rows_m.get("status", pd.Series(dtype=str)).dropna()]
+        if any("unverifiable" in s.lower() or "cloudflare" in s.lower() for s in statuses):
+            archive_status_by_ex[ex] = "unverifiable – Cloudflare blocked"
+        else:
+            archive_status_by_ex[ex] = "verified_local_archive"
 
     # ------------------------------------------------------------------
     # 1. Layer 1 Scores (S_comp)
@@ -176,6 +197,7 @@ def main(seed: int = 42, write_results: bool = True) -> dict[str, Any]:
             "Delta_CG_L2": round(delta_cg_l2, 4),
             "Delta_CG_Scalar": round(delta_cg_scalar, 4),
             "Signed_Gap": round(signed_illusion, 4),
+            "Archive_Status": archive_status_by_ex.get(ex, "verified_local_archive"),
         })
 
     df_summary = pd.DataFrame(ex_rows)

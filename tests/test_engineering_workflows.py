@@ -27,7 +27,7 @@ from app.models.schemas import IncidentCreateRequest
 from app.routers.layer2 import router as layer2_router
 from app.seed import seed_database
 from app.zkp.legacy_key_demo import run_legacy_key_verification_demo
-from audit.run import _collect_archive_flags, exact_permutation_test, threshold_grid
+from audit.run import _collect_archive_flags, exact_permutation_test, subset_sensitivity, threshold_grid
 
 
 def test_dependency_cbom_matches_local_advisory_snapshot(tmp_path: Path) -> None:
@@ -319,3 +319,42 @@ def test_paper_numbers_match_audit_results_json() -> None:
         assert f"{row['S_comp_Statutory53']:.2f}" in tex
         assert f"{row['S_resil']:.2f}" in tex
         assert f"{row['Delta_CG_L2']:.4f}" in tex
+
+
+def test_exchange_summary_and_unocoin_exclusion_sensitivity() -> None:
+    summary = pd.read_csv("deliverables/exchange_summary.csv")
+    assert "Archive_Status" in summary.columns
+    unocoin_status = summary.loc[summary["Exchange"] == "Unocoin", "Archive_Status"].iloc[0]
+    assert unocoin_status == "unverifiable – Cloudflare blocked"
+    others = summary.loc[summary["Exchange"] != "Unocoin", "Archive_Status"].unique().tolist()
+    assert others == ["verified_local_archive"]
+
+    sens = subset_sensitivity(summary, ["Unocoin"])
+    assert sens["n_exchanges"] == 6
+    assert sens["excluded_exchanges"] == ["Unocoin"]
+    assert "Unocoin" not in sens["included_exchanges"]
+
+
+def test_inter_rater_template_has_coder_hints_and_accepts_symbol_aliases(
+    tmp_path: Path,
+) -> None:
+    template = pd.read_csv(
+        "deliverables/inter_rater_template.csv", dtype=str, keep_default_na=False, encoding="utf-8-sig"
+    )
+    assert "primary_aligned" not in template.columns
+    assert {"coding_rule_hint", "mica_dora_ref", "indian_regulatory_mapping"}.issubset(template.columns)
+    assert len(template) == 80
+
+    # Verify both '✗' and '(✗)' aliases score without crashing
+    sample_t = template.head(4).copy()
+    sample_t["second_coder_state"] = ["✓", "(✓)", "(✗)", "✗"]
+    t_path = tmp_path / "aliases.csv"
+    sample_t.to_csv(t_path, index=False, encoding="utf-8-sig")
+    report = score_template(
+        t_path,
+        Path("deliverables/inter_rater_pairing_key.csv"),
+        tmp_path / "alias_report.json",
+    )
+    assert report["assessable_pairs"] == 4
+    assert report["simulated_for_testing"] is False
+    assert report["human_validation_status"] == "completed"

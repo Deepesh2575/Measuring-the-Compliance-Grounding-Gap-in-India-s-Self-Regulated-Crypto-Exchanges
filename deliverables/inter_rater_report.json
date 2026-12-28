@@ -12,6 +12,23 @@
   "percent_agreement": 95.0,
   "cohens_kappa": 0.9,
   "kappa_status": "defined",
+  "agreement_by_exchange": {
+    "CoinDCX": {
+      "assessable_pairs": 20,
+      "exact_matches": 19,
+      "percent_agreement": 95.0
+    },
+    "Mudrex": {
+      "assessable_pairs": 20,
+      "exact_matches": 18,
+      "percent_agreement": 90.0
+    },
+    "ZebPay": {
+      "assessable_pairs": 20,
+      "exact_matches": 20,
+      "percent_agreement": 100.0
+    }
+  },
   "coding_state_counts": {
     "\u2713": 23,
     "(\u2713)": 7,

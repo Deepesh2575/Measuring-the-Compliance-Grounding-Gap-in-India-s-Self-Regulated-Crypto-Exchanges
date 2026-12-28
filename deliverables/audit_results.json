@@ -259,6 +259,40 @@
         "pearson_r": -0.5919
       }
     ],
+    "verifiable_archives_only_sensitivity": {
+      "excluded_exchanges": [
+        "Unocoin"
+      ],
+      "included_exchanges": [
+        "CoinDCX",
+        "WazirX",
+        "ZebPay",
+        "CoinSwitch",
+        "Mudrex",
+        "Delta Exchange India"
+      ],
+      "n_exchanges": 6,
+      "mean_S_comp": 52.35,
+      "sd_S_comp": 3.39,
+      "mean_S_resil": 75.62,
+      "sd_S_resil": 24.2,
+      "mean_Delta_CG_L2": 0.4973,
+      "mean_Delta_CG_Scalar": 0.3014,
+      "H_S_bits": 0.9183,
+      "H_S_given_C_bits": 0.4591,
+      "I_SC_bits": 0.4591,
+      "M_audit": 0.5,
+      "FCR": {
+        "p_c_given_vuln": 1.0,
+        "p_c_given_resil": 0.25,
+        "fcr_exact": 4.0,
+        "fcr_smoothed": 2.777777777777778
+      },
+      "pearson_r": -0.7337,
+      "pearson_p": 0.0969,
+      "spearman_rho": -0.6377,
+      "spearman_p": 0.1731
+    },
     "threshold_grid": [
       {
         "resilience_threshold": 60,

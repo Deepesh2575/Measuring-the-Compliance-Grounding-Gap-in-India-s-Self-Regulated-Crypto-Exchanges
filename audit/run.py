@@ -249,6 +249,45 @@ def alternative_incident_rules(
     return output
 
 
+def subset_sensitivity(
+    summary: pd.DataFrame, excluded_exchanges: Sequence[str]
+) -> dict[str, Any]:
+    """Recompute portfolio compliance-grounding metrics after excluding flagged exchanges."""
+    excluded_set = set(excluded_exchanges)
+    included = summary.loc[~summary["Exchange"].isin(excluded_set)].copy()
+    if len(included) < 2:
+        raise ValueError("Subset sensitivity requires at least two remaining exchanges.")
+    compliance = included["S_comp"].to_numpy(dtype=float)
+    resilience = included["S_resil"].to_numpy(dtype=float)
+    high_compliance = compliance >= np.median(compliance)
+    resilient = resilience >= 75.0
+    h_s, h_s_given_c, mutual_information, masking = conditional_entropy_and_mi(
+        resilient.astype(int), high_compliance.astype(int)
+    )
+    pearson_r, pearson_p = stats.pearsonr(compliance, resilience)
+    spearman_rho, spearman_p = stats.spearmanr(compliance, resilience)
+    return {
+        "excluded_exchanges": sorted(excluded_set),
+        "included_exchanges": included["Exchange"].tolist(),
+        "n_exchanges": int(len(included)),
+        "mean_S_comp": round(float(np.mean(compliance)), 2),
+        "sd_S_comp": round(float(np.std(compliance, ddof=1)), 2),
+        "mean_S_resil": round(float(np.mean(resilience)), 2),
+        "sd_S_resil": round(float(np.std(resilience, ddof=1)), 2),
+        "mean_Delta_CG_L2": round(float(included["Delta_CG_L2"].mean()), 4),
+        "mean_Delta_CG_Scalar": round(float(included["Delta_CG_Scalar"].mean()), 4),
+        "H_S_bits": round(h_s, 4),
+        "H_S_given_C_bits": round(h_s_given_c, 4),
+        "I_SC_bits": round(mutual_information, 4),
+        "M_audit": round(masking, 4),
+        "FCR": compute_fcr(~resilient, high_compliance),
+        "pearson_r": round(float(pearson_r), 4),
+        "pearson_p": round(float(pearson_p), 4),
+        "spearman_rho": round(float(spearman_rho), 4),
+        "spearman_p": round(float(spearman_p), 4),
+    }
+
+
 def _collect_archive_flags(
     source_manifest: pd.DataFrame, scores: pd.DataFrame
 ) -> dict[str, dict[str, Any]]:
@@ -315,6 +354,7 @@ def run_audit(
     seed: int = 42,
     tolerance: float = REFERENCE_TOLERANCE,
     reference_path: Path = REFERENCE_RESULTS_PATH,
+    exclude_unverifiable: bool = False,
 ) -> dict[str, Any]:
     """Run primary and robustness analyses, then atomically persist validated results."""
     if seed < 0:
@@ -336,6 +376,23 @@ def run_audit(
         raise RuntimeError(message)
 
     archive_flags = _collect_archive_flags(inputs["source_manifest"], inputs["scores"])
+    verifiable_sensitivity = subset_sensitivity(summary, sorted(archive_flags))
+
+    if exclude_unverifiable:
+        sens_path = DELIVERABLES_DIR / "audit_results_excluding_unverifiable.json"
+        sens_payload = {
+            "mode": "sensitivity_excluding_unverifiable_exchanges",
+            "archive_status_flags": archive_flags,
+            **verifiable_sensitivity,
+        }
+        sens_path.write_text(json.dumps(sens_payload, indent=2), encoding="utf-8")
+        logger.info(
+            "Wrote verifiable-exchanges-only sensitivity results (%d exchanges, excluding %s) to %s",
+            verifiable_sensitivity["n_exchanges"],
+            ", ".join(verifiable_sensitivity["excluded_exchanges"]),
+            sens_path,
+        )
+        return sens_payload
 
     results.update(
         {
@@ -345,6 +402,7 @@ def run_audit(
                 "bootstrap_resamples": BOOTSTRAP_RESAMPLES,
                 "exact_permutation": exact_permutation_test(compliance, resilience),
                 "leave_one_out": leave_one_out(summary),
+                "verifiable_archives_only_sensitivity": verifiable_sensitivity,
                 "threshold_grid": threshold_grid(compliance, resilience),
                 "alternative_incident_rules": alternative_incident_rules(
                     summary, inputs["incidents"]
@@ -380,6 +438,11 @@ def _parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
         default=REFERENCE_TOLERANCE,
         help=f"Maximum absolute drift from the checked-in reference (default: {REFERENCE_TOLERANCE})",
     )
+    parser.add_argument(
+        "--exclude-unverifiable",
+        action="store_true",
+        help="Run sensitivity analysis excluding unverifiable exchanges (e.g., Unocoin) and write deliverables/audit_results_excluding_unverifiable.json",
+    )
     return parser.parse_args(argv)
 
 
@@ -387,7 +450,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     """CLI entry point for ``python -m audit.run``."""
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
     args = _parse_args(argv)
-    run_audit(seed=args.seed, tolerance=args.tolerance)
+    run_audit(
+        seed=args.seed,
+        tolerance=args.tolerance,
+        exclude_unverifiable=args.exclude_unverifiable,
+    )
     return 0
 
 

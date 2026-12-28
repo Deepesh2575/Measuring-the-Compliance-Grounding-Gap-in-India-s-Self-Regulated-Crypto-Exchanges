@@ -92,13 +92,20 @@ Set `APP_ENV=production` before starting the service. Production seeding loads o
 
 ## Reproduce the paper outputs
 
-Run the primary pipeline from the repository root:
+Run the primary pipeline from the repository root (note: on Windows, use `py -3.11` rather than MSYS2 `python` when creating `.venv`):
 
 ```powershell
-.\.venv\Scripts\python.exe -m audit.run --seed 42
+py -3.11 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+pytest -q
+python -m audit.run --seed 42
+
+# Optional sensitivity run excluding unverifiable exchanges (Unocoin):
+python -m audit.run --seed 42 --exclude-unverifiable
 ```
 
-The runner validates input schemas and sample counts, flags Unocoin's `unverifiable – Cloudflare blocked` archive cleanly in `deliverables/audit_results.json` without altering baseline scores, recomputes the reported scores and four figures, performs the 10,000-resample bootstrap with seed 42, enumerates all 5,040 exact exchange permutations, runs seven leave-one-out analyses, evaluates the 35-cell threshold grid, and calculates two explicitly named alternative incident-inclusion sensitivities. Before writing `deliverables/audit_results.json`, it compares every shared value with the checked-in reference and fails on absolute drift greater than `0.0051` (default). The original paper scoring logic and primary thresholds are unchanged. Only seed 42 reproduces the checked-in bootstrap reference. Automated CI in `.github/workflows/ci.yml` installs `requirements.txt`, runs `pytest`, executes `python -m audit.run --seed 42`, and verifies `deliverables/audit_results.json` and all four figures.
+The runner validates input schemas and sample counts, flags Unocoin's `unverifiable – Cloudflare blocked` archive cleanly in `deliverables/exchange_summary.csv` (`Archive_Status`) and `deliverables/audit_results.json` (`archive_status_flags`) without altering baseline scores, recomputes the reported scores and four figures, performs the 10,000-resample bootstrap with seed 42, enumerates all 5,040 exact exchange permutations, runs seven leave-one-out analyses plus a 6-exchange `verifiable_archives_only_sensitivity` check (excluding Unocoin), evaluates the 35-cell threshold grid, and calculates two explicitly named alternative incident-inclusion sensitivities. Before writing `deliverables/audit_results.json`, it compares every shared value with the checked-in reference and fails on absolute drift greater than `0.0051` (default). The original paper scoring logic and primary thresholds are unchanged. Only seed 42 reproduces the checked-in bootstrap reference. Automated CI in `.github/workflows/ci.yml` installs `requirements.txt`, runs `python -m pytest -q`, executes `python -m audit.run --seed 42`, and verifies `deliverables/audit_results.json` and all four figures.
 
 ### Tables and figures
 
@@ -158,9 +165,18 @@ Generate a deterministic, approximately pillar-stratified template for 20 criter
 .\.venv\Scripts\python.exe analysis\inter_rater_workflow.py sample --criteria-count 20 --exchange-count 4 --seed 42
 ```
 
-The repository includes the blinded 20-criterion × 4-exchange template in `deliverables/inter_rater_template.csv` (80 pairs, with Unocoin flagged `unverifiable – Cloudflare blocked`) and the pairing key in `deliverables/inter_rater_pairing_key.csv`. Share only `deliverables/inter_rater_template.csv` with the second coder; do not show first-coder states before submission. The second coder independently fills `second_coder_state` with one of `✓`, `(✓)`, `(×)`, `×`, or `unassessable`, plus evidence location and quote/reason.
+The repository includes the self-contained, blinded 20-criterion × 4-exchange template in `deliverables/inter_rater_template.csv` (80 pairs with polarity hints, MiCA/DORA references, Indian regulatory mappings, and Unocoin flagged `unverifiable – Cloudflare blocked`), step-by-step coder instructions in `deliverables/INTER_RATER_INSTRUCTIONS.md`, and the private pairing key in `deliverables/inter_rater_pairing_key.csv`. Share only `deliverables/inter_rater_template.csv` and `deliverables/INTER_RATER_INSTRUCTIONS.md` with the second coder; do not show first-coder states before submission. The second coder independently fills `second_coder_state` with one of `✓`, `(✓)`, `(×)`, `×`, or `unassessable`, plus evidence location and quote/reason.
 
-Score a completed file before discussion/adjudication (or verify the pipeline against the clearly labelled simulated response file `deliverables/inter_rater_simulated_responses.csv`):
+Once a human second coder fills `deliverables/inter_rater_template.csv`, compute real pre-adjudication agreement and Cohen's kappa with:
+
+```powershell
+.\.venv\Scripts\python.exe analysis\inter_rater_workflow.py score `
+  --template deliverables\inter_rater_template.csv `
+  --key deliverables\inter_rater_pairing_key.csv `
+  --report deliverables\inter_rater_report.json
+```
+
+To verify the workflow without human data, score the clearly labelled simulated response file `deliverables/inter_rater_simulated_responses.csv`:
 
 ```powershell
 .\.venv\Scripts\python.exe analysis\inter_rater_workflow.py score `
@@ -170,7 +186,7 @@ Score a completed file before discussion/adjudication (or verify the pipeline ag
   --simulated
 ```
 
-The generated `deliverables/inter_rater_report.json` includes assessable/unassessable counts, exact binary percent agreement, unweighted Cohen's kappa, and an explicit undefined-kappa status when expected agreement is 1.0. Because `deliverables/inter_rater_simulated_responses.csv` is synthetic test data (`"simulated_for_testing": true`, `"human_validation_status": "prospective"`), its agreement figures verify the workflow only and must **not** be reported as human inter-rater reliability; independent human second-coder validation remains prospective.
+The generated `deliverables/inter_rater_report.json` includes assessable/unassessable counts, per-exchange agreement, exact binary percent agreement, unweighted Cohen's kappa, and an explicit undefined-kappa status when expected agreement is 1.0. **Important:** the current checked-in `deliverables/inter_rater_report.json` (`95.0%` agreement, `κ = 0.90`) is computed from **simulated data only** (`"simulated_for_testing": true`, `"human_validation_status": "prospective"`) and must **not** be reported as human inter-rater reliability. Real human second-coder validation is still required for full reliability claims.
 
 ## Data provenance
 
@@ -185,8 +201,8 @@ The generated `deliverables/inter_rater_report.json` includes assessable/unasses
 
 - **Small, selected sample:** seven exchanges and 11 public incidents cannot support broad population estimates; incident visibility and reporting are not uniform.
 - **Exploratory/non-causal:** correlations, gap scores, and thresholds are descriptive and do not establish predictive validity, causation, or the absence of future risk.
-- **Single-coder baseline (prospective human reliability):** the primary score matrix has no independent human second-coder ratings. The repository includes a blinded 20-criterion × 4-exchange template (`deliverables/inter_rater_template.csv`) and a clearly labelled simulated test run (`deliverables/inter_rater_simulated_responses.csv` -> `deliverables/inter_rater_report.json`), but human inter-rater reliability remains prospective until an independent coder completes the blinded template.
-- **Incomplete evidence archive:** Unocoin is permanently marked `unverifiable – Cloudflare blocked` (live site returns HTTP 403 anti-bot challenge; baseline December 6, 2026 *ex ante* coding retained without local documents); CoinSwitch's `/security` URL returned 404 (its public `/bug-bounty` vulnerability disclosure is archived separately in `data/layer1_docs/coinswitch_bug_bounty.txt`); some archived terms/privacy/security text may be incomplete or stale.
+- **Single-coder baseline (real human second coder still required):** the primary score matrix has no independent human second-coder ratings. The current `deliverables/inter_rater_report.json` (`κ = 0.90`, `95.0%` agreement) is from **simulated workflow-testing data only** (`"simulated_for_testing": true`), not human coding. Real human second-coder validation using `deliverables/inter_rater_template.csv` and `deliverables/INTER_RATER_INSTRUCTIONS.md` is still required before making reliability claims.
+- **Incomplete evidence archive:** Unocoin is permanently marked `unverifiable – Cloudflare blocked` (live site returns HTTP 403 anti-bot challenge; baseline December 6, 2026 *ex ante* coding retained without local documents, and a 6-exchange sensitivity check excluding Unocoin is provided in `deliverables/audit_results.json` and via `--exclude-unverifiable`); CoinSwitch's `/security` URL returned 404 (its public `/bug-bounty` vulnerability disclosure is archived separately in `data/layer1_docs/coinswitch_bug_bounty.txt`); some archived terms/privacy/security text may be incomplete or stale.
 - **Partial offline advisory snapshot:** `data/osv_advisories.json` contains a minimal curated subset of five OSV records (`"complete": false`), not a full vulnerability database; offline dependency scans cannot certify packages as vulnerability-free.
 - **Subjective deductions and mappings:** incident deductions and BCMS associations are expert judgments applied to recorded event descriptions. A zero deduction or missing control mapping is not proof that a control existed or that no failure occurred.
 - **Source provenance gaps:** several incident rows lack direct source URLs, capture dates, and transaction-level artifacts. The register records reported values, not independent on-chain verification.
@@ -194,6 +210,12 @@ The generated `deliverables/inter_rater_report.json` includes assessable/unasses
 - **Telemetry scope:** public TLS scans reveal endpoint-level properties only, not exchange-internal key custody, vendor access, or resilience. The dependency BOM describes only the supplied manifest and advisory data available at scan time.
 - **Pedagogical cryptography:** the legacy-key and ZKP routes generate local demonstration keys and proofs. They are not a custody product, an exchange attestation, or evidence about any sampled exchange.
 - **NLP limits:** regex and TF-IDF results identify candidate wording and offsets for human review; they can miss paraphrases, produce false positives, and do not determine legal meaning.
+
+## Remaining manual steps
+
+1. **Human second-coder validation:** Give `deliverables/inter_rater_template.csv` and `deliverables/INTER_RATER_INSTRUCTIONS.md` to an independent human coder (keep `deliverables/inter_rater_pairing_key.csv` hidden), then run `python analysis/inter_rater_workflow.py score` to replace the simulated report with real human kappa and update `paper/main.tex`.
+2. **Optional Unocoin manual capture:** If re-verifying Unocoin past its Cloudflare HTTP 403 challenge, manually save its Terms/Privacy/Security pages in a browser under `data/layer1_docs/`, update `data/layer1_source_manifest.csv`, and re-audit its criteria.
+3. **Local verification before submission:** Activate `.venv` (`py -3.11` / `.\.venv\Scripts\Activate.ps1`) and run `pytest -q` and `python -m audit.run --seed 42`.
 
 ## Code quality
 

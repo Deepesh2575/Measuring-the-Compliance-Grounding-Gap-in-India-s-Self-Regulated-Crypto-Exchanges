@@ -20,7 +20,9 @@ CODING_STATE_TO_ALIGNED = {
     "✓": 1,
     "(✓)": 1,
     "(×)": 0,
+    "(✗)": 0,
     "×": 0,
+    "✗": 0,
 }
 UNASSESSABLE_STATE = "unassessable"
 EXCHANGES = (
@@ -117,6 +119,12 @@ def create_template(
     key_rows: list[dict[str, Any]] = []
     for criterion in sampled_criteria.to_dict(orient="records"):
         criterion_id = str(criterion["criterion_id"])
+        polarity = str(criterion["polarity"])
+        polarity_rule = (
+            "Aligned (✓/(✓)) if present in public docs"
+            if polarity.lower() == "positive"
+            else "Adverse criterion: Aligned (✓/(✓)) ONLY if absent/not claimed; Not Aligned (✗/(×)) if present"
+        )
         for exchange in exchanges:
             symbol_column, aligned_column = exchange_labels[exchange]
             template_rows.append(
@@ -126,7 +134,10 @@ def create_template(
                     "sub_category": criterion["sub_category"],
                     "criterion_name": criterion["criterion_name"],
                     "requirement_type": criterion["requirement_type"],
-                    "polarity": criterion["polarity"],
+                    "polarity": polarity,
+                    "coding_rule_hint": polarity_rule,
+                    "mica_dora_ref": criterion.get("mica_dora_ref", ""),
+                    "indian_regulatory_mapping": criterion.get("indian_regulatory_mapping", ""),
                     "exchange": exchange,
                     "source_inventory": _document_inventory(manifest, exchange),
                     "second_coder_state": "",
@@ -182,9 +193,13 @@ def score_template(
     if merged["primary_aligned"].isna().any():
         raise ValueError("Pairing key does not cover every template criterion/exchange pair.")
     states = merged["second_coder_state"].str.strip()
+    states = states.where(states.str.lower() != UNASSESSABLE_STATE, UNASSESSABLE_STATE)
     invalid = sorted(set(states) - set(CODING_STATE_TO_ALIGNED) - {UNASSESSABLE_STATE, ""})
     if invalid:
-        raise ValueError(f"Unknown second-coder states: {invalid}")
+        raise ValueError(
+            f"Unknown second-coder states: {invalid}. "
+            "Use one of: ✓, (✓), (×), ×, or unassessable."
+        )
     missing_count = int(states.isin({UNASSESSABLE_STATE, ""}).sum())
     assessable = merged.loc[~states.isin({UNASSESSABLE_STATE, ""})].copy()
     if assessable.empty:
@@ -193,6 +208,20 @@ def score_template(
     second_aligned = states.loc[assessable.index].map(CODING_STATE_TO_ALIGNED).to_numpy(dtype=int)
     primary_aligned = assessable["primary_aligned"].to_numpy(dtype=int)
     matches = int(np.sum(primary_aligned == second_aligned))
+    kappa_val = cohens_kappa(primary_aligned, second_aligned)
+    assessable = assessable.assign(
+        _primary_aligned=primary_aligned,
+        _second_aligned=second_aligned,
+        _match=(primary_aligned == second_aligned),
+    )
+    by_exchange: dict[str, dict[str, Any]] = {}
+    for ex_name, grp in assessable.groupby("exchange", sort=True):
+        ex_matches = int(grp["_match"].sum())
+        by_exchange[str(ex_name)] = {
+            "assessable_pairs": int(len(grp)),
+            "exact_matches": ex_matches,
+            "percent_agreement": round(100.0 * ex_matches / len(grp), 4),
+        }
     is_simulated = simulated or ("simulated" in template_path.name.lower())
     report: dict[str, Any] = {
         "method": "Cohen's unweighted kappa on binary aligned/not-aligned labels",
@@ -214,16 +243,13 @@ def score_template(
         "unassessable_or_blank_pairs": missing_count,
         "exact_matches": matches,
         "percent_agreement": round(100.0 * matches / len(assessable), 4),
-        "cohens_kappa": (
-            round(value, 4)
-            if (value := cohens_kappa(primary_aligned, second_aligned)) is not None
-            else None
-        ),
+        "cohens_kappa": round(kappa_val, 4) if kappa_val is not None else None,
         "kappa_status": (
             "defined"
-            if cohens_kappa(primary_aligned, second_aligned) is not None
+            if kappa_val is not None
             else "undefined: expected agreement is 1.0 (single-category ratings)"
         ),
+        "agreement_by_exchange": by_exchange,
         "coding_state_counts": {
             state: int((states == state).sum())
             for state in (*CODING_STATE_TO_ALIGNED, UNASSESSABLE_STATE, "")
@@ -248,8 +274,18 @@ def main(argv: Sequence[str] | None = None) -> int:
     sample_parser.add_argument("--template", type=Path, default=DELIVERABLES_DIR / "inter_rater_template.csv")
     sample_parser.add_argument("--key", type=Path, default=DELIVERABLES_DIR / "inter_rater_pairing_key.csv")
     score_parser = subparsers.add_parser("score", help="Score a completed second-coder template")
-    score_parser.add_argument("--template", type=Path, required=True)
-    score_parser.add_argument("--key", type=Path, required=True)
+    score_parser.add_argument(
+        "--template",
+        type=Path,
+        default=DELIVERABLES_DIR / "inter_rater_template.csv",
+        help="Completed second-coder CSV (default: deliverables/inter_rater_template.csv)",
+    )
+    score_parser.add_argument(
+        "--key",
+        type=Path,
+        default=DELIVERABLES_DIR / "inter_rater_pairing_key.csv",
+        help="Private first-coder pairing key CSV (default: deliverables/inter_rater_pairing_key.csv)",
+    )
     score_parser.add_argument("--report", type=Path, default=DELIVERABLES_DIR / "inter_rater_report.json")
     score_parser.add_argument(
         "--simulated",
